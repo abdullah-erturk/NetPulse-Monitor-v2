@@ -1,0 +1,8 @@
+# Local runtime configuration, credentials, logs, and statistics
+config.ini
+service_log.txt
+uptime_stats.txt
+
+# Compiled Windows Service binary (auto-compiled on install or via src/build.ps1)
+NetPulseMonitorSvc.exe
+*.pdb
