@@ -2512,6 +2512,7 @@ namespace PMUI
             string s = raw.Trim().ToLowerInvariant();
             if (s == "turkish" || s == "t\u00fcrk\u00e7e") return "tr";
             if (s == "english") return "en";
+            if (s == "ukr" || s == "ukrainian") return "uk";
             return s;
         }
 
@@ -2524,6 +2525,37 @@ namespace PMUI
                 try { return string.Format(val, args); } catch { return val; }
             }
             return val;
+        }
+
+        private static void AppendTestGroupHtml(StringBuilder sb, string title, string[] items, string bg, string border, string fg, string icon, bool muted)
+        {
+            if (items == null || items.Length == 0) return;
+            sb.AppendFormat(
+                "<div style='margin:10px 0;border:1px solid {0};border-left:4px solid {1};border-radius:8px;overflow:hidden;'>" +
+                "<div style='background:{2};color:{3};padding:7px 12px;font-size:13px;font-weight:700;'>{4} {5}</div>" +
+                "<div style='background:#ffffff;padding:8px 12px;font-size:13px;line-height:1.7;color:{6};'>",
+                "#e2e8f0", border, bg, fg, icon, WebUtility.HtmlEncode(title), muted ? "#64748b" : "#1e293b");
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (i > 0) sb.Append("<br>");
+                sb.Append(WebUtility.HtmlEncode(items[i]));
+            }
+            sb.Append("</div></div>");
+        }
+
+        public static string BuildGroupedTargetsHtml(string langCode, string baseDir, string[] downItems, string[] upItems, string[] pausedItems, string[] unknownItems)
+        {
+            Dictionary<string, string> rm = LoadReportStrings(langCode, baseDir);
+            StringBuilder sb = new StringBuilder();
+            if (downItems != null && downItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpDown", downItems.Length), downItems, "#fef2f2", "#dc2626", "#991b1b", "&#9679;", false);
+            if (upItems != null && upItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpUp", upItems.Length), upItems, "#f0fdf4", "#16a34a", "#166534", "&#9679;", false);
+            if (pausedItems != null && pausedItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpPaused", pausedItems.Length), pausedItems, "#f1f5f9", "#64748b", "#475569", "&#10074;&#10074;", true);
+            if (unknownItems != null && unknownItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpUnknown", unknownItems.Length), unknownItems, "#f8fafc", "#94a3b8", "#475569", "&#9675;", false);
+            return sb.Length > 0 ? sb.ToString() : "&mdash;";
         }
 
         public static string BuildTestMailHtml(string langCode, string baseDir, string targetSummaryHtml, out string subject)
@@ -2543,7 +2575,7 @@ namespace PMUI
                 "<hr style='border:0;border-top:1px solid #e2e8f0;margin:18px 0;'>" +
                 "<p style='font-size:15px;'><b>{2}:</b> <span style='color:#16a34a;font-weight:600;'>{3}</span></p>" +
                 "<p style='font-size:14px;'><b>{4}:</b> {5}</p>" +
-                "<p style='font-size:14px;'><b>{6}:</b><br>{7}</p>" +
+                "<div style='font-size:14px;margin:14px 0;'><b>{6}:</b>{7}</div>" +
                 "<div style='background:#eef2ff;color:#312e81;padding:14px 16px;border-left:4px solid #6366f1;border-radius:6px;margin:20px 0;'>{8}</div>" +
                 "<p style='font-size:12px;color:#64748b;margin-top:32px;'>{9}<br>{10}<br>" +
                 "<a href='https://github.com/abdullah-erturk' style='color:#4f46e5;text-decoration:none;'>github.com/abdullah-erturk</a> &middot; " +

@@ -896,6 +896,7 @@ public class NetPulseMonitorSvc : ServiceBase
         string s = raw.Trim().ToLowerInvariant();
         if (s == "turkish" || s == "t\u00fcrk\u00e7e") return "tr";
         if (s == "english") return "en";
+        if (s == "ukr" || s == "ukrainian") return "uk";
         return s;
     }
 
@@ -1176,25 +1177,66 @@ public class NetPulseMonitorSvc : ServiceBase
             StringBuilder rows = new StringBuilder();
             double sumUp = 0; int counted = 0;
 
+            List<TargetItem> grpDown = new List<TargetItem>();
+            List<TargetItem> grpUp = new List<TargetItem>();
+            List<TargetItem> grpPaused = new List<TargetItem>();
+            List<TargetItem> grpUnknown = new List<TargetItem>();
+
             foreach (TargetItem t in targets)
             {
                 StatEntry st = null;
                 stats.TryGetValue(t.Host, out st);
-                double upPct = (st != null && st.TotalChecks > 0) ? (st.OkChecks * 100.0 / st.TotalChecks) : (t.Paused ? 100.0 : 0.0);
-                if (!t.Paused && st != null && st.TotalChecks > 0) { sumUp += upPct; counted++; }
-                long outages = st != null ? st.Outages : 0;
-                string avgMs = (st != null && st.MsCount > 0) ? ((st.SumMs / st.MsCount) + " ms") : "—";
-                string pctColor = t.Paused ? "#64748b" : (upPct >= 99.0 ? "#16a34a" : (upPct >= 95.0 ? "#d97706" : "#dc2626"));
-                string pctTxt = t.Paused ? RT(rm, "sumPaused") : (st != null && st.TotalChecks > 0 ? string.Format("{0:F2}%", upPct) : "—");
-                rows.AppendFormat(
-                    "<tr style='border-bottom:1px solid #e2e8f0;'>" +
-                    "<td style='padding:8px 10px;'><b>{0}</b></td>" +
-                    "<td style='padding:8px 10px;color:#64748b;'>{1}</td>" +
-                    "<td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td>" +
-                    "<td style='padding:8px 10px;'>{4}</td>" +
-                    "<td style='padding:8px 10px;'>{5}</td></tr>",
-                    WebUtility.HtmlEncode(t.Display), WebUtility.HtmlEncode(t.Kind), pctColor, WebUtility.HtmlEncode(pctTxt), outages, WebUtility.HtmlEncode(avgMs));
+                if (t.Paused)
+                {
+                    grpPaused.Add(t);
+                }
+                else if (st != null && string.Equals(st.LastStatus, "DOWN", StringComparison.OrdinalIgnoreCase))
+                {
+                    grpDown.Add(t);
+                }
+                else if (st != null && (string.Equals(st.LastStatus, "UP", StringComparison.OrdinalIgnoreCase) || st.TotalChecks > 0))
+                {
+                    grpUp.Add(t);
+                }
+                else
+                {
+                    grpUnknown.Add(t);
+                }
             }
+
+            Action<string, List<TargetItem>, string, string, string> appendGroup = delegate(string headerText, List<TargetItem> list, string bg, string fg, string icon)
+            {
+                if (list.Count == 0) return;
+                rows.AppendFormat(
+                    "<tr style='background:{0};border-top:2px solid #e2e8f0;border-bottom:1px solid #e2e8f0;'>" +
+                    "<td colspan='5' style='padding:7px 10px;font-weight:700;font-size:12px;color:{1};'>{2} {3}</td></tr>",
+                    bg, fg, icon, WebUtility.HtmlEncode(headerText));
+                foreach (TargetItem t in list)
+                {
+                    StatEntry st = null;
+                    stats.TryGetValue(t.Host, out st);
+                    double upPct = (st != null && st.TotalChecks > 0) ? (st.OkChecks * 100.0 / st.TotalChecks) : (t.Paused ? 100.0 : 0.0);
+                    if (!t.Paused && st != null && st.TotalChecks > 0) { sumUp += upPct; counted++; }
+                    long outages = st != null ? st.Outages : 0;
+                    string avgMs = (st != null && st.MsCount > 0) ? ((st.SumMs / st.MsCount) + " ms") : "—";
+                    string pctColor = t.Paused ? "#64748b" : (st == null || st.TotalChecks == 0 ? "#64748b" : (upPct >= 99.0 ? "#16a34a" : (upPct >= 95.0 ? "#d97706" : "#dc2626")));
+                    string pctTxt = t.Paused ? RT(rm, "sumPaused") : (st != null && st.TotalChecks > 0 ? string.Format("{0:F2}%", upPct) : "—");
+                    string nameColor = t.Paused ? "#64748b" : "#1e293b";
+                    rows.AppendFormat(
+                        "<tr style='border-bottom:1px solid #e2e8f0;'>" +
+                        "<td style='padding:8px 10px;color:{6};'><b>{0}</b></td>" +
+                        "<td style='padding:8px 10px;color:#64748b;'>{1}</td>" +
+                        "<td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td>" +
+                        "<td style='padding:8px 10px;'>{4}</td>" +
+                        "<td style='padding:8px 10px;'>{5}</td></tr>",
+                        WebUtility.HtmlEncode(t.Display), WebUtility.HtmlEncode(t.Kind), pctColor, WebUtility.HtmlEncode(pctTxt), outages, WebUtility.HtmlEncode(avgMs), nameColor);
+                }
+            };
+
+            appendGroup(RT(rm, "grpDown", grpDown.Count), grpDown, "#fef2f2", "#991b1b", "&#9679;");
+            appendGroup(RT(rm, "grpUp", grpUp.Count), grpUp, "#f0fdf4", "#166534", "&#9679;");
+            appendGroup(RT(rm, "grpPaused", grpPaused.Count), grpPaused, "#f1f5f9", "#475569", "&#10074;&#10074;");
+            appendGroup(RT(rm, "grpUnknown", grpUnknown.Count), grpUnknown, "#f8fafc", "#475569", "&#9675;");
 
             double avgUptime = counted > 0 ? (sumUp / counted) : 100.0;
             string app = "NetPulse Monitor";

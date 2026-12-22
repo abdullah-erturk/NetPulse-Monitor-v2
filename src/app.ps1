@@ -55,9 +55,11 @@ function Resolve-LangCode([string]$Raw) {
     $k = $Raw.Trim().ToLowerInvariant()
     if ($Lang.ContainsKey($k)) { return $k }
     switch ($k) {
-        'turkish' { if ($Lang.ContainsKey('tr')) { return 'tr' } }
-        'türkçe'  { if ($Lang.ContainsKey('tr')) { return 'tr' } }
-        'english' { if ($Lang.ContainsKey('en')) { return 'en' } }
+        'turkish'   { if ($Lang.ContainsKey('tr')) { return 'tr' } }
+        'türkçe'    { if ($Lang.ContainsKey('tr')) { return 'tr' } }
+        'english'   { if ($Lang.ContainsKey('en')) { return 'en' } }
+        'ukr'       { if ($Lang.ContainsKey('uk')) { return 'uk' } }
+        'ukrainian' { if ($Lang.ContainsKey('uk')) { return 'uk' } }
     }
     foreach ($code in $Lang.Keys) {
         if ([string]$Lang[$code].langName -ieq $Raw.Trim()) { return $code }
@@ -467,11 +469,27 @@ function Update-TargetButtons {
     $btnDelTarget.Enabled  = ($hasSel -and -not $App.Busy)
 }
 
+function Sort-TargetsPausedLast($Items) {
+    $active = New-Object System.Collections.ArrayList
+    $paused = New-Object System.Collections.ArrayList
+    foreach ($x in @($Items)) {
+        if ($null -eq $x) { continue }
+        if ($x.Paused) { [void]$paused.Add($x) } else { [void]$active.Add($x) }
+    }
+    $out = New-Object System.Collections.ArrayList
+    foreach ($x in $active) { [void]$out.Add($x) }
+    foreach ($x in $paused) { [void]$out.Add($x) }
+    return ,([object[]]$out.ToArray())
+}
+
 function Set-TargetEntries($Entries) {
+    $ordered = Sort-TargetsPausedLast $Entries
+    $savedTop = -1
+    try { if ($tvTargets.List.TopItem) { $savedTop = $tvTargets.List.TopItem.Index } } catch {}
     $tvTargets.List.BeginUpdate()
     try {
         $tvTargets.List.Items.Clear()
-        foreach ($e in @($Entries)) {
+        foreach ($e in $ordered) {
             if (-not $e) { continue }
             $it = New-Object System.Windows.Forms.ListViewItem($e.Kind)
             $it.Tag = $e
@@ -484,6 +502,12 @@ function Set-TargetEntries($Entries) {
         $tvTargets.List.StretchLastColumn()
     } finally {
         $tvTargets.List.EndUpdate()
+    }
+    if ($savedTop -gt 0 -and $tvTargets.List.Items.Count -gt 0) {
+        try {
+            $idx = [Math]::Min($savedTop, $tvTargets.List.Items.Count - 1)
+            $tvTargets.List.TopItem = $tvTargets.List.Items[$idx]
+        } catch {}
     }
     Update-TargetButtons
 }
@@ -659,39 +683,63 @@ function Update-ServiceLabel {
 }
 
 function Update-LiveList($Results) {
+    $ordered = Sort-TargetsPausedLast $Results
+    $inPlace = ($lvTargets.Items.Count -eq $ordered.Count)
+    $savedTop = -1
+    if (-not $inPlace) {
+        try { if ($lvTargets.TopItem) { $savedTop = $lvTargets.TopItem.Index } } catch {}
+    }
     $lvTargets.BeginUpdate()
     try {
-        $lvTargets.Items.Clear()
+        if (-not $inPlace) { $lvTargets.Items.Clear() }
         $up = 0; $down = 0
-        foreach ($r in @($Results)) {
+        for ($i = 0; $i -lt $ordered.Count; $i++) {
+            $r = $ordered[$i]
             $aliasTxt = if ($r.Alias) { $r.Alias } else { T 'liveNoAlias' }
-            $it = New-Object System.Windows.Forms.ListViewItem($aliasTxt)
-            [void]$it.SubItems.Add($r.Kind)
-            [void]$it.SubItems.Add($r.Host)
+            $kindTxt  = [string]$r.Kind
+            $hostTxt  = [string]$r.Host
             if ($r.Paused) {
-                $it.Tag = 'PAUSED'
-                [void]$it.SubItems.Add((T 'livePaused'))
-                [void]$it.SubItems.Add('—')
+                $tagVal = 'PAUSED'
+                $stTxt  = T 'livePaused'
+                $msTxt  = '—'
             } elseif ($r.Success) {
                 $up++
-                $it.Tag = 'UP'
-                $stTxt = T 'liveUp'
+                $tagVal = 'UP'
+                $stTxt  = T 'liveUp'
                 if ($r.SslDaysLeft -ne -999) {
                     $stTxt += (' · SSL {0}' -f (T 'sslDaysShort' $r.SslDaysLeft))
                 } elseif ($r.Kind -eq 'AUTO' -or $r.Kind -eq 'HTTP' -or $r.Kind -eq 'HTTPS') {
                     $stTxt += (' ({0})' -f $r.StatusText)
                 }
-                [void]$it.SubItems.Add($stTxt)
-                [void]$it.SubItems.Add(('{0} ms' -f $r.RoundtripMs))
+                $msTxt = '{0} ms' -f $r.RoundtripMs
             } else {
                 $down++
-                $it.Tag = 'DOWN'
+                $tagVal = 'DOWN'
                 $errDetail = if ($r.StatusText) { " ($($r.StatusText))" } else { '' }
-                [void]$it.SubItems.Add(((T 'liveDown') + $errDetail))
-                [void]$it.SubItems.Add('—')
+                $stTxt = (T 'liveDown') + $errDetail
+                $msTxt = '—'
             }
-            [void]$it.SubItems.Add($r.CheckedAt.ToString('HH:mm:ss'))
-            [void]$lvTargets.Items.Add($it)
+            $chkTxt = $r.CheckedAt.ToString('HH:mm:ss')
+
+            if ($inPlace) {
+                $it = $lvTargets.Items[$i]
+                $it.Tag = $tagVal
+                if ($it.Text -ne $aliasTxt) { $it.Text = $aliasTxt }
+                if ($it.SubItems[1].Text -ne $kindTxt) { $it.SubItems[1].Text = $kindTxt }
+                if ($it.SubItems[2].Text -ne $hostTxt) { $it.SubItems[2].Text = $hostTxt }
+                if ($it.SubItems[3].Text -ne $stTxt)   { $it.SubItems[3].Text = $stTxt }
+                if ($it.SubItems[4].Text -ne $msTxt)   { $it.SubItems[4].Text = $msTxt }
+                if ($it.SubItems[5].Text -ne $chkTxt)  { $it.SubItems[5].Text = $chkTxt }
+            } else {
+                $it = New-Object System.Windows.Forms.ListViewItem($aliasTxt)
+                $it.Tag = $tagVal
+                [void]$it.SubItems.Add($kindTxt)
+                [void]$it.SubItems.Add($hostTxt)
+                [void]$it.SubItems.Add($stTxt)
+                [void]$it.SubItems.Add($msTxt)
+                [void]$it.SubItems.Add($chkTxt)
+                [void]$lvTargets.Items.Add($it)
+            }
         }
         $ts = if ($App.LastCheckTime) { $App.LastCheckTime.ToString('HH:mm:ss') } else { (Get-Date).ToString('HH:mm:ss') }
         $lblLiveSum.Text = T 'liveSummary' $up $down ($up + $down) $ts
@@ -708,6 +756,13 @@ function Update-LiveList($Results) {
         }
     } finally {
         $lvTargets.EndUpdate()
+        $lvTargets.Invalidate()
+    }
+    if (-not $inPlace -and $savedTop -gt 0 -and $lvTargets.Items.Count -gt 0) {
+        try {
+            $idx = [Math]::Min($savedTop, $lvTargets.Items.Count - 1)
+            $lvTargets.TopItem = $lvTargets.Items[$idx]
+        } catch {}
     }
 }
 
@@ -718,11 +773,17 @@ function Set-LiveCheckingState([bool]$Checking, $Targets = $null) {
         $liveBar.SplitMode = $false; $liveBar.Error = $false; $liveBar.OkMode = $false; $liveBar.Marquee = $true
         $lblLiveSum.Text = T 'statusChecking' (@($Targets).Count)
         if ($Targets -and @($Targets).Count -gt 0) {
+            $ordered = Sort-TargetsPausedLast $Targets
+            $rebuild = ($lvTargets.Items.Count -ne $ordered.Count)
+            $savedTop = -1
+            if ($rebuild) {
+                try { if ($lvTargets.TopItem) { $savedTop = $lvTargets.TopItem.Index } } catch {}
+            }
             $lvTargets.BeginUpdate()
             try {
-                if ($lvTargets.Items.Count -ne @($Targets).Count) {
+                if ($rebuild) {
                     $lvTargets.Items.Clear()
-                    foreach ($t in @($Targets)) {
+                    foreach ($t in $ordered) {
                         $aliasTxt = if ($t.Alias) { $t.Alias } else { T 'liveNoAlias' }
                         $it = New-Object System.Windows.Forms.ListViewItem($aliasTxt)
                         [void]$it.SubItems.Add($t.Kind)
@@ -741,14 +802,32 @@ function Set-LiveCheckingState([bool]$Checking, $Targets = $null) {
                         [void]$lvTargets.Items.Add($it)
                     }
                 } else {
-                    foreach ($it in $lvTargets.Items) {
-                        if ([string]$it.Tag -eq 'PAUSED') { continue }
-                        $it.Tag = 'WAIT'
-                        $it.SubItems[3].Text = T 'livePending'
+                    for ($i = 0; $i -lt $ordered.Count; $i++) {
+                        $t = $ordered[$i]
+                        $it = $lvTargets.Items[$i]
+                        $aliasTxt = if ($t.Alias) { $t.Alias } else { T 'liveNoAlias' }
+                        if ($it.Text -ne $aliasTxt) { $it.Text = $aliasTxt }
+                        if ($it.SubItems[1].Text -ne $t.Kind) { $it.SubItems[1].Text = $t.Kind }
+                        if ($it.SubItems[2].Text -ne $t.Host) { $it.SubItems[2].Text = $t.Host }
+                        if ($t.Paused) {
+                            $it.Tag = 'PAUSED'
+                            $it.SubItems[3].Text = T 'livePaused'
+                            $it.SubItems[4].Text = '—'
+                        } else {
+                            $it.Tag = 'WAIT'
+                            $it.SubItems[3].Text = T 'livePending'
+                        }
                     }
                 }
             } finally {
                 $lvTargets.EndUpdate()
+                $lvTargets.Invalidate()
+            }
+            if ($rebuild -and $savedTop -gt 0 -and $lvTargets.Items.Count -gt 0) {
+                try {
+                    $idx = [Math]::Min($savedTop, $lvTargets.Items.Count - 1)
+                    $lvTargets.TopItem = $lvTargets.Items[$idx]
+                } catch {}
             }
         }
     } else {
@@ -1153,20 +1232,27 @@ function Refresh-ServiceStatus {
 
     Update-ServiceLabel
     if (-not $App.Busy) {
-        if ($App.SvcState -eq 'Running' -and (-not $App.EditMode) -and (-not $LiveForm.Visible)) {
+        if ($App.SvcState -eq 'Running' -and (-not $LiveForm.Visible)) {
             $targets = Get-TargetEntries
             $statRows = @(Read-UptimeStats)
             $statMap = @{}
             foreach ($sr in $statRows) { $statMap[$sr.Host.ToLowerInvariant()] = $sr }
             $upCnt = 0; $downList = New-Object System.Collections.Generic.List[string]; $activeCnt = 0; $matched = 0
             foreach ($tg in $targets) {
-                if ($tg.Paused) { $App.TargetStatus[$tg.Host.ToLowerInvariant()] = 'PAUSED'; continue }
+                $k = $tg.Host.ToLowerInvariant()
+                if ($tg.Paused) { $App.TargetStatus[$k] = 'PAUSED'; continue }
                 $activeCnt++
-                $sr = $statMap[$tg.Host.ToLowerInvariant()]
+                $sr = $statMap[$k]
+                $stNow = $null
                 if ($sr -and ($sr.LastStatus -eq 'UP' -or $sr.LastStatus -eq 'DOWN')) {
+                    $stNow = $sr.LastStatus
+                    $App.TargetStatus[$k] = $stNow
+                } elseif ($App.TargetStatus[$k] -eq 'UP' -or $App.TargetStatus[$k] -eq 'DOWN') {
+                    $stNow = $App.TargetStatus[$k]
+                }
+                if ($stNow) {
                     $matched++
-                    $App.TargetStatus[$tg.Host.ToLowerInvariant()] = $sr.LastStatus
-                    if ($sr.LastStatus -eq 'UP') { $upCnt++ }
+                    if ($stNow -eq 'UP') { $upCnt++ }
                     else { $downList.Add($tg.Display) }
                 }
             }
@@ -1184,8 +1270,10 @@ function Refresh-ServiceStatus {
                     $lblDetail.Text = T 'statusSvcOk' $upCnt $activeCnt
                 }
                 try {
-                    $stTime = (Get-Item -LiteralPath $StatsFile -ErrorAction Stop).LastWriteTime
-                    $lblLastCheck.Text = T 'statusLastCheck' ($stTime.ToString('HH:mm:ss'))
+                    if (Test-Path -LiteralPath $StatsFile) {
+                        $stTime = (Get-Item -LiteralPath $StatsFile -ErrorAction Stop).LastWriteTime
+                        $lblLastCheck.Text = T 'statusLastCheck' ($stTime.ToString('HH:mm:ss'))
+                    }
                 } catch {}
             } elseif ($App.LastResults.Count -gt 0) {
                 Update-PingSummary $App.LastResults
@@ -1199,6 +1287,26 @@ function Refresh-ServiceStatus {
         }
     }
     return ($App.SvcState -eq 'Running')
+}
+
+function Invoke-QuickProbeTargets($TargetsToProbe) {
+    $list = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
+    foreach ($t in @($TargetsToProbe)) {
+        if ($t -is [PMUI.TargetEntry] -and (-not $t.Paused)) { $list.Add($t) }
+    }
+    if ($list.Count -eq 0) { return }
+    $cbQ = [Action[PMUI.PingCheckResult[]]]{
+        param($res)
+        foreach ($r in @($res)) {
+            $k = $r.Host.ToLowerInvariant()
+            $App.TargetStatus[$k] = if ($r.Paused) { 'PAUSED' } elseif ($r.Success) { 'UP' } else { 'DOWN' }
+        }
+        Update-TargetStatusDots
+        if ($App.SvcState -eq 'Running' -and (-not $LiveForm.Visible)) {
+            [void](Refresh-ServiceStatus)
+        }
+    }
+    [PMUI.NetHelper]::PingBatchAsync($Form, $list.ToArray(), 1500, $cbQ)
 }
 
 function Start-LivePingCycle([bool]$Manual = $false, [bool]$ShowPopup = $false) {
@@ -1400,15 +1508,33 @@ function Import-TargetsFromFile([string]$Path) {
     $lineIdx = 0
     foreach ($ln in $lines) {
         $lineIdx++
-        $t = $ln.Trim()
+        $t = $ln.Trim().Trim([char]0xFEFF)
         if (-not $t -or $t.StartsWith('#') -or $t.StartsWith(';') -or ($t.StartsWith('[') -and $t.EndsWith(']'))) { continue }
 
-        # Detect delimited columns (CSV, semicolon, or tab-separated)
+        # Detect delimited columns (quote-aware for CSV, semicolon, or tab-separated)
         $cols = $null
         if ($isCsv -or $t.Contains("`t") -or ($t.Contains(';') -and ($t -notmatch ' - ')) -or ($t.Contains(',') -and ($t -notmatch ' - '))) {
-            $delim = if ($t.Contains("`t")) { "`t" } elseif ($t.Contains(';')) { ';' } else { ',' }
-            $rawCols = @($t.Split([char]$delim) | ForEach-Object { $_.Trim().Trim('"').Trim() })
-            if ($rawCols.Count -ge 2) { $cols = $rawCols }
+            $delim = if ($t.Contains("`t")) { "`t" } elseif ($t.Contains(';') -and (-not $isCsv -or (-not $t.Contains(',')))) { ';' } else { ',' }
+            $rawCols = New-Object System.Collections.ArrayList
+            $curCol = New-Object System.Text.StringBuilder
+            $inQ = $false
+            for ($ci = 0; $ci -lt $t.Length; $ci++) {
+                $ch = $t[$ci]
+                if ($ch -eq '"') {
+                    if ($inQ -and ($ci + 1) -lt $t.Length -and $t[$ci + 1] -eq '"') {
+                        [void]$curCol.Append('"'); $ci++
+                    } else {
+                        $inQ = -not $inQ
+                    }
+                } elseif ($ch -eq [char]$delim -and (-not $inQ)) {
+                    [void]$rawCols.Add($curCol.ToString().Trim())
+                    $curCol.Length = 0
+                } else {
+                    [void]$curCol.Append($ch)
+                }
+            }
+            [void]$rawCols.Add($curCol.ToString().Trim())
+            if ($rawCols.Count -ge 2) { $cols = [string[]]$rawCols.ToArray([string]) }
         }
 
         $parsed = $null
@@ -1419,7 +1545,7 @@ function Import-TargetsFromFile([string]$Path) {
             }
             $h = $cols[0]
             if ($h) {
-                $spec = $h; $al = ''
+                $spec = $h; $al = ''; $rowPaused = $false
                 if ($cols.Count -eq 2) {
                     $c1 = $cols[1]; $pn = 0
                     if ([int]::TryParse($c1, [ref]$pn) -and $pn -ge 1 -and $pn -le 65535 -and ($h -notmatch ':\d+$')) {
@@ -1435,11 +1561,26 @@ function Import-TargetsFromFile([string]$Path) {
                         $spec = "${h}:${pn2}"; $al = $c1
                     } elseif ($c1.ToLowerInvariant() -in @('auto', 'ping', 'tcp', 'http', 'https', 'dns')) {
                         $m = $c1.ToLowerInvariant()
-                        $spec = if ($m -eq 'ping') { $h } else { "${m}://${h}" }
+                        $hasScheme = ($h -match '^(?i)(?:pause:)?(?:auto|ping|tcp|http|https|dns)://')
+                        if ($hasScheme) {
+                            $spec = $h
+                        } elseif ($m -eq 'ping') {
+                            $spec = $h
+                        } elseif ($m -eq 'tcp' -and $h -match ':\d+$') {
+                            $spec = $h
+                        } else {
+                            $spec = "${m}://${h}"
+                        }
                         $al = $c2
+                        if ($cols.Count -ge 4 -and $cols[3].ToLowerInvariant() -in @('1', 'true', 'yes', 'paused', 'evet')) {
+                            $rowPaused = $true
+                        }
                     } else {
                         $al = $c1
                     }
+                }
+                if ($rowPaused -and (-not $spec.StartsWith('pause:', [StringComparison]::OrdinalIgnoreCase))) {
+                    $spec = "pause:$spec"
                 }
                 $entryStr = if ($al) { "$spec - $($al.Replace(';', ','))" } else { $spec }
                 $e = [PMUI.TargetEntry]::Parse($entryStr)
@@ -1741,17 +1882,19 @@ function Show-NetworkScan {
         $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
         foreach ($e in (Get-TargetEntries)) { [void]$seen.Add($e.Host); $cur.Add($e) }
         $added = 0; $dups = 0
+        $newlyAdded = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         foreach ($i in $idxs) {
             $r = $ctx.results[$i]
             $spec = if ($useAuto) { "auto://$($r.Ip)" } else { $r.RecommendedSpec }
             $raw  = if ($r.Hostname) { "$spec - $($r.Hostname)" } else { $spec }
             $pe   = [PMUI.TargetEntry]::Parse($raw)
             if ($pe) {
-                if ($seen.Add($pe.Host)) { $cur.Add($pe); $added++ } else { $dups++ }
+                if ($seen.Add($pe.Host)) { $cur.Add($pe); $newlyAdded.Add($pe); $added++ } else { $dups++ }
             }
         }
         Set-TargetEntries @($cur)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets @($newlyAdded)
         Show-Msg (T 'capSuccess') (T 'msgScanAdded' $added $dups) 4 $ctx.d
     }.GetNewClosure())
 
@@ -1869,14 +2012,30 @@ function Show-UptimeStats {
     $lblSum    = New-Text $d 22 428 776 20 ([PMUI.Theme]::Small) ([PMUI.Theme]::Dim)
     $btnRef    = New-Ctl 'FlatButton' $d 20 456 106 36; $btnRef.Text = T 'btnRefresh'
     $btnSend   = New-Ctl 'FlatButton' $d 134 456 184 36; $btnSend.Text = T 'btnSendSummary'; $btnSend.Primary = $true
-    $btnExpCsv = New-Ctl 'FlatButton' $d 326 456 146 36; $btnExpCsv.Text = T 'btnExportCsv'
-    $btnReset  = New-Ctl 'FlatButton' $d 480 456 130 36; $btnReset.Text = T 'btnResetStats'; $btnReset.Danger = $true
+    $btnExpCsv = New-Ctl 'FlatButton' $d 326 456 176 36; $btnExpCsv.Text = T 'btnExportCsv'
+    $btnReset  = New-Ctl 'FlatButton' $d 510 456 120 36; $btnReset.Text = T 'btnResetStats'; $btnReset.Danger = $true
     $btnClose  = New-Ctl 'FlatButton' $d 680 456 120 36; $btnClose.Text = T 'btnClose'
 
     $ctx = @{ d = $d; lv = $lv; lblSum = $lblSum; btnRef = $btnRef; btnSend = $btnSend; rows = @() }
 
     $load = {
-        $ctx.rows = @(Read-UptimeStats)
+        $rawRows = @(Read-UptimeStats)
+        $gDown = New-Object System.Collections.ArrayList
+        $gAct  = New-Object System.Collections.ArrayList
+        $gPau  = New-Object System.Collections.ArrayList
+        foreach ($r in $rawRows) {
+            if ($r.LastStatus -eq 'PAUSED') { [void]$gPau.Add($r) }
+            elseif ($r.LastStatus -eq 'DOWN') { [void]$gDown.Add($r) }
+            else { [void]$gAct.Add($r) }
+        }
+        $ordered = New-Object System.Collections.ArrayList
+        foreach ($r in $gDown) { [void]$ordered.Add($r) }
+        foreach ($r in $gAct)  { [void]$ordered.Add($r) }
+        foreach ($r in $gPau)  { [void]$ordered.Add($r) }
+        $ctx.rows = [object[]]$ordered.ToArray()
+
+        $savedTop = -1
+        try { if ($ctx.lv.TopItem) { $savedTop = $ctx.lv.TopItem.Index } } catch {}
         $ctx.lv.BeginUpdate()
         try {
             $ctx.lv.Items.Clear()
@@ -1890,10 +2049,10 @@ function Show-UptimeStats {
                     [void]$it.SubItems.Add((T 'livePaused'))
                 } elseif ($r.Uptime -ge 0) {
                     $sumU += $r.Uptime; $cntU++
-                    $it.Tag = if ($r.Uptime -ge 99.0) { 'UP' } elseif ($r.Uptime -ge 95.0) { 'WAIT' } else { 'DOWN' }
+                    $it.Tag = if ($r.LastStatus -eq 'DOWN') { 'DOWN' } elseif ($r.Uptime -ge 99.0) { 'UP' } elseif ($r.Uptime -ge 95.0) { 'WAIT' } else { 'DOWN' }
                     [void]$it.SubItems.Add(('{0:F2}%' -f $r.Uptime))
                 } else {
-                    $it.Tag = 'WAIT'
+                    $it.Tag = if ($r.LastStatus -eq 'DOWN') { 'DOWN' } else { 'WAIT' }
                     [void]$it.SubItems.Add('—')
                 }
                 $totOut += $r.Outages
@@ -1911,6 +2070,9 @@ function Show-UptimeStats {
             }
         } finally {
             $ctx.lv.EndUpdate()
+        }
+        if ($savedTop -gt 0 -and $ctx.lv.Items.Count -gt 0) {
+            try { $ctx.lv.TopItem = $ctx.lv.Items[[Math]::Min($savedTop, $ctx.lv.Items.Count - 1)] } catch {}
         }
     }.GetNewClosure()
 
@@ -1952,19 +2114,35 @@ function Show-UptimeStats {
     $btnExpCsv.Add_Click({
         if ($ctx.rows.Count -eq 0) { Show-Msg (T 'capInfo') (T 'statsEmpty') 0 $ctx.d; return }
         $sfd = New-Object System.Windows.Forms.SaveFileDialog
-        $sfd.Filter = 'CSV (*.csv)|*.csv'
-        $sfd.FileName = ('NetPulse_Uptime_{0:yyyyMMdd}.csv' -f (Get-Date))
+        $sfd.Filter = 'CSV (*.csv)|*.csv|TXT (*.txt)|*.txt'
+        $sfd.FileName = ('NetPulse_Uptime_{0:yyyyMMdd}' -f (Get-Date))
         if ($sfd.ShowDialog($ctx.d) -eq 'OK') {
             try {
+                $ext = [IO.Path]::GetExtension($sfd.FileName).ToLowerInvariant()
                 $sb = New-Object System.Text.StringBuilder
-                [void]$sb.AppendLine('Alias,Method,Target,UptimePct,Outages,AvgMs,TotalChecks,Status')
-                foreach ($r in $ctx.rows) {
-                    $al = '"' + ($r.Alias -replace '"', '""') + '"'
-                    $up = if ($r.Uptime -ge 0) { '{0:F2}' -f $r.Uptime } else { '' }
-                    $ms = if ($r.AvgMs -ge 0) { $r.AvgMs.ToString() } else { '' }
-                    [void]$sb.AppendLine("$al,$($r.Kind),`"$($r.Host)`",$up,$($r.Outages),$ms,$($r.Total),$($r.LastStatus)")
+                if ($ext -eq '.txt') {
+                    [void]$sb.AppendLine("$AppName $AppVerText - $(T 'statsTitle') ($(Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))")
+                    [void]$sb.AppendLine($ctx.lblSum.Text)
+                    [void]$sb.AppendLine(('-' * 108))
+                    [void]$sb.AppendLine(('{0,-8} {1,-6} {2,-32} {3,-26} {4,10} {5,7} {6,8} {7,7}' -f 'STATUS', 'METHOD', 'TARGET', 'ALIAS', 'UPTIME', 'OUTAGE', 'AVG MS', 'CHECKS'))
+                    [void]$sb.AppendLine(('-' * 108))
+                    foreach ($r in $ctx.rows) {
+                        $al = if ($r.Alias) { $r.Alias } else { '—' }
+                        $up = if ($r.LastStatus -eq 'PAUSED') { T 'livePaused' } elseif ($r.Uptime -ge 0) { '{0:F2}%' -f $r.Uptime } else { '—' }
+                        $ms = if ($r.AvgMs -ge 0) { "$($r.AvgMs) ms" } else { '—' }
+                        [void]$sb.AppendLine(('{0,-8} {1,-6} {2,-32} {3,-26} {4,10} {5,7} {6,8} {7,7}' -f $r.LastStatus, $r.Kind, $r.Host, $al, $up, $r.Outages, $ms, $r.Total))
+                    }
+                    [IO.File]::WriteAllText($sfd.FileName, $sb.ToString(), (New-Object System.Text.UTF8Encoding $false))
+                } else {
+                    [void]$sb.AppendLine('Alias,Method,Target,UptimePct,Outages,AvgMs,TotalChecks,Status')
+                    foreach ($r in $ctx.rows) {
+                        $al = '"' + ($r.Alias -replace '"', '""') + '"'
+                        $up = if ($r.Uptime -ge 0) { '{0:F2}' -f $r.Uptime } else { '' }
+                        $ms = if ($r.AvgMs -ge 0) { $r.AvgMs.ToString() } else { '' }
+                        [void]$sb.AppendLine("$al,$($r.Kind),`"$($r.Host)`",$up,$($r.Outages),$ms,$($r.Total),$($r.LastStatus)")
+                    }
+                    [IO.File]::WriteAllText($sfd.FileName, $sb.ToString(), (New-Object System.Text.UTF8Encoding $true))
                 }
-                [IO.File]::WriteAllText($sfd.FileName, $sb.ToString(), (New-Object System.Text.UTF8Encoding $true))
                 Show-Msg (T 'capSuccess') (T 'msgExportDone' $ctx.rows.Count $sfd.FileName) 4 $ctx.d
             } catch {
                 Show-Msg (T 'capError') $_.Exception.Message 2 $ctx.d
@@ -1984,16 +2162,43 @@ function Show-UptimeStats {
         $sb = New-Object System.Text.StringBuilder
         $sumU = 0.0; $cntU = 0
         $srcRows = if ($ctx.rows.Count -gt 0) { $ctx.rows } else {
-            @(Get-TargetEntries | ForEach-Object { [pscustomobject]@{ Host=$_.Host; Kind=$_.Kind; Alias=$_.Alias; Uptime=-1.0; Outages=0; AvgMs=-1; LastStatus=$(if($_.Paused){'PAUSED'}else{'UP'}) } })
+            @(Get-TargetEntries | ForEach-Object { [pscustomobject]@{ Host=$_.Host; Kind=$_.Kind; Alias=$_.Alias; Uptime=-1.0; Outages=0; AvgMs=-1; Total=0; LastStatus=$(if($_.Paused){'PAUSED'}else{'UNKNOWN'}) } })
         }
+        $rm = [PMUI.NetHelper]::LoadReportStrings($App.Lang, $ScriptDir)
+        $gDown = New-Object System.Collections.ArrayList
+        $gUp   = New-Object System.Collections.ArrayList
+        $gPau  = New-Object System.Collections.ArrayList
+        $gUnk  = New-Object System.Collections.ArrayList
         foreach ($r in $srcRows) {
-            $disp = if ($r.Alias) { "$($r.Alias) ($($r.Host))" } else { $r.Host }
-            if ($r.Uptime -ge 0 -and $r.LastStatus -ne 'PAUSED') { $sumU += $r.Uptime; $cntU++ }
-            $pctTxt = if ($r.LastStatus -eq 'PAUSED') { T 'livePaused' } elseif ($r.Uptime -ge 0) { '{0:F2}%' -f $r.Uptime } else { '—' }
-            $pCol = if ($r.LastStatus -eq 'PAUSED') { '#64748b' } elseif ($r.Uptime -lt 0 -or $r.Uptime -ge 99.0) { '#16a34a' } elseif ($r.Uptime -ge 95.0) { '#d97706' } else { '#dc2626' }
-            $msTxt = if ($r.AvgMs -ge 0) { "$($r.AvgMs) ms" } else { '—' }
-            [void]$sb.AppendFormat("<tr style='border-bottom:1px solid #e2e8f0;'><td style='padding:8px 10px;'><b>{0}</b></td><td style='padding:8px 10px;color:#64748b;'>{1}</td><td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td><td style='padding:8px 10px;'>{4}</td><td style='padding:8px 10px;'>{5}</td></tr>",
-                [System.Net.WebUtility]::HtmlEncode($disp), [System.Net.WebUtility]::HtmlEncode($r.Kind), $pCol, [System.Net.WebUtility]::HtmlEncode($pctTxt), $r.Outages, [System.Net.WebUtility]::HtmlEncode($msTxt))
+            if ($r.LastStatus -eq 'PAUSED') { [void]$gPau.Add($r) }
+            elseif ($r.LastStatus -eq 'DOWN') { [void]$gDown.Add($r) }
+            elseif ($r.LastStatus -eq 'UP' -or $r.Uptime -ge 0) { [void]$gUp.Add($r) }
+            else { [void]$gUnk.Add($r) }
+        }
+        $pausedLbl = if ($rm.ContainsKey('sumPaused')) { $rm['sumPaused'] } else { T 'livePaused' }
+        $groups = @(
+            @{ List=$gDown; Key='grpDown';    Bg='#fef2f2'; Fg='#991b1b'; Icon='&#9679;' },
+            @{ List=$gUp;   Key='grpUp';      Bg='#f0fdf4'; Fg='#166534'; Icon='&#9679;' },
+            @{ List=$gPau;  Key='grpPaused';  Bg='#f1f5f9'; Fg='#475569'; Icon='&#10074;&#10074;' },
+            @{ List=$gUnk;  Key='grpUnknown'; Bg='#f8fafc'; Fg='#475569'; Icon='&#9675;' }
+        )
+        foreach ($g in $groups) {
+            if ($g.List.Count -eq 0) { continue }
+            $hdrFmt = if ($rm.ContainsKey($g.Key)) { $rm[$g.Key] } else { '{0}' }
+            $hdrTxt = [string]::Format($hdrFmt, $g.List.Count)
+            [void]$sb.AppendFormat("<tr style='background:{0};border-top:2px solid #e2e8f0;border-bottom:1px solid #e2e8f0;'><td colspan='5' style='padding:7px 10px;font-weight:700;font-size:12px;color:{1};'>{2} {3}</td></tr>",
+                $g.Bg, $g.Fg, $g.Icon, [System.Net.WebUtility]::HtmlEncode($hdrTxt))
+            foreach ($r in $g.List) {
+                $disp = if ($r.Alias) { "$($r.Alias) ($($r.Host))" } else { $r.Host }
+                $isP = ($r.LastStatus -eq 'PAUSED')
+                if ($r.Uptime -ge 0 -and -not $isP) { $sumU += $r.Uptime; $cntU++ }
+                $pctTxt = if ($isP) { $pausedLbl } elseif ($r.Uptime -ge 0) { '{0:F2}%' -f $r.Uptime } else { '—' }
+                $pCol = if ($isP -or $r.Uptime -lt 0) { '#64748b' } elseif ($r.Uptime -ge 99.0) { '#16a34a' } elseif ($r.Uptime -ge 95.0) { '#d97706' } else { '#dc2626' }
+                $nCol = if ($isP) { '#64748b' } else { '#1e293b' }
+                $msTxt = if ($r.AvgMs -ge 0) { "$($r.AvgMs) ms" } else { '—' }
+                [void]$sb.AppendFormat("<tr style='border-bottom:1px solid #e2e8f0;'><td style='padding:8px 10px;color:{6};'><b>{0}</b></td><td style='padding:8px 10px;color:#64748b;'>{1}</td><td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td><td style='padding:8px 10px;'>{4}</td><td style='padding:8px 10px;'>{5}</td></tr>",
+                    [System.Net.WebUtility]::HtmlEncode($disp), [System.Net.WebUtility]::HtmlEncode($r.Kind), $pCol, [System.Net.WebUtility]::HtmlEncode($pctTxt), $r.Outages, [System.Net.WebUtility]::HtmlEncode($msTxt), $nCol)
+            }
         }
         $avg = if ($cntU -gt 0) { $sumU / $cntU } else { 100.0 }
         $ctx.btnSend.Enabled = $false
@@ -2726,16 +2931,19 @@ function Invoke-ImportTargets {
                 }
             }
             $added = 0; $skipped = 0
+            $newlyImp = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
             foreach ($e in $imported) {
                 if ($seen.Add($e.Host)) {
                     $final.Add($e)
+                    $newlyImp.Add($e)
                     $added++
                 } else {
                     $skipped++
                 }
             }
             Set-TargetEntries @($final)
-            Save-ConfigSilent
+            [void](Save-ConfigSilent)
+            Invoke-QuickProbeTargets @($newlyImp)
             $notes = New-Object System.Collections.Generic.List[string]
             if ($skipped -gt 0) { $notes.Add((T 'msgImportDupPart' $skipped)) }
             if ($invalid -gt 0) { $notes.Add((T 'msgImportInvPart' $invalid)) }
@@ -2799,7 +3007,8 @@ function Invoke-EditSelectedTargets {
             }
         }
         Set-TargetEntries @($final)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets $newEntries
     } else {
         $selEntries = @($selIdx | ForEach-Object { $all[$_] })
         $opt = Show-BulkEditTargets $selEntries
@@ -2809,20 +3018,22 @@ function Invoke-EditSelectedTargets {
         foreach ($si in $selIdx) { [void]$selSet.Add($si) }
         $final = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         $seen  = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+        $probed = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         for ($i = 0; $i -lt $all.Count; $i++) {
             if ($selSet.Contains($i)) {
                 if ($opt.Append) {
                     if ($seen.Add($all[$i].Host)) { $final.Add($all[$i]) }
                 }
                 foreach ($ne in (Convert-EntryToSpecs $all[$i] $opt)) {
-                    if ($seen.Add($ne.Host)) { $final.Add($ne) }
+                    if ($seen.Add($ne.Host)) { $final.Add($ne); $probed.Add($ne) }
                 }
             } else {
                 if ($seen.Add($all[$i].Host)) { $final.Add($all[$i]) }
             }
         }
         Set-TargetEntries @($final)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets @($probed)
     }
 }
 
@@ -2836,17 +3047,19 @@ function Invoke-QuickSwitchMethod($Opt) {
     $all   = Get-TargetEntries
     $final = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
     $seen  = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    $probed = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
     for ($i = 0; $i -lt $all.Count; $i++) {
         if ($selSet.Contains($i)) {
             foreach ($ne in (Convert-EntryToSpecs $all[$i] $Opt)) {
-                if ($seen.Add($ne.Host)) { $final.Add($ne) }
+                if ($seen.Add($ne.Host)) { $final.Add($ne); $probed.Add($ne) }
             }
         } else {
             if ($seen.Add($all[$i].Host)) { $final.Add($all[$i]) }
         }
     }
     Set-TargetEntries @($final)
-    Save-ConfigSilent
+    [void](Save-ConfigSilent)
+    Invoke-QuickProbeTargets @($probed)
 }
 
 function Sync-TargetsToConfig {
@@ -2873,6 +3086,8 @@ function Invoke-DeleteSelectedTargets {
             $bar.SplitMode = $false; $bar.Value = 0; $bar.Error = $false; $bar.OkMode = $false
             $lblDetail.Text = T 'statusNoTargets'
         }
+    } elseif ($App.SvcState -eq 'Running') {
+        [void](Refresh-ServiceStatus)
     }
     $App.Dirty = $false
 }
@@ -2897,10 +3112,20 @@ function Invoke-TogglePauseTargets {
     $all = Get-TargetEntries
     $anyActive = $false
     foreach ($si in $selIdx) { if (-not $all[$si].Paused) { $anyActive = $true; break } }
-    foreach ($si in $selIdx) { $all[$si].Paused = $anyActive }
+    $toggledHosts = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    $resumed = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
+    foreach ($si in $selIdx) {
+        $all[$si].Paused = $anyActive
+        [void]$toggledHosts.Add($all[$si].Host)
+        if (-not $anyActive) { $resumed.Add($all[$si]) }
+    }
     Set-TargetEntries $all
-    foreach ($si in $selIdx) { if ($si -lt $tvTargets.List.Items.Count) { $tvTargets.List.Items[$si].Selected = $true } }
-    Save-ConfigSilent
+    foreach ($it in $tvTargets.List.Items) {
+        if ($it.Tag -is [PMUI.TargetEntry] -and $toggledHosts.Contains($it.Tag.Host)) { $it.Selected = $true }
+    }
+    [void](Save-ConfigSilent)
+    if ($resumed.Count -gt 0) { Invoke-QuickProbeTargets @($resumed) }
+    elseif ($App.SvcState -eq 'Running') { [void](Refresh-ServiceStatus) }
 }
 
 $TargetCtxMenu.Add_Opening({
@@ -2940,12 +3165,14 @@ $btnAddTarget.Add_Click({
         }
         $cur = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+        $newlyAdded = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         foreach ($e in (Get-TargetEntries)) { [void]$seen.Add($e.Host); $cur.Add($e) }
         foreach ($ne in ([PMUI.TargetEntry]::ParseLines($line))) {
-            if ($seen.Add($ne.Host)) { $cur.Add($ne) }
+            if ($seen.Add($ne.Host)) { $cur.Add($ne); $newlyAdded.Add($ne) }
         }
         Set-TargetEntries @($cur)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets @($newlyAdded)
     }
 })
 
@@ -2994,8 +3221,29 @@ $btnTestMail.Add_Click({
     }
 
     $targets = Get-TargetEntries
+    $statMap = @{}
+    try {
+        $parsedStats = Read-UptimeStats
+        foreach ($sr in $parsedStats) { $statMap[$sr.Host.ToLowerInvariant()] = $sr.LastStatus }
+    } catch {}
+    $tDown = New-Object System.Collections.ArrayList
+    $tUp   = New-Object System.Collections.ArrayList
+    $tPau  = New-Object System.Collections.ArrayList
+    $tUnk  = New-Object System.Collections.ArrayList
+    foreach ($t in $targets) {
+        if ($t.Paused) {
+            [void]$tPau.Add($t.Display)
+        } else {
+            $k = $t.Host.ToLowerInvariant()
+            $st = [string]$App.TargetStatus[$k]
+            if (-not $st -and $statMap.ContainsKey($k)) { $st = [string]$statMap[$k] }
+            if ($st -eq 'DOWN') { [void]$tDown.Add($t.Display) }
+            elseif ($st -eq 'UP') { [void]$tUp.Add($t.Display) }
+            else { [void]$tUnk.Add($t.Display) }
+        }
+    }
     $summaryHtml = if ($targets.Count -gt 0) {
-        ($targets | ForEach-Object { [System.Net.WebUtility]::HtmlEncode($_.Display) }) -join '<br>'
+        [PMUI.NetHelper]::BuildGroupedTargetsHtml($App.Lang, $ScriptDir, [string[]]$tDown.ToArray([string]), [string[]]$tUp.ToArray([string]), [string[]]$tPau.ToArray([string]), [string[]]$tUnk.ToArray([string]))
     } else {
         '—'
     }
