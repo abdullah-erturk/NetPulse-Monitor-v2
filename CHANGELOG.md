@@ -5,6 +5,27 @@
 
 ## Sürüm Geçmişi
 
+### v2.1 — Güvenlik, E-Posta Gruplama, Çoklu Dil ve Arayüz İyileştirmeleri
+
+#### Yeni Özellikler
+
+- **7 Yeni Dil Desteği (Toplam 9 Dil):** Türkçe (`tr`) ve İngilizce (`en`) yanına **Almanca (`de`)**, **İspanyolca (`es`)**, **Fransızca (`fr`)**, **İtalyanca (`it`)**, **Felemenkçe (`nl`)**, **Rusça (`ru`)** ve **Ukraynaca (`uk`)** hem arayüz (`src\lang\`) hem HTML e-posta rapor şablonlarına (`src\report_lang\`) gömüldü.
+- **Duruma Göre Gruplu E-Posta Raporları:** **Test e-maili**, **Özeti şimdi gönder** ve **Günlük Durum Özeti** e-postaları tüm hedefleri renkli durum gruplarına (**Erişilemeyen**, **Erişilebilir**, **Duraklatılan**, **Henüz Kontrol Edilmeyen**) ayırarak listeler.
+- **Uptime İstatistikleri CSV / TXT Dışa Aktarma:** Dışa aktarma düğmesi **CSV/TXT dışa aktar** olarak güncellendi; Excel uyumlu `.csv` çıktısının yanı sıra tarih, özet ve hizalı sütunlarla okunaklı `.txt` raporu dışa aktarımı eklendi.
+- **Ertelenmiş Sessiz Saat Kurtarma E-Postası:** Bakım penceresinden önce kesinti e-postası gitmiş bir hedef sessiz saat içinde düzelirse kurtarma e-postası kuyruğa alınır; sessiz saat sona erdiğinde hedef hâlâ ayaktaysa otomatik olarak iletilir.
+
+#### İyileştirmeler ve Hata Düzeltmeleri
+
+- **SMTP TLS Zorunluluğu:** Hem arayüzdeki `SmtpSender` hem Windows servisindeki `SendSmtpRaw` içinde TLS aktif değilken `AUTH` yapılması engellenerek kimlik bilgilerinin düz metin gönderilmesi önlendi.
+- **DPAPI Parola Koruması & Düz Metin Desteği:** Başka bir makinede şifrelenmiş çözülemeyen DPAPI verisi algılandığında şifreli metin parola olarak kullanılmaz, açılışta kullanıcıya uyarı gösterilir ve yeni parola girilene kadar otomatik kayıt mevcut `SmtpPass` değerini silmez; `config.ini` içine elle yazılan düz metin parolalar da desteklenir.
+- **Sessiz Saat & Günlük Özet Güvenilirliği:** Sessiz saatlerde bastırılan kesinti/SSL uyarılarının soğuma sayaçlarını tüketmesi ve kesinti maili gitmemiş hedefler için gereksiz düzelme maili gönderilmesi giderildi. Günlük özet yalnızca gönderim başarılı olduğunda o gün için tamamlandı sayılır; geçici SMTP hatasında aynı gün içinde yeniden denenir.
+- **Kayıt Hatası & Servis Kurulum Kontrolü:** `config.ini` yazılamadığında hata gizlenmeden bildirilir ve Windows servisi kurulumu eski ayarlarla devam etmeden iptal edilir.
+- **Hedef Gruplama & Kaydırma (Scroll) Sabitleme:** Duraklatılan hedefler ana hedef tablosunda, **Canlı hedef durumu** penceresinde ve **Uptime istatistikleri** ekranında en altta alt alta (erişilemeyenler Uptime tablosunda en üstte) gruplanır. **Canlı hedef durumu** yenilemelerinde satırlar yerinde (in-place) güncellenerek kaydırma konumunun yukarı atlaması giderildi.
+- **Yeni Hedefler İçin Anlık Durum Kontrolü:** Hedef ekleme, düzenleme, içe aktarma, ağ keşfi ve devam ettirme işlemlerinde **Canlı durum** açılmasına gerek kalmadan yeni hedefler arka planda anında kontrol edilir ve çalışan servis sayacı kesintisiz güncellenir.
+- **CSV İçe Aktarma Düzeltmesi:** Dışa aktarılan `.csv` dosyalarının (protokol önekli hedefler, `Paused` durumu ve tırnak içi virgüllü takma adlar dahil) kayıpsız geri içe aktarılması sağlandı.
+
+---
+
 ### v2.0 — NetPulse Monitor (Yeni Nesil Sürüm)
 
 > **NetPulse Monitor v2**, eski **[Ping Monitor](https://github.com/abdullah-erturk/Ping-Monitor)** projesinin mimari, arayüz ve izleme motoru baştan tasarlanarak oluşturulan çok protokollü yeni nesil sürümüdür.
@@ -56,6 +77,27 @@
 <summary><b>🇬🇧 English</b></summary>
 
 ## Version History
+
+### v2.1 — Security Hardening, Grouped Reports, 9 Languages & UX Fixes
+
+#### New Features
+
+- **7 New Languages (9 Total):** Added **German (`de`)**, **Spanish (`es`)**, **French (`fr`)**, **Italian (`it`)**, **Dutch (`nl`)**, **Russian (`ru`)**, and **Ukrainian (`uk`)** across both UI strings (`src\lang\`) and HTML e-mail report templates (`src\report_lang\`).
+- **Status-Grouped HTML E-Mail Reports:** **Test e-mail**, on-demand **Send summary now**, and scheduled **Daily Uptime Summary** e-mails now group all configured targets into color-coded sections (**Unreachable**, **Reachable**, **Paused**, **Not Yet Checked**).
+- **Uptime Statistics CSV / TXT Export:** Updated the Uptime Statistics export button to **Export CSV/TXT**, letting users save either an Excel-ready UTF-8 BOM `.csv` or a cleanly aligned `.txt` report.
+- **Deferred Quiet-Hours Recovery E-Mails:** If a target alerted before a maintenance window and recovers during quiet hours, its recovery e-mail is queued and delivered automatically once quiet hours end (provided the target is still up).
+
+#### Improvements & Bug Fixes
+
+- **Mandatory TLS Before SMTP `AUTH`:** Both the GUI (`SmtpSender`) and Windows Service (`SendSmtpRaw`) now abort SMTP authentication if TLS is not active, preventing credentials from ever being sent in plaintext.
+- **DPAPI Decrypt Warning & Plaintext Fallback:** Undecryptable DPAPI blobs (e.g. `config.ini` moved from another PC) are detected by header, never re-encrypted as passwords, trigger a clear startup warning, and are preserved during unrelated auto-saves until the user enters a new password; manually entered plaintext passwords in `config.ini` remain supported.
+- **Quiet-Hours & Daily Summary Reliability:** Prevented quiet hours from consuming outage/SSL alert cooldown timestamps or emitting orphan recovery e-mails when no down alert was sent. Daily summary e-mails now mark the day complete only on successful delivery and retry later the same day after transient SMTP errors.
+- **Config Write Error Propagation:** `Save-ConfigSilent` now reports write failures instead of swallowing exceptions, preventing monitoring start or Windows Service installation with a stale `config.ini`.
+- **Target Grouping & Scroll Preservation:** Paused targets are grouped together at the bottom of the main target list, **Live target status**, and **Uptime statistics** (with unreachable targets surfaced at the top of Uptime statistics). Live status refreshes now update rows in-place so the scrollbar never jumps back to the top.
+- **Instant Probe for Newly Added Targets:** Adding, editing, importing, discovering, or resuming targets now triggers an immediate background probe and keeps the running service status bar updated without needing to open **Live status**.
+- **Lossless CSV Export/Import Roundtrip:** Fixed CSV import duplicating protocol prefixes (`auto://`, `https://`, `dns://`), added quote-aware comma parsing, and restored the `Paused` column on import.
+
+---
 
 ### v2.0 — NetPulse Monitor (Next-Generation Release)
 

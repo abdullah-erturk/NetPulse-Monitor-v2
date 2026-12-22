@@ -1,6 +1,6 @@
 <# : hybrid batch + powershell script
 @set "NP_SCRIPT=%~f0"&set "NP_ARGS=%*"
-@powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "$t=[IO.File]::ReadAllText($env:NP_SCRIPT,[Text.Encoding]::UTF8);$i=$t.IndexOf('#'+'>');$ok=$false;if($i -ge 0){$b=$t.Substring($i+2).Replace([string][char]13+[char]10,[string][char]10).Replace([string][char]13,[string][char]10);$h=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($b))).Replace('-','').ToLowerInvariant();$ok=($h -eq 'abbd67b95d9eb5e90df1b25f7bfd551d5c88ecb39894b9852512108d67d62915')};if(-not $ok){$ms=@{'en'='NetPulse Monitor.cmd appears modified or corrupted (SHA-256 verification failed).\n\nFor your security, execution has been stopped. Please download a fresh copy or rebuild it using src\\build.ps1.';'tr'='NetPulse Monitor.cmd dosyas\u0131 de\u011fi\u015ftirilmi\u015f veya bozulmu\u015f g\u00f6r\u00fcn\u00fcyor (SHA-256 do\u011frulamas\u0131 ba\u015far\u0131s\u0131z).\n\nG\u00fcvenli\u011finiz i\u00e7in \u00e7al\u0131\u015ft\u0131rma durduruldu. L\u00fctfen temiz bir kopya indirin veya src\\build.ps1 ile yeniden derleyin.'};$sl=[string](Get-ItemProperty 'HKCU:\Software\abdullah-erturk\NetPulseMonitor' -Name Language -EA 0).Language;$u=Get-UICulture;$m=$null;foreach($c in $sl.ToLowerInvariant(),$u.Name.ToLowerInvariant(),$u.TwoLetterISOLanguageName.ToLowerInvariant()){if($c -and $ms.ContainsKey($c)){$m=$ms[$c];break}};if(-not $m){$m=$ms['en']};Add-Type -AssemblyName System.Windows.Forms,System.Drawing;[Windows.Forms.Application]::EnableVisualStyles();$url='https://github.com/abdullah-erturk';$f=New-Object Windows.Forms.Form -Property @{Text='NetPulse Monitor';StartPosition='CenterScreen';FormBorderStyle='FixedDialog';MaximizeBox=$false;MinimizeBox=$false;ShowIcon=$false;TopMost=$true;Font=(New-Object Drawing.Font('Segoe UI',9.5))};$pb=New-Object Windows.Forms.PictureBox -Property @{Image=[Drawing.SystemIcons]::Error.ToBitmap();Location='20,22';Size='36,36';SizeMode='Zoom'};$lb=New-Object Windows.Forms.Label -Property @{Text=[regex]::Unescape($m);Location='70,20';AutoSize=$true;MaximumSize='390,0'};$f.Controls.AddRange(@($pb,$lb));$y=[Math]::Max(68,$lb.Bottom+12);$lk=New-Object Windows.Forms.LinkLabel -Property @{Text=$url;Location=('70,'+$y);AutoSize=$true};$lk.Add_LinkClicked({Start-Process $url});$by=$y+34;$bt=New-Object Windows.Forms.Button -Property @{Text='OK';DialogResult='OK';Location=('372,'+$by);Size='88,28'};$f.ClientSize=('480,'+($by+44));$f.AcceptButton=$bt;$f.CancelButton=$bt;$f.Controls.AddRange(@($lk,$bt));[void]$f.ShowDialog();exit 1};iex $t"&exit /b
+@powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "$t=[IO.File]::ReadAllText($env:NP_SCRIPT,[Text.Encoding]::UTF8);$i=$t.IndexOf('#'+'>');$ok=$false;if($i -ge 0){$b=$t.Substring($i+2).Replace([string][char]13+[char]10,[string][char]10).Replace([string][char]13,[string][char]10);$h=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($b))).Replace('-','').ToLowerInvariant();$ok=($h -eq '7863ab0fb4897ae271ce760011bb8e54007b7ee2008fb614b3dd9df1ae513fef')};if(-not $ok){$ms=@{'en'='NetPulse Monitor.cmd appears modified or corrupted (SHA-256 verification failed).\n\nFor your security, execution has been stopped. Please download a fresh copy or rebuild it using src\\build.ps1.';'de'='NetPulse Monitor.cmd scheint ge\u00e4ndert oder besch\u00e4digt worden zu sein (SHA-256-Pr\u00fcfung fehlgeschlagen).\n\nZu Ihrer Sicherheit wurde die Ausf\u00fchrung gestoppt. Bitte laden Sie eine neue Kopie herunter oder erstellen Sie sie mit src\\build.ps1 neu.';'es'='NetPulse Monitor.cmd parece haber sido modificado o da\u00f1ado (fall\u00f3 la verificaci\u00f3n SHA-256).\n\nPor su seguridad, se ha detenido la ejecuci\u00f3n. Descargue una copia nueva o reconstr\u00fayala con src\\build.ps1.';'fr'='NetPulse Monitor.cmd semble avoir \u00e9t\u00e9 modifi\u00e9 ou endommag\u00e9 (\u00e9chec de la v\u00e9rification SHA-256).\n\nPour votre s\u00e9curit\u00e9, l''ex\u00e9cution a \u00e9t\u00e9 arr\u00eat\u00e9e. Veuillez t\u00e9l\u00e9charger une nouvelle copie ou la reconstruire avec src\\build.ps1.';'it'='NetPulse Monitor.cmd sembra essere stato modificato o danneggiato (verifica SHA-256 non riuscita).\n\nPer la tua sicurezza, l''esecuzione \u00e8 stata interrotta. Scarica una nuova copia o ricostruiscila con src\\build.ps1.';'nl'='NetPulse Monitor.cmd lijkt te zijn gewijzigd of beschadigd (SHA-256-controle mislukt).\n\nVoor uw veiligheid is de uitvoering gestopt. Download een nieuwe kopie of bouw deze opnieuw met src\\build.ps1.';'ru'='\u0424\u0430\u0439\u043b NetPulse Monitor.cmd, \u043f\u043e\u0445\u043e\u0436\u0435, \u0431\u044b\u043b \u0438\u0437\u043c\u0435\u043d\u0451\u043d \u0438\u043b\u0438 \u043f\u043e\u0432\u0440\u0435\u0436\u0434\u0451\u043d (\u0441\u0431\u043e\u0439 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 SHA-256).\n\n\u0412 \u0446\u0435\u043b\u044f\u0445 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u0438 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043e. \u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 \u043d\u043e\u0432\u0443\u044e \u043a\u043e\u043f\u0438\u044e \u0438\u043b\u0438 \u043f\u0435\u0440\u0435\u0441\u043e\u0431\u0435\u0440\u0438\u0442\u0435 \u0435\u0451 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e src\\build.ps1.';'tr'='NetPulse Monitor.cmd dosyas\u0131 de\u011fi\u015ftirilmi\u015f veya bozulmu\u015f g\u00f6r\u00fcn\u00fcyor (SHA-256 do\u011frulamas\u0131 ba\u015far\u0131s\u0131z).\n\nG\u00fcvenli\u011finiz i\u00e7in \u00e7al\u0131\u015ft\u0131rma durduruldu. L\u00fctfen temiz bir kopya indirin veya src\\build.ps1 ile yeniden derleyin.';'uk'='\u0424\u0430\u0439\u043b NetPulse Monitor.cmd, \u0441\u0445\u043e\u0436\u0435, \u0431\u0443\u043b\u043e \u0437\u043c\u0456\u043d\u0435\u043d\u043e \u0430\u0431\u043e \u043f\u043e\u0448\u043a\u043e\u0434\u0436\u0435\u043d\u043e (\u043f\u043e\u043c\u0438\u043b\u043a\u0430 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u043a\u0438 SHA-256).\n\n\u0417\u0430\u0434\u043b\u044f \u0432\u0430\u0448\u043e\u0457 \u0431\u0435\u0437\u043f\u0435\u043a\u0438 \u0432\u0438\u043a\u043e\u043d\u0430\u043d\u043d\u044f \u0437\u0443\u043f\u0438\u043d\u0435\u043d\u043e. \u0411\u0443\u0434\u044c \u043b\u0430\u0441\u043a\u0430, \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0442\u0435 \u043d\u043e\u0432\u0443 \u043a\u043e\u043f\u0456\u044e \u0430\u0431\u043e \u043f\u0435\u0440\u0435\u0437\u0431\u0435\u0440\u0456\u0442\u044c \u0457\u0457 \u0437\u0430 \u0434\u043e\u043f\u043e\u043c\u043e\u0433\u043e\u044e src\\build.ps1.'};$sl=[string](Get-ItemProperty 'HKCU:\Software\abdullah-erturk\NetPulseMonitor' -Name Language -EA 0).Language;$u=Get-UICulture;$m=$null;foreach($c in $sl.ToLowerInvariant(),$u.Name.ToLowerInvariant(),$u.TwoLetterISOLanguageName.ToLowerInvariant()){if($c -and $ms.ContainsKey($c)){$m=$ms[$c];break}};if(-not $m){$m=$ms['en']};Add-Type -AssemblyName System.Windows.Forms,System.Drawing;[Windows.Forms.Application]::EnableVisualStyles();$url='https://github.com/abdullah-erturk';$f=New-Object Windows.Forms.Form -Property @{Text='NetPulse Monitor';StartPosition='CenterScreen';FormBorderStyle='FixedDialog';MaximizeBox=$false;MinimizeBox=$false;ShowIcon=$false;TopMost=$true;Font=(New-Object Drawing.Font('Segoe UI',9.5))};$pb=New-Object Windows.Forms.PictureBox -Property @{Image=[Drawing.SystemIcons]::Error.ToBitmap();Location='20,22';Size='36,36';SizeMode='Zoom'};$lb=New-Object Windows.Forms.Label -Property @{Text=[regex]::Unescape($m);Location='70,20';AutoSize=$true;MaximumSize='390,0'};$f.Controls.AddRange(@($pb,$lb));$y=[Math]::Max(68,$lb.Bottom+12);$lk=New-Object Windows.Forms.LinkLabel -Property @{Text=$url;Location=('70,'+$y);AutoSize=$true};$lk.Add_LinkClicked({Start-Process $url});$by=$y+34;$bt=New-Object Windows.Forms.Button -Property @{Text='OK';DialogResult='OK';Location=('372,'+$by);Size='88,28'};$f.ClientSize=('480,'+($by+44));$f.AcceptButton=$bt;$f.CancelButton=$bt;$f.Controls.AddRange(@($lk,$bt));[void]$f.ShowDialog();exit 1};iex $t"&exit /b
 
 #   NetPulse Monitor - agentless network, port, web, SSL & DNS monitoring service (multilingual)
 #   https://github.com/abdullah-erturk/
@@ -274,7 +274,7 @@ How would you like to import them?'
     statsEmpty = 'No statistics recorded yet. Data accumulates automatically while the Windows service runs.'
     statsSummary = 'Total {0} target(s) · Average Uptime: {1} · Total outages: {2}'
     btnSendSummary = 'Send summary now'
-    btnExportCsv = 'Export CSV'
+    btnExportCsv = 'Export CSV/TXT'
     btnResetStats = 'Reset'
     msgResetStatsConfirm = 'All recorded Uptime statistics will be cleared. Do you want to continue?'
     msgStatsCleared = 'Uptime statistics cleared.'
@@ -310,6 +310,1644 @@ Separate aliases with **-**, **|**, or **#** (use **space - space** for hyphenat
 • SMTP passwords are encrypted with **Windows DPAPI** (LocalMachine scope).
 • On NTFS volumes, **config.ini** permissions are restricted to authorized accounts.
 • **TLS 1.2** is used for SMTP on both **587 (STARTTLS)** and **465 (SSL/TLS)**.'
+}
+$Lang['de'] = @{
+    langName = 'Deutsch'
+    appSubtitle = 'Netzwerküberwachung und automatischer E-Mail-Benachrichtigungsdienst'
+    btnAbout = 'Über'
+    btnClose = 'Schließen'
+    btnOK = 'OK'
+    btnCancel = 'Abbrechen'
+    btnYes = 'Ja'
+    btnNo = 'Nein'
+    errIntegrity = 'NetPulse Monitor.cmd scheint geändert oder beschädigt worden zu sein (SHA-256-Prüfung fehlgeschlagen).
+
+Zu Ihrer Sicherheit wurde die Ausführung gestoppt. Bitte laden Sie eine neue Kopie herunter oder erstellen Sie sie mit src\build.ps1 neu.'
+    uacFail = 'Zum Ausführen von NetPulse Monitor sind Administratorrechte erforderlich.'
+    uiFail = 'Die Benutzeroberflächenbibliothek konnte nicht initialisiert werden.'
+    cardTargets = 'Ziele & Empfänger'
+    cardSmtp = 'SMTP- & Überwachungseinstellungen'
+    lblTargets = 'Ziele'
+    btnImport = 'Importieren'
+    tipImport = 'Ziele gesammelt aus .txt, .csv oder config.ini importieren'
+    btnAddTarget = '+ Hinzufügen'
+    tipEditTarget = 'Prüfverfahren und Parameter der ausgewählten Ziele bearbeiten'
+    tipDelTarget = 'Ausgewählte Ziele aus der Liste entfernen'
+    hintTargets = 'Zum Bearbeiten des Verfahrens / der Parameter doppelklicken oder rechtsklicken'
+    lblRecipients = 'E-Mail-Adressen der Empfänger (eine pro Zeile)'
+    lblSender = 'E-Mail-Adresse des Absenders'
+    lblSmtpServer = 'SMTP-Server'
+    lblSmtpPort = 'Port'
+    hintSmtpPort = '587 (STARTTLS) oder 465 (SSL/TLS) werden unterstützt'
+    lblSmtpUser = 'SMTP-Benutzername'
+    lblSmtpPass = 'Passwort oder App-Passwort'
+    tipShowPass = 'Passwort anzeigen / ausblenden'
+    lblInterval = 'Intervall (s)'
+    lblFailThresh = 'Anzahl fehlgeschlagener Prüfungen'
+    lblCooldown = 'Wiederholung (Min.)'
+    lblSslWarn = 'HTTPS-SSL-Warnung (verbleibende Tage)'
+    btnSave = 'Überwachung starten'
+    btnEdit = 'Stoppen / Bearbeiten'
+    btnTestMail = 'Test-E-Mail'
+    btnShowLog = 'Protokoll'
+    btnLiveStatus = 'Live-Status'
+    btnTools = 'Extras'
+    btnInstallSvc = 'Dienst installieren'
+    btnUninstallSvc = 'Dienst deinstallieren'
+    svcStatusPrefix = 'Dienststatus: {0}'
+    svcNotInstalled = 'Nicht installiert'
+    svcRunning = 'IN BETRIEB'
+    svcStopped = 'ANGEHALTEN'
+    svcStopping = 'Dienst wird angehalten...'
+    svcInstalling = 'Dienst wird kompiliert und installiert...'
+    svcRemoving = 'Dienst wird entfernt...'
+    svcDesc = 'Überwachungsdienst für Unternehmen, der Zielgeräte und Webdienste gleichzeitig überwacht und bei Ausfällen sofortige E-Mail-Benachrichtigungen sendet.'
+    statusIdle = 'Inaktiv — Live-Überwachung starten oder den Dienst installieren.'
+    statusSvcActive = 'Der Hintergrunddienst überwacht aktiv {0} Ziel(e).'
+    statusSvcOk = 'Hintergrunddienst ({0}/{1} erreichbar)'
+    statusSvcDown = 'Hintergrunddienst ({0}/{1} erreichbar) · Nicht erreichbar: {2}'
+    statusMonitoring = 'Live-Überwachung ({0}/{1} erreichbar)'
+    statusMonitoringDown = 'Live-Überwachung ({0}/{1} erreichbar) · Nicht erreichbar: {2}'
+    statusChecked = 'Letzte Prüfung ({0}/{1} erreichbar) — Überwachung angehalten'
+    statusCheckedDown = 'Letzte Prüfung ({0}/{1} erreichbar) · Nicht erreichbar: {2} — Überwachung angehalten'
+    statusNoTargets = 'Keine Ziele konfiguriert.'
+    statusAllPaused = 'Alle Ziele sind vorübergehend pausiert.'
+    statusChecking = '{0} Ziel(e) werden geprüft...'
+    statusSendingTest = 'Test-E-Mail wird gesendet...'
+    statusLastCheck = 'Letzte Prüfung: {0}'
+    tipTheme = 'Zwischen dunklem und hellem Design wechseln'
+    capSuccess = 'Erfolg'
+    capError = 'Fehler'
+    capWarning = 'Warnung'
+    capConfirm = 'Bestätigen'
+    capInfo = 'Information'
+    msgConfigSaved = 'Live-Überwachung gestartet.'
+    msgConfigEditing = 'Bearbeitungsmodus aktiviert.'
+    msgInvalidTarget = 'Bitte geben Sie mindestens eine gültige Ziel-IP-Adresse oder Domainadresse ein.'
+    msgInvalidInterval = 'Das Prüfintervall muss eine Zahl von mindestens 5 Sekunden sein.'
+    msgInvalidFailThresh = 'Der Schwellenwert für fehlgeschlagene Prüfungen muss eine Zahl zwischen 1 und 100 sein.'
+    msgInvalidCooldown = 'Die Wiederholungspause für Warnmeldungen muss zwischen 1 und 1440 Minuten liegen.'
+    msgInvalidSslDays = 'Der Schwellenwert für SSL-Warnungen muss zwischen 1 und 90 Tagen liegen.'
+    msgInvalidPort = 'Die Portnummer muss zwischen 1 und 65535 liegen.'
+    msgInvalidSmtp = 'Bitte geben Sie den SMTP-Server, den Port, den Absender, den Benutzernamen und mindestens eine E-Mail-Adresse des Empfängers ein.'
+    msgInvalidRecipient = 'Eine oder mehrere E-Mail-Adressen der Empfänger sind ungültig: {0}'
+    msgInvalidSender = 'Die E-Mail-Adresse des Absenders ist ungültig.'
+    msgTestMailSuccess = 'Test-E-Mail erfolgreich gesendet.'
+    msgTestMailFail = 'Die Test-E-Mail konnte nicht gesendet werden:
+
+{0}'
+    msgSvcInstalled = 'Der Dienst wurde erfolgreich kompiliert, installiert und gestartet.'
+    msgSvcInstallConfirm = 'Nicht gespeicherte Änderungen erkannt. Konfiguration vor der Dienstinstallation speichern?'
+    msgSvcRemoved = 'Der Dienst wurde erfolgreich angehalten und entfernt.'
+    msgSvcNotInstalled = 'Der Dienst ist derzeit nicht installiert.'
+    msgSvcRemoveConfirm = 'Der Windows-Dienst NetPulse Monitor wird angehalten und entfernt. Möchten Sie fortfahren?'
+    msgSvcNeedConfig = 'Bitte speichern Sie eine gültige Konfiguration, bevor Sie den Dienst installieren.'
+    msgSvcError = 'Dienstvorgang fehlgeschlagen:
+
+{0}'
+    logTitle = 'Dienstprotokoll'
+    logNotFound = 'Die Protokolldatei wurde noch nicht erstellt (service_log.txt).'
+    logEmpty = 'Die Protokolldatei ist derzeit leer.'
+    logInfo = '{0} Zeile(n) aus service_log.txt werden angezeigt'
+    btnRefresh = 'Aktualisieren'
+    btnCopyAll = 'Alles kopieren'
+    btnClearLog = 'Protokoll leeren'
+    btnSaveAs = 'Speichern unter...'
+    msgCopied = 'Protokollinhalt in die Zwischenablage kopiert.'
+    msgClearLogConfirm = 'Alle Einträge in service_log.txt werden gelöscht. Möchten Sie fortfahren?'
+    msgLogCleared = 'Protokolldatei erfolgreich geleert.'
+    msgLogSaved = 'Protokoll gespeichert unter:
+{0}'
+    liveTitle = 'Live-Status der Ziele'
+    liveSubtitle = 'Erreichbarkeit der konfigurierten Ziele in Echtzeit prüfen'
+    colAlias = 'Alias'
+    colMethod = 'Methode'
+    colHost = 'Ziel'
+    colStatus = 'Status'
+    colLatency = 'Latenz'
+    colChecked = 'Letzte Prüfung'
+    liveUp = 'ERREICHBAR'
+    liveDown = 'NICHT ERREICHBAR'
+    livePaused = 'PAUSIERT'
+    livePending = 'Wird geprüft...'
+    liveNoAlias = '—'
+    sslDaysShort = '{0} T.'
+    btnPingNow = 'Jetzt prüfen'
+    liveSummary = '{0} erreichbar · {1} nicht erreichbar · Gesamt: {2}  (Aktualisiert: {3})'
+    msgLiveAllOk = 'Alle Ziele sind erreichbar ({0}/{1}).'
+    msgLiveSomeDown = '{0}/{1} Ziel(e) erreichbar · {2} nicht erreichbar.'
+    msgLiveMore = '… und {0} weitere(s) Ziel(e).'
+    addTargetTitle = 'Überwachungsziel hinzufügen'
+    addTargetSub = 'Wählen Sie intelligente automatische Aktivitätsprüfung oder Prüfungen mit mehreren Protokollen'
+    addTargetMethod = 'Überwachungsmodus'
+    addModeAuto = 'Automatisch (intelligent)'
+    addModeCustom = 'Benutzerdefiniert / Mehrfachauswahl'
+    addAutoDesc = 'Zuerst wird ein ICMP-Ping versucht. Falls dieser blockiert wird, werden parallel 12 gängige Ports (3389, 445, 22, 443, 80, 8080, 1433, 3306, 5432, 554, 587, 9100) geprüft und die funktionierende Methode wird gespeichert (bei ausbleibender Antwort wird automatisch auf eine andere Methode zurückgegriffen).
+
+Tipp: Verwenden Sie „Benutzerdefiniert / Mehrfachauswahl“, um wichtige Web- oder Datenbankdienste unabhängig voneinander zu überwachen.'
+    btnPortProbe = 'Ports scannen'
+    btnPortProbeBusy = 'Scan läuft…'
+    btnPortProbeFound = '✓ {0} offen'
+    tipPortProbe = 'Prüft sofort 12 gängige Ports auf dem eingegebenen Host und hebt offene Ports hervor'
+    optAllOpenPorts = '★ Alle offenen Ports ({0})'
+    msgPortProbeNeedHost = 'Geben Sie unten eine IP-Adresse oder einen Hostnamen ein, bevor Sie Ports scannen.'
+    msgPortProbeNone = 'Auf diesem Host scheinen keine der gängigen Ports (3389, 445, 22, 1433, 3306, 5432, 554, 80, 443, 587, 8080, 9100) offen zu sein.'
+    msgPortProbeDnsFail = 'Der Zielhostname konnte nicht aufgelöst werden. Bitte überprüfen Sie die IP-Adresse oder den Hostnamen.'
+    addOptDns = 'DNS-Server (UDP 53)'
+    tipOptDns = 'Prüft bei einer IP, ob dieser Host DNS über UDP 53 bereitstellt; bei einer Domain wird die DNS-Auflösung geprüft'
+    addTargetHost = 'IP-Adresse, Hostname oder URL (z. B. 192.168.1.10)'
+    addTargetAlias = 'Alias (optional)'
+    addTargetPreview = 'Vorschau (wird während der Eingabe oben automatisch erstellt):'
+    addExamplePrefix = 'Syntaxbeispiel (geben Sie oben eine IP-Adresse oder einen Hostnamen ein):'
+    addExampleAlias = 'DNS-Server'
+    addTargetBtn = 'Zur Liste hinzufügen'
+    msgSelectMethod = 'Wählen Sie mindestens eine Prüfmethode aus.'
+    btnApply = 'Anwenden'
+    editTargetTitle = 'Ziel bearbeiten'
+    editTargetSub = 'Ändern Sie die Prüfmethode, den Port oder den Alias des ausgewählten Ziels'
+    bulkEditTitle = 'Ausgewählte Ziele bearbeiten ({0} Ziele)'
+    bulkEditSub = 'Neue Überwachungsmethode(n) auf alle ausgewählten Ziele anwenden (Aliase bleiben erhalten)'
+    bulkActionLabel = 'Aktion'
+    bulkActionReplace = 'Methode ersetzen'
+    bulkActionAdd = 'Methode hinzufügen'
+    bulkActionHint = '„Methode ersetzen“ stellt die ausgewählten Zeilen auf die neue Methode um. „Methode hinzufügen“ behält vorhandene Prüfungen bei und fügt neue Prüfzeilen hinzu (z. B. DNS neben Ping hinzufügen).'
+    ctxEditTarget = 'Bearbeiten...'
+    ctxPauseTarget = 'Anhalten / Fortsetzen'
+    ctxSetAuto = 'Zu „Automatisch (intelligent)“ wechseln'
+    ctxSetPing = 'Zu ICMP-Ping wechseln'
+    ctxSetDns = 'Zu DNS-Abfrage wechseln'
+    ctxSetHttps = 'Zu HTTPS wechseln'
+    ctxSetRdp = 'Zu TCP:3389 (RDP) wechseln'
+    ctxSelectAll = 'Alle auswählen'
+    ctxDelete = 'Auswahl löschen'
+    importTitle = 'Ziele aus Datei importieren'
+    importFilter = 'Zieldateien (*.txt;*.csv;*.ini)|*.txt;*.csv;*.ini|Text (*.txt)|*.txt|CSV (*.csv)|*.csv|Konfiguration (*.ini)|*.ini|Alle Dateien (*.*)|*.*'
+    msgImportEmpty = 'In der ausgewählten Datei wurden keine gültigen Ziele gefunden.'
+    msgImportMode = '{0} Ziel(e) in der Datei gefunden ({1} bereits in Ihrer Liste).
+
+Wie möchten Sie sie importieren?'
+    btnImportAppend = 'Anhängen'
+    btnImportReplace = 'Ersetzen'
+    msgImportDone = '{0} Ziel(e) importiert und in config.ini gespeichert.'
+    msgImportDoneNotes = '{0} neue(s) Ziel(e) ({1}) importiert und in config.ini gespeichert.'
+    msgImportDupPart = '{0} Duplikat(e) übersprungen'
+    msgImportInvPart = '{0} ungültige Zeile(n) übersprungen'
+    msgImportFail = 'Datei konnte nicht importiert werden:
+
+{0}'
+    mnuToolScan = 'Netzwerkerkennung / Subnetzscan...'
+    mnuToolStats = 'Verfügbarkeitsstatistik...'
+    mnuToolSched = 'Wartungsfenster und tägliche Zusammenfassung...'
+    mnuToolImport = 'Ziele importieren...'
+    mnuToolExport = 'Ziele exportieren (.txt / .csv)...'
+    exportTitle = 'Zielliste exportieren'
+    exportFilter = 'Textdatei (*.txt)|*.txt|CSV-Tabelle (*.csv)|*.csv'
+    msgExportDone = '{0} Eintrag/Einträge erfolgreich exportiert nach:
+{1}'
+    scanTitle = 'Netzwerkerkennung / Subnetzscan'
+    scanSub = 'Aktive Hosts und offene Verwaltungsports in einem Subnetz ermitteln'
+    scanAdapter = 'Netzwerkadapter / Subnetz (Schnellauswahl)'
+    scanTargetVlan = 'Konfiguriertes Ziel-VLAN ({0}.x)'
+    scanPrefix = 'Subnetzpräfix (erste 3 Oktette)'
+    scanStart = 'Start'
+    scanEnd = 'Ende'
+    scanPorts = 'Zusätzlich wichtige Ports prüfen (3389, 445, 22, 443, 80)'
+    scanDns = 'Hostnamen auflösen (DNS)'
+    btnScanStart = 'Scan starten'
+    btnScanStop = 'Anhalten'
+    scanColIp = 'IP-Adresse'
+    scanColHost = 'Hostname'
+    scanColPorts = 'Offene Ports'
+    scanColRec = 'Empfohlen'
+    scanFoundCount = '{0} Host(s) gefunden'
+    scanAddAuto = 'Automatisch (intelligent)'
+    scanAddRec = 'Empfohlene Methode'
+    scanAddBtn = 'Ausgewählte zur Liste hinzufügen'
+    msgInvalidSubnet = 'Geben Sie ein gültiges Subnetzpräfix mit 3 Oktetten ein (z. B. 192.168.1).'
+    msgInvalidRange = 'Die Start- und Endnummer des Hosts muss zwischen 1 und 254 liegen.'
+    msgScanSelectOne = 'Wählen Sie mindestens einen gefundenen Host zum Hinzufügen aus.'
+    msgScanAdded = '{0} neue(r) Host(s) zur Liste hinzugefügt ({1} bereits vorhanden).'
+    schedTitle = 'Wartungsfenster und tägliche Zusammenfassung'
+    schedSub = 'Legen Sie Ruhezeiten und geplante tägliche Berichte zur Verfügbarkeit fest'
+    schedQuietToggle = 'Wartungsfenster (während dieser Zeiten keine Warnungs-E-Mails senden)'
+    schedStart = 'Start (HH:MM)'
+    schedEnd = 'Ende (HH:MM)'
+    schedQuietHint = 'Beispiel: 03:00 – 03:30 (Zeitspannen über Mitternacht, z. B. 23:30 – 01:00, werden unterstützt)'
+    schedSumToggle = 'Tägliche Verfügbarkeitszusammenfassung per E-Mail senden'
+    schedSumTime = 'Sendezeit (HH:MM)'
+    schedSumHint = 'Der Windows-Dienst sendet täglich zu diesem Zeitpunkt eine zusammenfassende Tabelle mit allen Zielen.'
+    msgInvalidTime = 'Die Uhrzeit muss im 24-Stunden-Format HH:MM angegeben werden (00:00 – 23:59).'
+    msgSchedUpdated = 'Zeitplaneinstellungen in config.ini gespeichert.'
+    statsTitle = 'Verfügbarkeitsstatistiken'
+    statsSub = 'Zusammenfassung der Verfügbarkeit und durchschnittlichen Latenz, aufgezeichnet vom Hintergrunddienst'
+    statsColUptime = 'Verfügbarkeit %'
+    statsColOutages = 'Ausfälle'
+    statsColAvgMs = 'Ø ms'
+    statsColChecks = 'Prüfungen'
+    statsEmpty = 'Noch wurden keine Statistiken aufgezeichnet. Die Daten werden automatisch erfasst, während der Windows-Dienst ausgeführt wird.'
+    statsSummary = 'Insgesamt {0} Ziel(e) · Durchschnittliche Verfügbarkeit: {1} · Ausfälle insgesamt: {2}'
+    btnSendSummary = 'Bericht jetzt senden'
+    btnExportCsv = 'CSV/TXT exportieren'
+    btnResetStats = 'Zurücksetzen'
+    msgResetStatsConfirm = 'Alle aufgezeichneten Verfügbarkeitsstatistiken werden gelöscht. Möchten Sie fortfahren?'
+    msgStatsCleared = 'Verfügbarkeitsstatistiken gelöscht.'
+    msgSummarySent = 'E-Mail mit der Verfügbarkeitszusammenfassung erfolgreich gesendet.'
+    msgConfigSaveFail = 'config.ini konnte nicht gespeichert werden:
+
+{0}'
+    msgPassDecryptWarn = 'Das verschlüsselte SMTP-Passwort in config.ini konnte auf diesem Computer nicht entschlüsselt werden (möglicherweise wurde es auf einem anderen Computer verschlüsselt).
+
+Bitte geben Sie Ihr SMTP-Passwort erneut ein, damit E-Mail-Benachrichtigungen funktionieren. Der vorhandene Eintrag wird erst überschrieben, wenn Sie ein neues Passwort eingeben.'
+    aboutTitle = 'Über NetPulse Monitor'
+    aboutBy = 'Entwickelt von Abdullah ERTÜRK'
+    aboutHelp = '## Übersicht
+Überwacht Server, Netzwerkgeräte, TCP-Ports, Websites und DNS-Server vollständig agentenlos und sendet HTML-E-Mail-Benachrichtigungen bei Ausfällen, Wiederherstellungen und ablaufenden SSL-Zertifikaten.
+
+## Unterstützte Prüfmethoden und Aliase
+Kombinieren Sie beliebige Prüfmethoden pro Zeile oder verwenden Sie **+ Ziel hinzufügen** für Prüfungen mit **Auto (Smart)** oder **Mehrfachauswahl**:
+  auto://192.168.1.10 - Intelligente Erreichbarkeit (Ping oder 3389/22/443/80/445)
+  192.168.1.10 - Hauptserver (ICMP-Ping)
+  192.168.1.10:3389 - DNS-Server RDP (TCP-Port)
+  https://example.edu - Webportal (HTTP/S + SSL)
+  dns://192.168.1.2 - Internes DNS
+Trennen Sie Aliase mit **-**, **|** oder **#** (verwenden Sie **Leerzeichen - Leerzeichen** für Domains mit Bindestrich). **auto://** speichert die erste funktionierende Methode zwischen, um wiederholte Portscans zu vermeiden.
+
+## Benachrichtigungsregeln (Windows-Dienst)
+• Ziele werden parallel in dem konfigurierten **Intervall** (mindestens 5 s) geprüft.
+• Das Erreichen der konfigurierten **Fehleranzahl** löst eine **AUSFALL**-Benachrichtigungs-E-Mail aus.
+• Wiederholte Benachrichtigungen für dasselbe Ziel warten die konfigurierte **Wiederholungssperre** ab.
+• Sobald ein zuvor ausgefallenes Ziel wieder antwortet, wird automatisch eine **WIEDERHERSTELLUNGS**-E-Mail gesendet.
+• Wenn **HTTPS-SSL-Warnung** aktiviert ist, lösen ablaufende Zertifikate einmal täglich eine Benachrichtigung aus.
+
+## Sicherheit
+• SMTP-Passwörter werden mit **Windows DPAPI** (LocalMachine-Bereich) verschlüsselt.
+• Auf NTFS-Volumes sind die Berechtigungen für **config.ini** auf autorisierte Konten beschränkt.
+• Für SMTP wird sowohl bei **587 (STARTTLS)** als auch bei **465 (SSL/TLS)** **TLS 1.2** verwendet.'
+}
+$Lang['es'] = @{
+    langName = 'Español'
+    appSubtitle = 'Monitoreo de red y servicio automático de alertas por correo'
+    btnAbout = 'Acerca de'
+    btnClose = 'Cerrar'
+    btnOK = 'Aceptar'
+    btnCancel = 'Cancelar'
+    btnYes = 'Sí'
+    btnNo = 'No'
+    errIntegrity = 'NetPulse Monitor.cmd parece haber sido modificado o dañado (falló la verificación SHA-256).
+
+Por su seguridad, se ha detenido la ejecución. Descargue una copia nueva o reconstrúyala con src\build.ps1.'
+    uacFail = 'Se requieren privilegios de administrador para ejecutar NetPulse Monitor.'
+    uiFail = 'No se pudo inicializar la biblioteca de la interfaz de usuario.'
+    cardTargets = 'Destinos y destinatarios'
+    cardSmtp = 'Configuración SMTP y de supervisión'
+    lblTargets = 'Destinos'
+    btnImport = 'Importar'
+    tipImport = 'Importar destinos de forma masiva desde .txt, .csv o config.ini'
+    btnAddTarget = '+ Añadir'
+    tipEditTarget = 'Editar el método de comprobación y los parámetros de los destinos seleccionados'
+    tipDelTarget = 'Eliminar los destinos seleccionados de la lista'
+    hintTargets = 'Haga doble clic o clic derecho para editar el método / los parámetros'
+    lblRecipients = 'Direcciones de correo de los destinatarios (una por línea)'
+    lblSender = 'Dirección de correo del remitente'
+    lblSmtpServer = 'Servidor SMTP'
+    lblSmtpPort = 'Puerto'
+    hintSmtpPort = 'Se admiten 587 (STARTTLS) o 465 (SSL/TLS)'
+    lblSmtpUser = 'Nombre de usuario SMTP'
+    lblSmtpPass = 'Contraseña o contraseña de aplicación'
+    tipShowPass = 'Mostrar / ocultar contraseña'
+    lblInterval = 'Intervalo (s)'
+    lblFailThresh = 'Número de comprobaciones fallidas'
+    lblCooldown = 'Repetición (min.)'
+    lblSslWarn = 'Aviso HTTPS-SSL (días restantes)'
+    btnSave = 'Iniciar supervisión'
+    btnEdit = 'Detener / Editar'
+    btnTestMail = 'Correo de prueba'
+    btnShowLog = 'Mostrar registro'
+    btnLiveStatus = 'Estado en vivo'
+    btnTools = 'Herramientas'
+    btnInstallSvc = 'Instalar servicio'
+    btnUninstallSvc = 'Desinstalar servicio'
+    svcStatusPrefix = 'Estado del servicio: {0}'
+    svcNotInstalled = 'No instalado'
+    svcRunning = 'EN EJECUCIÓN'
+    svcStopped = 'DETENIDO'
+    svcStopping = 'Deteniendo servicio...'
+    svcInstalling = 'Compilando e instalando servicio...'
+    svcRemoving = 'Eliminando servicio...'
+    svcDesc = 'Servicio de supervisión empresarial que controla simultáneamente dispositivos de destino y servicios web, enviando notificaciones instantáneas por correo electrónico en caso de fallos.'
+    statusIdle = 'Inactivo — Inicie la supervisión en vivo o instale el servicio.'
+    statusSvcActive = 'El servicio en segundo plano está supervisando activamente {0} destino(s).'
+    statusSvcOk = 'Servicio en segundo plano ({0}/{1} accesibles)'
+    statusSvcDown = 'Servicio en segundo plano ({0}/{1} accesibles) · No accesibles: {2}'
+    statusMonitoring = 'Supervisión en vivo ({0}/{1} accesibles)'
+    statusMonitoringDown = 'Supervisión en vivo ({0}/{1} accesibles) · No accesibles: {2}'
+    statusChecked = 'Última comprobación ({0}/{1} accesibles) — Supervisión detenida'
+    statusCheckedDown = 'Última comprobación ({0}/{1} accesibles) · No accesibles: {2} — Supervisión detenida'
+    statusNoTargets = 'No hay destinos configurados.'
+    statusAllPaused = 'Todos los destinos están pausados temporalmente.'
+    statusChecking = 'Comprobando {0} destino(s)...'
+    statusSendingTest = 'Enviando correo de prueba...'
+    statusLastCheck = 'Última comprobación: {0}'
+    tipTheme = 'Cambiar entre tema oscuro y claro'
+    capSuccess = 'Éxito'
+    capError = 'Error'
+    capWarning = 'Advertencia'
+    capConfirm = 'Confirmar'
+    capInfo = 'Información'
+    msgConfigSaved = 'Supervisión en vivo iniciada.'
+    msgConfigEditing = 'Modo de edición activado.'
+    msgInvalidTarget = 'Introduzca al menos una dirección IP de destino o un dominio válido.'
+    msgInvalidInterval = 'El intervalo de comprobación debe ser un número de al menos 5 segundos.'
+    msgInvalidFailThresh = 'El umbral de comprobaciones fallidas debe ser un número entre 1 y 100.'
+    msgInvalidCooldown = 'La pausa de repetición de alertas debe estar entre 1 y 1440 minutos.'
+    msgInvalidSslDays = 'El umbral de advertencia SSL debe estar entre 1 y 90 días.'
+    msgInvalidPort = 'El número de puerto debe estar entre 1 y 65535.'
+    msgInvalidSmtp = 'Introduzca el servidor SMTP, el puerto, el remitente, el nombre de usuario y al menos una dirección de correo de destinatario.'
+    msgInvalidRecipient = 'Una o más direcciones de correo de destinatario no son válidas: {0}'
+    msgInvalidSender = 'La dirección de correo del remitente no es válida.'
+    msgTestMailSuccess = 'Correo de prueba enviado correctamente.'
+    msgTestMailFail = 'No se pudo enviar el correo de prueba:
+
+{0}'
+    msgSvcInstalled = 'El servicio se compiló, instaló e inició correctamente.'
+    msgSvcInstallConfirm = 'Se han detectado cambios sin guardar. ¿Guardar la configuración antes de instalar el servicio?'
+    msgSvcRemoved = 'El servicio se detuvo y eliminó correctamente.'
+    msgSvcNotInstalled = 'El servicio no está instalado actualmente.'
+    msgSvcRemoveConfirm = 'El servicio de Windows NetPulse Monitor se detendrá y eliminará. ¿Desea continuar?'
+    msgSvcNeedConfig = 'Guarde una configuración válida antes de instalar el servicio.'
+    msgSvcError = 'Error en la operación del servicio:
+
+{0}'
+    logTitle = 'Registro del servicio'
+    logNotFound = 'El archivo de registro aún no se ha creado (service_log.txt).'
+    logEmpty = 'El archivo de registro está vacío actualmente.'
+    logInfo = 'Mostrando {0} línea(s) de service_log.txt'
+    btnRefresh = 'Actualizar'
+    btnCopyAll = 'Copiar todo'
+    btnClearLog = 'Vaciar registro'
+    btnSaveAs = 'Guardar como...'
+    msgCopied = 'Contenido del registro copiado al portapapeles.'
+    msgClearLogConfirm = 'Se eliminarán todas las entradas de service_log.txt. ¿Desea continuar?'
+    msgLogCleared = 'Archivo de registro vaciado correctamente.'
+    msgLogSaved = 'Registro guardado en:
+{0}'
+    liveTitle = 'Estado en vivo de los destinos'
+    liveSubtitle = 'Comprobar en tiempo real la disponibilidad de los destinos configurados'
+    colAlias = 'Alias'
+    colMethod = 'Método'
+    colHost = 'Destino'
+    colStatus = 'Estado'
+    colLatency = 'Latencia'
+    colChecked = 'Última comprobación'
+    liveUp = 'ACCESIBLE'
+    liveDown = 'NO ACCESIBLE'
+    livePaused = 'PAUSADO'
+    livePending = 'Comprobando...'
+    liveNoAlias = '—'
+    sslDaysShort = '{0} d.'
+    btnPingNow = 'Comprobar ahora'
+    liveSummary = '{0} accesibles · {1} no accesibles · Total: {2}  (Actualizado: {3})'
+    msgLiveAllOk = 'Todos los destinos están accesibles ({0}/{1}).'
+    msgLiveSomeDown = '{0}/{1} destino(s) accesibles · {2} no accesibles.'
+    msgLiveMore = '… y {0} destino(s) más.'
+    addTargetTitle = 'Añadir destino de supervisión'
+    addTargetSub = 'Elija comprobación automática inteligente de actividad o comprobaciones con múltiples protocolos'
+    addTargetMethod = 'Modo de supervisión'
+    addModeAuto = 'Automático (inteligente)'
+    addModeCustom = 'Personalizado / Selección múltiple'
+    addAutoDesc = 'Primero se intenta un ping ICMP. Si está bloqueado, se comprueban en paralelo 12 puertos comunes (3389, 445, 22, 443, 80, 8080, 1433, 3306, 5432, 554, 587, 9100) y se guarda el método que funcione (si no hay respuesta, se recurre automáticamente a otro método).
+
+Consejo: Utilice «Personalizado / Selección múltiple» para supervisar servicios web o de bases de datos importantes de forma independiente.'
+    btnPortProbe = 'Escanear puertos'
+    btnPortProbeBusy = 'Escaneando…'
+    btnPortProbeFound = '✓ {0} abierto(s)'
+    tipPortProbe = 'Comprueba al instante 12 puertos comunes en el host introducido y resalta los puertos abiertos'
+    optAllOpenPorts = '★ Todos los puertos abiertos ({0})'
+    msgPortProbeNeedHost = 'Introduzca abajo una dirección IP o un nombre de host antes de escanear los puertos.'
+    msgPortProbeNone = 'Ninguno de los puertos comunes (3389, 445, 22, 1433, 3306, 5432, 554, 80, 443, 587, 8080, 9100) parece estar abierto en este host.'
+    msgPortProbeDnsFail = 'No se pudo resolver el nombre de host de destino. Verifique la dirección IP o el nombre de host.'
+    addOptDns = 'Servidor DNS (UDP 53)'
+    tipOptDns = 'En una IP comprueba si este host proporciona DNS por UDP 53; en un dominio comprueba la resolución DNS'
+    addTargetHost = 'Dirección IP, nombre de host o URL (p. ej., 192.168.1.10)'
+    addTargetAlias = 'Alias (opcional)'
+    addTargetPreview = 'Vista previa (se crea automáticamente mientras escribe arriba):'
+    addExamplePrefix = 'Ejemplo de sintaxis (introduzca arriba una dirección IP o un nombre de host):'
+    addExampleAlias = 'Servidor DNS'
+    addTargetBtn = 'Añadir a la lista'
+    msgSelectMethod = 'Seleccione al menos un método de comprobación.'
+    btnApply = 'Aplicar'
+    editTargetTitle = 'Editar destino'
+    editTargetSub = 'Cambie el método de comprobación, el puerto o el alias del destino seleccionado'
+    bulkEditTitle = 'Editar destinos seleccionados ({0} destinos)'
+    bulkEditSub = 'Aplicar nuevos métodos de supervisión a todos los destinos seleccionados (los alias se conservan)'
+    bulkActionLabel = 'Acción'
+    bulkActionReplace = 'Reemplazar método'
+    bulkActionAdd = 'Añadir método'
+    bulkActionHint = '«Reemplazar método» cambia las filas seleccionadas al nuevo método. «Añadir método» mantiene las comprobaciones existentes y añade nuevas filas de comprobación (p. ej., añadir DNS junto a Ping).'
+    ctxEditTarget = 'Editar...'
+    ctxPauseTarget = 'Pausar / Reanudar'
+    ctxSetAuto = 'Cambiar a «Automático (inteligente)»'
+    ctxSetPing = 'Cambiar a Ping ICMP'
+    ctxSetDns = 'Cambiar a consulta DNS'
+    ctxSetHttps = 'Cambiar a HTTPS'
+    ctxSetRdp = 'Cambiar a TCP:3389 (RDP)'
+    ctxSelectAll = 'Seleccionar todo'
+    ctxDelete = 'Eliminar selección'
+    importTitle = 'Importar destinos desde archivo'
+    importFilter = 'Archivos de destino (*.txt;*.csv;*.ini)|*.txt;*.csv;*.ini|Texto (*.txt)|*.txt|CSV (*.csv)|*.csv|Configuración (*.ini)|*.ini|Todos los archivos (*.*)|*.*'
+    msgImportEmpty = 'No se encontraron destinos válidos en el archivo seleccionado.'
+    msgImportMode = '{0} destino(s) encontrado(s) en el archivo ({1} ya en su lista).
+
+¿Cómo desea importarlos?'
+    btnImportAppend = 'Anexar'
+    btnImportReplace = 'Reemplazar'
+    msgImportDone = '{0} destino(s) importado(s) y guardado(s) en config.ini.'
+    msgImportDoneNotes = '{0} destino(s) nuevo(s) ({1}) importado(s) y guardado(s) en config.ini.'
+    msgImportDupPart = '{0} duplicado(s) omitido(s)'
+    msgImportInvPart = '{0} línea(s) no válida(s) omitida(s)'
+    msgImportFail = 'No se pudo importar el archivo:
+
+{0}'
+    mnuToolScan = 'Detección de red / Escaneo de subred...'
+    mnuToolStats = 'Estadísticas de disponibilidad...'
+    mnuToolSched = 'Ventana de mantenimiento y resumen diario...'
+    mnuToolImport = 'Importar destinos...'
+    mnuToolExport = 'Exportar destinos (.txt / .csv)...'
+    exportTitle = 'Exportar lista de destinos'
+    exportFilter = 'Archivo de texto (*.txt)|*.txt|Tabla CSV (*.csv)|*.csv'
+    msgExportDone = '{0} entrada(s) exportada(s) correctamente a:
+{1}'
+    scanTitle = 'Detección de red / Escaneo de subred'
+    scanSub = 'Descubrir hosts activos y puertos de administración abiertos en una subred'
+    scanAdapter = 'Adaptador de red / Subred (selección rápida)'
+    scanTargetVlan = 'VLAN de destino configurada ({0}.x)'
+    scanPrefix = 'Prefijo de subred (primeros 3 octetos)'
+    scanStart = 'Inicio'
+    scanEnd = 'Fin'
+    scanPorts = 'Comprobar también puertos importantes (3389, 445, 22, 443, 80)'
+    scanDns = 'Resolver nombres de host (DNS)'
+    btnScanStart = 'Iniciar escaneo'
+    btnScanStop = 'Detener'
+    scanColIp = 'Dirección IP'
+    scanColHost = 'Nombre de host'
+    scanColPorts = 'Puertos abiertos'
+    scanColRec = 'Recomendado'
+    scanFoundCount = '{0} host(s) encontrado(s)'
+    scanAddAuto = 'Automático (inteligente)'
+    scanAddRec = 'Método recomendado'
+    scanAddBtn = 'Añadir seleccionados a la lista'
+    msgInvalidSubnet = 'Introduzca un prefijo de subred válido de 3 octetos (p. ej., 192.168.1).'
+    msgInvalidRange = 'El número inicial y final del host debe estar entre 1 y 254.'
+    msgScanSelectOne = 'Seleccione al menos un host encontrado para añadirlo.'
+    msgScanAdded = '{0} host(s) nuevo(s) añadido(s) a la lista ({1} ya existentes).'
+    schedTitle = 'Ventana de mantenimiento y resumen diario'
+    schedSub = 'Configure períodos de silencio e informes diarios programados de disponibilidad'
+    schedQuietToggle = 'Ventana de mantenimiento (no enviar correos de alerta durante este período)'
+    schedStart = 'Inicio (HH:MM)'
+    schedEnd = 'Fin (HH:MM)'
+    schedQuietHint = 'Ejemplo: 03:00 – 03:30 (se admiten rangos que cruzan la medianoche, p. ej., 23:30 – 01:00)'
+    schedSumToggle = 'Enviar resumen diario de disponibilidad por correo electrónico'
+    schedSumTime = 'Hora de envío (HH:MM)'
+    schedSumHint = 'El servicio de Windows envía diariamente a esta hora una tabla de resumen con todos los destinos.'
+    msgInvalidTime = 'La hora debe indicarse en formato de 24 horas HH:MM (00:00 – 23:59).'
+    msgSchedUpdated = 'Configuración de programación guardada en config.ini.'
+    statsTitle = 'Estadísticas de disponibilidad'
+    statsSub = 'Resumen de disponibilidad y latencia media registrado por el servicio en segundo plano'
+    statsColUptime = 'Disponibilidad %'
+    statsColOutages = 'Caídas'
+    statsColAvgMs = 'Ø ms'
+    statsColChecks = 'Comprobaciones'
+    statsEmpty = 'Aún no se han registrado estadísticas. Los datos se recopilan automáticamente mientras el servicio de Windows está en ejecución.'
+    statsSummary = 'Total {0} destino(s) · Disponibilidad media: {1} · Caídas totales: {2}'
+    btnSendSummary = 'Enviar resumen ahora'
+    btnExportCsv = 'Exportar CSV/TXT'
+    btnResetStats = 'Restablecer'
+    msgResetStatsConfirm = 'Se eliminarán todas las estadísticas de disponibilidad registradas. ¿Desea continuar?'
+    msgStatsCleared = 'Estadísticas de disponibilidad eliminadas.'
+    msgSummarySent = 'Correo con el resumen de disponibilidad enviado correctamente.'
+    msgConfigSaveFail = 'No se pudo guardar config.ini:
+
+{0}'
+    msgPassDecryptWarn = 'No se pudo descifrar la contraseña SMTP cifrada en config.ini en este equipo (es posible que se cifrara en otro equipo).
+
+Vuelva a introducir su contraseña SMTP para que las notificaciones por correo funcionen. La entrada existente no se sobrescribirá hasta que introduzca una nueva contraseña.'
+    aboutTitle = 'Acerca de NetPulse Monitor'
+    aboutBy = 'Desarrollado por Abdullah ERTÜRK'
+    aboutHelp = '## Resumen
+Supervisa servidores, dispositivos de red, puertos TCP, sitios web y servidores DNS sin agentes y envía notificaciones HTML por correo electrónico en caso de caídas, recuperaciones y certificados SSL próximos a caducar.
+
+## Métodos de comprobación y alias compatibles
+Combine cualquier método de comprobación por línea o use **+ Añadir destino** para comprobaciones con **Automático (inteligente)** o **Selección múltiple**:
+  auto://192.168.1.10 - Disponibilidad inteligente (Ping o 3389/22/443/80/445)
+  192.168.1.10 - Servidor principal (Ping ICMP)
+  192.168.1.10:3389 - Servidor DNS RDP (Puerto TCP)
+  https://example.edu - Portal web (HTTP/S + SSL)
+  dns://192.168.1.2 - DNS interno
+Separe los alias con **-**, **|** o **#** (use **espacio - espacio** para dominios con guion). **auto://** guarda en caché el primer método que funcione para evitar escaneos repetidos de puertos.
+
+## Reglas de notificación (Servicio de Windows)
+• Los destinos se comprueban en paralelo según el **intervalo** configurado (mínimo 5 s).
+• Al alcanzar el **número de fallos** configurado se envía un correo de alerta de **CAÍDA**.
+• Las notificaciones repetidas para el mismo destino esperan la **pausa de repetición** configurada.
+• En cuanto un destino previamente caído vuelve a responder, se envía automáticamente un correo de **RECUPERACIÓN**.
+• Si está activado el **aviso HTTPS-SSL**, los certificados próximos a caducar generan una notificación una vez al día.
+
+## Seguridad
+• Las contraseñas SMTP se cifran con **Windows DPAPI** (ámbito LocalMachine).
+• En volúmenes NTFS, los permisos de **config.ini** están restringidos a cuentas autorizadas.
+• Para SMTP se utiliza **TLS 1.2** tanto en **587 (STARTTLS)** como en **465 (SSL/TLS)**.'
+}
+$Lang['fr'] = @{
+    langName = 'Français'
+    appSubtitle = 'Service de surveillance de cibles réseau et d''envoi automatique de notifications par e-mail'
+    btnAbout = 'À propos'
+    btnClose = 'Fermer'
+    btnOK = 'OK'
+    btnCancel = 'Annuler'
+    btnYes = 'Oui'
+    btnNo = 'Non'
+    errIntegrity = 'NetPulse Monitor.cmd semble avoir été modifié ou endommagé (échec de la vérification SHA-256).
+
+Pour votre sécurité, l''exécution a été arrêtée. Veuillez télécharger une nouvelle copie ou la reconstruire avec src\build.ps1.'
+    uacFail = 'Des privilèges administrateur sont requis pour exécuter NetPulse Monitor.'
+    uiFail = 'La bibliothèque d''interface utilisateur n''a pas pu être initialisée.'
+    cardTargets = 'Cibles et destinataires'
+    cardSmtp = 'Paramètres SMTP et de surveillance'
+    lblTargets = 'Cibles'
+    btnImport = 'Importer'
+    tipImport = 'Importer des cibles en masse depuis .txt, .csv ou config.ini'
+    btnAddTarget = '+ Ajouter'
+    tipEditTarget = 'Modifier la méthode de test et les paramètres des cibles sélectionnées'
+    tipDelTarget = 'Supprimer les cibles sélectionnées de la liste'
+    hintTargets = 'Double-cliquez ou faites un clic droit pour modifier la méthode / les paramètres'
+    lblRecipients = 'Adresses e-mail des destinataires (une par ligne)'
+    lblSender = 'Adresse e-mail de l''expéditeur'
+    lblSmtpServer = 'Serveur SMTP'
+    lblSmtpPort = 'Port'
+    hintSmtpPort = '587 (STARTTLS) ou 465 (SSL/TLS) sont pris en charge'
+    lblSmtpUser = 'Nom d''utilisateur SMTP'
+    lblSmtpPass = 'Mot de passe ou mot de passe d''application'
+    tipShowPass = 'Afficher / masquer le mot de passe'
+    lblInterval = 'Intervalle (s)'
+    lblFailThresh = 'Nombre d''échecs avant alerte'
+    lblCooldown = 'Répétition (min.)'
+    lblSslWarn = 'Avertissement HTTPS-SSL (jours restants)'
+    btnSave = 'Démarrer la surveillance'
+    btnEdit = 'Arrêter / Modifier'
+    btnTestMail = 'E-mail de test'
+    btnShowLog = 'Afficher le journal'
+    btnLiveStatus = 'État en direct'
+    btnTools = 'Outils'
+    btnInstallSvc = 'Installer le service'
+    btnUninstallSvc = 'Désinstaller le service'
+    svcStatusPrefix = 'État du service : {0}'
+    svcNotInstalled = 'Non installé'
+    svcRunning = 'EN COURS'
+    svcStopped = 'ARRÊTÉ'
+    svcStopping = 'Arrêt du service...'
+    svcInstalling = 'Compilation et installation du service...'
+    svcRemoving = 'Suppression du service...'
+    svcDesc = 'Service de surveillance d''entreprise contrôlant simultanément les équipements cibles et les services web, avec envoi instantané de notifications par e-mail en cas de panne.'
+    statusIdle = 'Inactif — Démarrez la surveillance en direct ou installez le service.'
+    statusSvcActive = 'Le service d''arrière-plan surveille activement {0} cible(s).'
+    statusSvcOk = 'Service d''arrière-plan ({0}/{1} joignable(s))'
+    statusSvcDown = 'Service d''arrière-plan ({0}/{1} joignable(s)) · Injoignable(s) : {2}'
+    statusMonitoring = 'Surveillance en direct ({0}/{1} joignable(s))'
+    statusMonitoringDown = 'Surveillance en direct ({0}/{1} joignable(s)) · Injoignable(s) : {2}'
+    statusChecked = 'Dernière vérification ({0}/{1} joignable(s)) — Surveillance arrêtée'
+    statusCheckedDown = 'Dernière vérification ({0}/{1} joignable(s)) · Injoignable(s) : {2} — Surveillance arrêtée'
+    statusNoTargets = 'Aucune cible configurée.'
+    statusAllPaused = 'Toutes les cibles sont temporairement en pause.'
+    statusChecking = 'Vérification de {0} cible(s)...'
+    statusSendingTest = 'Envoi de l''e-mail de test...'
+    statusLastCheck = 'Dernière vérification : {0}'
+    tipTheme = 'Basculer entre le thème sombre et le thème clair'
+    capSuccess = 'Succès'
+    capError = 'Erreur'
+    capWarning = 'Avertissement'
+    capConfirm = 'Confirmer'
+    capInfo = 'Information'
+    msgConfigSaved = 'Surveillance en direct démarrée.'
+    msgConfigEditing = 'Mode édition activé.'
+    msgInvalidTarget = 'Veuillez saisir au moins une adresse IP cible ou un nom de domaine valide.'
+    msgInvalidInterval = 'L''intervalle de vérification doit être un nombre d''au moins 5 secondes.'
+    msgInvalidFailThresh = 'Le seuil d''échecs doit être un nombre compris entre 1 et 100.'
+    msgInvalidCooldown = 'Le délai de répétition des alertes doit être compris entre 1 et 1440 minutes.'
+    msgInvalidSslDays = 'Le seuil d''avertissement SSL doit être compris entre 1 et 90 jours.'
+    msgInvalidPort = 'Le numéro de port doit être compris entre 1 et 65535.'
+    msgInvalidSmtp = 'Veuillez saisir le serveur SMTP, le port, l''expéditeur, le nom d''utilisateur et au moins une adresse e-mail de destinataire.'
+    msgInvalidRecipient = 'Une ou plusieurs adresses e-mail de destinataires sont invalides : {0}'
+    msgInvalidSender = 'L''adresse e-mail de l''expéditeur est invalide.'
+    msgTestMailSuccess = 'E-mail de test envoyé avec succès.'
+    msgTestMailFail = 'Impossible d''envoyer l''e-mail de test :
+
+{0}'
+    msgSvcInstalled = 'Le service a été compilé, installé et démarré avec succès.'
+    msgSvcInstallConfirm = 'Des modifications non enregistrées ont été détectées. Enregistrer la configuration avant d''installer le service ?'
+    msgSvcRemoved = 'Le service a été arrêté et supprimé avec succès.'
+    msgSvcNotInstalled = 'Le service n''est pas installé actuellement.'
+    msgSvcRemoveConfirm = 'Le service Windows NetPulse Monitor va être arrêté et supprimé. Voulez-vous continuer ?'
+    msgSvcNeedConfig = 'Veuillez enregistrer une configuration valide avant d''installer le service.'
+    msgSvcError = 'Échec de l''opération du service :
+
+{0}'
+    logTitle = 'Journal du service'
+    logNotFound = 'Le fichier journal n''a pas encore été créé (service_log.txt).'
+    logEmpty = 'Le fichier journal est actuellement vide.'
+    logInfo = 'Affichage de {0} ligne(s) depuis service_log.txt'
+    btnRefresh = 'Actualiser'
+    btnCopyAll = 'Tout copier'
+    btnClearLog = 'Vider le journal'
+    btnSaveAs = 'Enregistrer sous...'
+    msgCopied = 'Contenu du journal copié dans le Presse-papiers.'
+    msgClearLogConfirm = 'Toutes les entrées de service_log.txt seront supprimées. Voulez-vous continuer ?'
+    msgLogCleared = 'Fichier journal vidé avec succès.'
+    msgLogSaved = 'Journal enregistré sous :
+{0}'
+    liveTitle = 'État en direct des cibles'
+    liveSubtitle = 'Vérifier en temps réel la disponibilité des cibles configurées'
+    colAlias = 'Alias'
+    colMethod = 'Méthode'
+    colHost = 'Cible'
+    colStatus = 'État'
+    colLatency = 'Latence'
+    colChecked = 'Dernière vérif.'
+    liveUp = 'JOIGNABLE'
+    liveDown = 'INJOIGNABLE'
+    livePaused = 'EN PAUSE'
+    livePending = 'Vérification...'
+    liveNoAlias = '—'
+    sslDaysShort = '{0} j.'
+    btnPingNow = 'Vérifier maintenant'
+    liveSummary = '{0} joignable(s) · {1} injoignable(s) · Total : {2}  (Actualisé : {3})'
+    msgLiveAllOk = 'Toutes les cibles sont joignables ({0}/{1}).'
+    msgLiveSomeDown = '{0}/{1} cible(s) joignable(s) · {2} injoignable(s).'
+    msgLiveMore = '… et {0} autre(s) cible(s).'
+    addTargetTitle = 'Ajouter une cible de surveillance'
+    addTargetSub = 'Choisissez une vérification automatique intelligente ou des tests multiprotocoles'
+    addTargetMethod = 'Mode de surveillance'
+    addModeAuto = 'Automatique (intelligent)'
+    addModeCustom = 'Personnalisé / Sélection multiple'
+    addAutoDesc = 'Un ping ICMP est d''abord tenté. S''il est bloqué, 12 ports courants (3389, 445, 22, 443, 80, 8080, 1433, 3306, 5432, 554, 587, 9100) sont testés en parallèle et la méthode qui fonctionne est enregistrée (bascule automatique vers une autre méthode en cas de non-réponse).
+
+Astuce : Utilisez « Personnalisé / Sélection multiple » pour surveiller indépendamment des services web ou bases de données critiques.'
+    btnPortProbe = 'Scanner les ports'
+    btnPortProbeBusy = 'Scan en cours…'
+    btnPortProbeFound = '✓ {0} ouvert(s)'
+    tipPortProbe = 'Teste immédiatement 12 ports courants sur l''hôte saisi et met en évidence les ports ouverts'
+    optAllOpenPorts = '★ Tous les ports ouverts ({0})'
+    msgPortProbeNeedHost = 'Saisissez une adresse IP ou un nom d''hôte ci-dessous avant de scanner les ports.'
+    msgPortProbeNone = 'Aucun des ports courants (3389, 445, 22, 1433, 3306, 5432, 554, 80, 443, 587, 8080, 9100) ne semble ouvert sur cet hôte.'
+    msgPortProbeDnsFail = 'Le nom d''hôte cible n''a pas pu être résolu. Veuillez vérifier l''adresse IP ou le nom d''hôte.'
+    addOptDns = 'Serveur DNS (UDP 53)'
+    tipOptDns = 'Pour une IP, vérifie si cet hôte fournit un service DNS sur UDP 53 ; pour un domaine, vérifie la résolution DNS'
+    addTargetHost = 'Adresse IP, nom d''hôte ou URL (ex. 192.168.1.10)'
+    addTargetAlias = 'Alias (facultatif)'
+    addTargetPreview = 'Aperçu (généré automatiquement pendant la saisie ci-dessus) :'
+    addExamplePrefix = 'Exemple de syntaxe (saisissez une adresse IP ou un nom d''hôte ci-dessus) :'
+    addExampleAlias = 'Serveur DNS'
+    addTargetBtn = 'Ajouter à la liste'
+    msgSelectMethod = 'Sélectionnez au moins une méthode de vérification.'
+    btnApply = 'Appliquer'
+    editTargetTitle = 'Modifier la cible'
+    editTargetSub = 'Modifiez la méthode de test, le port ou l''alias de la cible sélectionnée'
+    bulkEditTitle = 'Modifier les cibles sélectionnées ({0} cibles)'
+    bulkEditSub = 'Appliquer de nouvelles méthodes de surveillance à toutes les cibles sélectionnées (les alias sont conservés)'
+    bulkActionLabel = 'Action'
+    bulkActionReplace = 'Remplacer la méthode'
+    bulkActionAdd = 'Ajouter la méthode'
+    bulkActionHint = '« Remplacer la méthode » bascule les lignes sélectionnées vers la nouvelle méthode. « Ajouter la méthode » conserve les vérifications existantes et ajoute de nouvelles lignes de test (ex. ajouter DNS en plus de Ping).'
+    ctxEditTarget = 'Modifier...'
+    ctxPauseTarget = 'Mettre en pause / Reprendre'
+    ctxSetAuto = 'Passer en « Automatique (intelligent) »'
+    ctxSetPing = 'Passer en Ping ICMP'
+    ctxSetDns = 'Passer en requête DNS'
+    ctxSetHttps = 'Passer en HTTPS'
+    ctxSetRdp = 'Passer en TCP:3389 (RDP)'
+    ctxSelectAll = 'Tout sélectionner'
+    ctxDelete = 'Supprimer la sélection'
+    importTitle = 'Importer des cibles depuis un fichier'
+    importFilter = 'Fichiers cibles (*.txt;*.csv;*.ini)|*.txt;*.csv;*.ini|Texte (*.txt)|*.txt|CSV (*.csv)|*.csv|Configuration (*.ini)|*.ini|Tous les fichiers (*.*)|*.*'
+    msgImportEmpty = 'Aucune cible valide n''a été trouvée dans le fichier sélectionné.'
+    msgImportMode = '{0} cible(s) trouvée(s) dans le fichier ({1} déjà dans votre liste).
+
+Comment souhaitez-vous les importer ?'
+    btnImportAppend = 'Ajouter'
+    btnImportReplace = 'Remplacer'
+    msgImportDone = '{0} cible(s) importée(s) et enregistrée(s) dans config.ini.'
+    msgImportDoneNotes = '{0} nouvelle(s) cible(s) ({1}) importée(s) et enregistrée(s) dans config.ini.'
+    msgImportDupPart = '{0} doublon(s) ignoré(s)'
+    msgImportInvPart = '{0} ligne(s) invalide(s) ignorée(s)'
+    msgImportFail = 'Impossible d''importer le fichier :
+
+{0}'
+    mnuToolScan = 'Découverte réseau / Scan de sous-réseau...'
+    mnuToolStats = 'Statistiques de disponibilité...'
+    mnuToolSched = 'Fenêtre de maintenance et résumé quotidien...'
+    mnuToolImport = 'Importer des cibles...'
+    mnuToolExport = 'Exporter les cibles (.txt / .csv)...'
+    exportTitle = 'Exporter la liste des cibles'
+    exportFilter = 'Fichier texte (*.txt)|*.txt|Tableau CSV (*.csv)|*.csv'
+    msgExportDone = '{0} entrée(s) exportée(s) avec succès vers :
+{1}'
+    scanTitle = 'Découverte réseau / Scan de sous-réseau'
+    scanSub = 'Détecter les hôtes actifs et les ports d''administration ouverts dans un sous-réseau'
+    scanAdapter = 'Carte réseau / Sous-réseau (sélection rapide)'
+    scanTargetVlan = 'VLAN cible configuré ({0}.x)'
+    scanPrefix = 'Préfixe de sous-réseau (3 premiers octets)'
+    scanStart = 'Début'
+    scanEnd = 'Fin'
+    scanPorts = 'Vérifier également les ports importants (3389, 445, 22, 443, 80)'
+    scanDns = 'Résoudre les noms d''hôte (DNS)'
+    btnScanStart = 'Démarrer le scan'
+    btnScanStop = 'Arrêter'
+    scanColIp = 'Adresse IP'
+    scanColHost = 'Nom d''hôte'
+    scanColPorts = 'Ports ouverts'
+    scanColRec = 'Recommandé'
+    scanFoundCount = '{0} hôte(s) trouvé(s)'
+    scanAddAuto = 'Automatique (intelligent)'
+    scanAddRec = 'Méthode recommandée'
+    scanAddBtn = 'Ajouter la sélection à la liste'
+    msgInvalidSubnet = 'Saisissez un préfixe de sous-réseau valide de 3 octets (ex. 192.168.1).'
+    msgInvalidRange = 'Le numéro d''hôte de début et de fin doit être compris entre 1 et 254.'
+    msgScanSelectOne = 'Sélectionnez au moins un hôte trouvé à ajouter.'
+    msgScanAdded = '{0} nouvel(s) hôte(s) ajouté(s) à la liste ({1} déjà présent(s)).'
+    schedTitle = 'Fenêtre de maintenance et résumé quotidien'
+    schedSub = 'Définissez les plages silencieuses et les rapports quotidiens planifiés de disponibilité'
+    schedQuietToggle = 'Fenêtre de maintenance (ne pas envoyer d''e-mails d''alerte pendant cette période)'
+    schedStart = 'Début (HH:MM)'
+    schedEnd = 'Fin (HH:MM)'
+    schedQuietHint = 'Exemple : 03:00 – 03:30 (les plages à cheval sur minuit, ex. 23:30 – 01:00, sont prises en charge)'
+    schedSumToggle = 'Envoyer le résumé quotidien de disponibilité par e-mail'
+    schedSumTime = 'Heure d''envoi (HH:MM)'
+    schedSumHint = 'Le service Windows envoie chaque jour à cette heure un tableau récapitulatif de toutes les cibles.'
+    msgInvalidTime = 'L''heure doit être au format 24 heures HH:MM (00:00 – 23:59).'
+    msgSchedUpdated = 'Paramètres de planification enregistrés dans config.ini.'
+    statsTitle = 'Statistiques de disponibilité'
+    statsSub = 'Résumé de la disponibilité et de la latence moyenne enregistré par le service d''arrière-plan'
+    statsColUptime = 'Disponibilité %'
+    statsColOutages = 'Pannes'
+    statsColAvgMs = 'Ø ms'
+    statsColChecks = 'Vérifications'
+    statsEmpty = 'Aucune statistique enregistrée pour le moment. Les données sont collectées automatiquement pendant l''exécution du service Windows.'
+    statsSummary = 'Total {0} cible(s) · Disponibilité moyenne : {1} · Pannes totales : {2}'
+    btnSendSummary = 'Envoyer le résumé'
+    btnExportCsv = 'Exporter CSV/TXT'
+    btnResetStats = 'Réinitialiser'
+    msgResetStatsConfirm = 'Toutes les statistiques de disponibilité enregistrées seront supprimées. Voulez-vous continuer ?'
+    msgStatsCleared = 'Statistiques de disponibilité supprimées.'
+    msgSummarySent = 'E-mail de résumé de disponibilité envoyé avec succès.'
+    msgConfigSaveFail = 'Impossible d''enregistrer config.ini :
+
+{0}'
+    msgPassDecryptWarn = 'Le mot de passe SMTP chiffré dans config.ini n''a pas pu être déchiffré sur cet ordinateur (il a peut-être été chiffré sur un autre ordinateur).
+
+Veuillez saisir à nouveau votre mot de passe SMTP pour que les notifications par e-mail fonctionnent. L''entrée existante ne sera écrasée que lorsque vous saisirez un nouveau mot de passe.'
+    aboutTitle = 'À propos de NetPulse Monitor'
+    aboutBy = 'Développé par Abdullah ERTÜRK'
+    aboutHelp = '## Aperçu
+Surveille les serveurs, équipements réseau, ports TCP, sites web et serveurs DNS sans agent et envoie des notifications HTML par e-mail en cas de panne, de rétablissement et d''expiration de certificats SSL.
+
+## Méthodes de vérification et alias pris en charge
+Combinez librement les méthodes par ligne ou utilisez **+ Ajouter une cible** pour des tests en mode **Auto (Smart)** ou **Sélection multiple** :
+  auto://192.168.1.10 - Disponibilité intelligente (Ping ou 3389/22/443/80/445)
+  192.168.1.10 - Serveur principal (Ping ICMP)
+  192.168.1.10:3389 - Serveur DNS RDP (Port TCP)
+  https://example.edu - Portail web (HTTP/S + SSL)
+  dns://192.168.1.2 - DNS interne
+Séparez les alias par **-**, **|** ou **#** (utilisez **espace - espace** pour les domaines avec tiret). **auto://** met en cache la première méthode fonctionnelle afin d''éviter des scans de ports répétés.
+
+## Règles de notification (Service Windows)
+• Les cibles sont vérifiées en parallèle selon l''**intervalle** configuré (minimum 5 s).
+• Atteindre le **nombre d''échecs** configuré déclenche un e-mail d''alerte de **PANNE**.
+• Les notifications répétées pour une même cible attendent le **délai de répétition** configuré.
+• Dès qu''une cible en panne répond à nouveau, un e-mail de **RÉTABLISSEMENT** est envoyé automatiquement.
+• Si l''**avertissement HTTPS-SSL** est activé, les certificats expirant prochainement déclenchent une alerte une fois par jour.
+
+## Sécurité
+• Les mots de passe SMTP sont chiffrés avec **Windows DPAPI** (portée LocalMachine).
+• Sur les volumes NTFS, les droits d''accès à **config.ini** sont limités aux comptes autorisés.
+• Pour SMTP, **TLS 1.2** est utilisé aussi bien sur **587 (STARTTLS)** que sur **465 (SSL/TLS)**.'
+}
+$Lang['it'] = @{
+    langName = 'Italiano'
+    appSubtitle = 'Servizio per il monitoraggio delle destinazioni di rete e l''invio automatico di notifiche e-mail'
+    btnAbout = 'Informazioni'
+    btnClose = 'Chiudi'
+    btnOK = 'OK'
+    btnCancel = 'Annulla'
+    btnYes = 'Sì'
+    btnNo = 'No'
+    errIntegrity = 'NetPulse Monitor.cmd sembra essere stato modificato o danneggiato (verifica SHA-256 non riuscita).
+
+Per la tua sicurezza, l''esecuzione è stata interrotta. Scarica una nuova copia o ricostruiscila con src\build.ps1.'
+    uacFail = 'Per eseguire NetPulse Monitor sono necessari i privilegi di amministratore.'
+    uiFail = 'Impossibile inizializzare la libreria dell''interfaccia utente.'
+    cardTargets = 'Destinazioni e destinatari'
+    cardSmtp = 'Impostazioni SMTP e di monitoraggio'
+    lblTargets = 'Destinazioni'
+    btnImport = 'Importa'
+    tipImport = 'Importa destinazioni in blocco da .txt, .csv o config.ini'
+    btnAddTarget = '+ Aggiungi'
+    tipEditTarget = 'Modifica il metodo di controllo e i parametri delle destinazioni selezionate'
+    tipDelTarget = 'Rimuovi le destinazioni selezionate dall''elenco'
+    hintTargets = 'Fai doppio clic o clic destro per modificare il metodo / i parametri'
+    lblRecipients = 'Indirizzi e-mail dei destinatari (uno per riga)'
+    lblSender = 'Indirizzo e-mail del mittente'
+    lblSmtpServer = 'Server SMTP'
+    lblSmtpPort = 'Porta'
+    hintSmtpPort = 'Sono supportati 587 (STARTTLS) o 465 (SSL/TLS)'
+    lblSmtpUser = 'Nome utente SMTP'
+    lblSmtpPass = 'Password o password per app'
+    tipShowPass = 'Mostra / nascondi password'
+    lblInterval = 'Intervallo (s)'
+    lblFailThresh = 'Numero di controlli non riusciti'
+    lblCooldown = 'Ripetizione (min.)'
+    lblSslWarn = 'Avviso HTTPS-SSL (giorni rimanenti)'
+    btnSave = 'Avvia monitoraggio'
+    btnEdit = 'Arresta / Modifica'
+    btnTestMail = 'E-mail di prova'
+    btnShowLog = 'Mostra registro'
+    btnLiveStatus = 'Stato in tempo reale'
+    btnTools = 'Strumenti'
+    btnInstallSvc = 'Installa servizio'
+    btnUninstallSvc = 'Disinstalla servizio'
+    svcStatusPrefix = 'Stato del servizio: {0}'
+    svcNotInstalled = 'Non installato'
+    svcRunning = 'IN ESECUZIONE'
+    svcStopped = 'ARRESTATO'
+    svcStopping = 'Arresto del servizio in corso...'
+    svcInstalling = 'Compilazione e installazione del servizio in corso...'
+    svcRemoving = 'Rimozione del servizio in corso...'
+    svcDesc = 'Servizio di monitoraggio aziendale che controlla simultaneamente dispositivi di destinazione e servizi web inviando notifiche e-mail immediate in caso di guasti.'
+    statusIdle = 'Inattivo — Avvia il monitoraggio in tempo reale o installa il servizio.'
+    statusSvcActive = 'Il servizio in background sta monitorando attivamente {0} destinazione/i.'
+    statusSvcOk = 'Servizio in background ({0}/{1} raggiungibili)'
+    statusSvcDown = 'Servizio in background ({0}/{1} raggiungibili) · Non raggiungibili: {2}'
+    statusMonitoring = 'Monitoraggio in tempo reale ({0}/{1} raggiungibili)'
+    statusMonitoringDown = 'Monitoraggio in tempo reale ({0}/{1} raggiungibili) · Non raggiungibili: {2}'
+    statusChecked = 'Ultimo controllo ({0}/{1} raggiungibili) — Monitoraggio arrestato'
+    statusCheckedDown = 'Ultimo controllo ({0}/{1} raggiungibili) · Non raggiungibili: {2} — Monitoraggio arrestato'
+    statusNoTargets = 'Nessuna destinazione configurata.'
+    statusAllPaused = 'Tutte le destinazioni sono temporaneamente in pausa.'
+    statusChecking = 'Controllo di {0} destinazione/i in corso...'
+    statusSendingTest = 'Invio e-mail di prova in corso...'
+    statusLastCheck = 'Ultimo controllo: {0}'
+    tipTheme = 'Passa dal tema scuro a quello chiaro e viceversa'
+    capSuccess = 'Operazione riuscita'
+    capError = 'Errore'
+    capWarning = 'Avviso'
+    capConfirm = 'Conferma'
+    capInfo = 'Informazione'
+    msgConfigSaved = 'Monitoraggio in tempo reale avviato.'
+    msgConfigEditing = 'Modalità di modifica attivata.'
+    msgInvalidTarget = 'Inserisci almeno un indirizzo IP di destinazione o un dominio valido.'
+    msgInvalidInterval = 'L''intervallo di controllo deve essere un numero di almeno 5 secondi.'
+    msgInvalidFailThresh = 'La soglia dei controlli non riusciti deve essere un numero compreso tra 1 e 100.'
+    msgInvalidCooldown = 'La pausa di ripetizione per gli avvisi deve essere compresa tra 1 e 1440 minuti.'
+    msgInvalidSslDays = 'La soglia per gli avvisi SSL deve essere compresa tra 1 e 90 giorni.'
+    msgInvalidPort = 'Il numero di porta deve essere compreso tra 1 e 65535.'
+    msgInvalidSmtp = 'Inserisci il server SMTP, la porta, il mittente, il nome utente e almeno un indirizzo e-mail del destinatario.'
+    msgInvalidRecipient = 'Uno o più indirizzi e-mail dei destinatari non sono validi: {0}'
+    msgInvalidSender = 'L''indirizzo e-mail del mittente non è valido.'
+    msgTestMailSuccess = 'E-mail di prova inviata correttamente.'
+    msgTestMailFail = 'Impossibile inviare l''e-mail di prova:
+
+{0}'
+    msgSvcInstalled = 'Servizio compilato, installato e avviato correttamente.'
+    msgSvcInstallConfirm = 'Rilevate modifiche non salvate. Salvare la configurazione prima di installare il servizio?'
+    msgSvcRemoved = 'Servizio arrestato e rimosso correttamente.'
+    msgSvcNotInstalled = 'Il servizio non è attualmente installato.'
+    msgSvcRemoveConfirm = 'Il servizio Windows NetPulse Monitor verrà arrestato e rimosso. Vuoi continuare?'
+    msgSvcNeedConfig = 'Salva una configurazione valida prima di installare il servizio.'
+    msgSvcError = 'Operazione del servizio non riuscita:
+
+{0}'
+    logTitle = 'Registro del servizio'
+    logNotFound = 'Il file di registro non è ancora stato creato (service_log.txt).'
+    logEmpty = 'Il file di registro è attualmente vuoto.'
+    logInfo = 'Visualizzazione di {0} riga/e da service_log.txt'
+    btnRefresh = 'Aggiorna'
+    btnCopyAll = 'Copia tutto'
+    btnClearLog = 'Svuota registro'
+    btnSaveAs = 'Salva con nome...'
+    msgCopied = 'Contenuto del registro copiato negli appunti.'
+    msgClearLogConfirm = 'Tutte le voci in service_log.txt verranno eliminate. Vuoi continuare?'
+    msgLogCleared = 'File di registro svuotato correttamente.'
+    msgLogSaved = 'Registro salvato in:
+{0}'
+    liveTitle = 'Stato in tempo reale delle destinazioni'
+    liveSubtitle = 'Controlla in tempo reale la raggiungibilità delle destinazioni configurate'
+    colAlias = 'Alias'
+    colMethod = 'Metodo'
+    colHost = 'Destinazione'
+    colStatus = 'Stato'
+    colLatency = 'Latenza'
+    colChecked = 'Ultimo controllo'
+    liveUp = 'RAGGIUNGIBILE'
+    liveDown = 'NON RAGGIUNGIBILE'
+    livePaused = 'IN PAUSA'
+    livePending = 'Controllo in corso...'
+    liveNoAlias = '—'
+    sslDaysShort = '{0} gg.'
+    btnPingNow = 'Controlla ora'
+    liveSummary = '{0} raggiungibili · {1} non raggiungibili · Totale: {2}  (Aggiornato: {3})'
+    msgLiveAllOk = 'Tutte le destinazioni sono raggiungibili ({0}/{1}).'
+    msgLiveSomeDown = '{0}/{1} destinazione/i raggiungibili · {2} non raggiungibili.'
+    msgLiveMore = '… e altre {0} destinazione/i.'
+    addTargetTitle = 'Aggiungi destinazione di monitoraggio'
+    addTargetSub = 'Scegli il controllo automatico intelligente dell''attività o controlli multiprotocollo'
+    addTargetMethod = 'Modalità di monitoraggio'
+    addModeAuto = 'Automatico (intelligente)'
+    addModeCustom = 'Personalizzato / Selezione multipla'
+    addAutoDesc = 'Viene prima tentato un ping ICMP. Se bloccato, vengono controllate in parallelo 12 porte comuni (3389, 445, 22, 443, 80, 8080, 1433, 3306, 5432, 554, 587, 9100) e viene salvato il metodo funzionante (in caso di mancata risposta si passa automaticamente a un altro metodo).
+
+Suggerimento: usa «Personalizzato / Selezione multipla» per monitorare in modo indipendente servizi web o database importanti.'
+    btnPortProbe = 'Scansiona porte'
+    btnPortProbeBusy = 'Scansione in corso…'
+    btnPortProbeFound = '✓ {0} aperta/e'
+    tipPortProbe = 'Controlla istantaneamente 12 porte comuni sull''host inserito ed evidenzia le porte aperte'
+    optAllOpenPorts = '★ Tutte le porte aperte ({0})'
+    msgPortProbeNeedHost = 'Inserisci qui sotto un indirizzo IP o un nome host prima di scansionare le porte.'
+    msgPortProbeNone = 'Nessuna delle porte comuni (3389, 445, 22, 1433, 3306, 5432, 554, 80, 443, 587, 8080, 9100) sembra aperta su questo host.'
+    msgPortProbeDnsFail = 'Impossibile risolvere il nome host di destinazione. Verifica l''indirizzo IP o il nome host.'
+    addOptDns = 'Server DNS (UDP 53)'
+    tipOptDns = 'Per un IP controlla se l''host fornisce DNS su UDP 53; per un dominio controlla la risoluzione DNS'
+    addTargetHost = 'Indirizzo IP, nome host o URL (es. 192.168.1.10)'
+    addTargetAlias = 'Alias (facoltativo)'
+    addTargetPreview = 'Anteprima (generata automaticamente mentre scrivi sopra):'
+    addExamplePrefix = 'Esempio di sintassi (inserisci sopra un indirizzo IP o un nome host):'
+    addExampleAlias = 'Server DNS'
+    addTargetBtn = 'Aggiungi all''elenco'
+    msgSelectMethod = 'Seleziona almeno un metodo di controllo.'
+    btnApply = 'Applica'
+    editTargetTitle = 'Modifica destinazione'
+    editTargetSub = 'Modifica il metodo di controllo, la porta o l''alias della destinazione selezionata'
+    bulkEditTitle = 'Modifica destinazioni selezionate ({0} destinazioni)'
+    bulkEditSub = 'Applica i nuovi metodi di monitoraggio a tutte le destinazioni selezionate (gli alias vengono mantenuti)'
+    bulkActionLabel = 'Azione'
+    bulkActionReplace = 'Sostituisci metodo'
+    bulkActionAdd = 'Aggiungi metodo'
+    bulkActionHint = '«Sostituisci metodo» imposta le righe selezionate sul nuovo metodo. «Aggiungi metodo» mantiene i controlli esistenti e aggiunge nuove righe di controllo (es. aggiungere DNS oltre a Ping).'
+    ctxEditTarget = 'Modifica...'
+    ctxPauseTarget = 'Metti in pausa / Riprendi'
+    ctxSetAuto = 'Passa a «Automatico (intelligente)»'
+    ctxSetPing = 'Passa a Ping ICMP'
+    ctxSetDns = 'Passa a query DNS'
+    ctxSetHttps = 'Passa a HTTPS'
+    ctxSetRdp = 'Passa a TCP:3389 (RDP)'
+    ctxSelectAll = 'Seleziona tutto'
+    ctxDelete = 'Elimina selezione'
+    importTitle = 'Importa destinazioni da file'
+    importFilter = 'File di destinazione (*.txt;*.csv;*.ini)|*.txt;*.csv;*.ini|Testo (*.txt)|*.txt|CSV (*.csv)|*.csv|Configurazione (*.ini)|*.ini|Tutti i file (*.*)|*.*'
+    msgImportEmpty = 'Nessuna destinazione valida trovata nel file selezionato.'
+    msgImportMode = '{0} destinazione/i trovata/e nel file ({1} già nell''elenco).
+
+Come vuoi importarle?'
+    btnImportAppend = 'Accoda'
+    btnImportReplace = 'Sostituisci'
+    msgImportDone = '{0} destinazione/i importata/e e salvata/e in config.ini.'
+    msgImportDoneNotes = '{0} nuova/e destinazione/i ({1}) importata/e e salvata/e in config.ini.'
+    msgImportDupPart = '{0} duplicato/i ignorato/i'
+    msgImportInvPart = '{0} riga/e non valida/e ignorata/e'
+    msgImportFail = 'Impossibile importare il file:
+
+{0}'
+    mnuToolScan = 'Rilevamento rete / Scansione sottorete...'
+    mnuToolStats = 'Statistiche di disponibilità...'
+    mnuToolSched = 'Finestra di manutenzione e riepilogo giornaliero...'
+    mnuToolImport = 'Importa destinazioni...'
+    mnuToolExport = 'Esporta destinazioni (.txt / .csv)...'
+    exportTitle = 'Esporta elenco destinazioni'
+    exportFilter = 'File di testo (*.txt)|*.txt|Tabella CSV (*.csv)|*.csv'
+    msgExportDone = '{0} voce/i esportata/e correttamente in:
+{1}'
+    scanTitle = 'Rilevamento rete / Scansione sottorete'
+    scanSub = 'Individua host attivi e porte di gestione aperte in una sottorete'
+    scanAdapter = 'Scheda di rete / Sottorete (selezione rapida)'
+    scanTargetVlan = 'VLAN di destinazione configurata ({0}.x)'
+    scanPrefix = 'Prefisso di sottorete (primi 3 ottetti)'
+    scanStart = 'Inizio'
+    scanEnd = 'Fine'
+    scanPorts = 'Controlla anche le porte importanti (3389, 445, 22, 443, 80)'
+    scanDns = 'Risolvi nomi host (DNS)'
+    btnScanStart = 'Avvia scansione'
+    btnScanStop = 'Arresta'
+    scanColIp = 'Indirizzo IP'
+    scanColHost = 'Nome host'
+    scanColPorts = 'Porte aperte'
+    scanColRec = 'Consigliato'
+    scanFoundCount = '{0} host trovato/i'
+    scanAddAuto = 'Automatico (intelligente)'
+    scanAddRec = 'Metodo consigliato'
+    scanAddBtn = 'Aggiungi selezionati all''elenco'
+    msgInvalidSubnet = 'Inserisci un prefisso di sottorete valido di 3 ottetti (es. 192.168.1).'
+    msgInvalidRange = 'Il numero iniziale e finale dell''host deve essere compreso tra 1 e 254.'
+    msgScanSelectOne = 'Seleziona almeno un host trovato da aggiungere.'
+    msgScanAdded = '{0} nuovo/i host aggiunto/i all''elenco ({1} già presente/i).'
+    schedTitle = 'Finestra di manutenzione e riepilogo giornaliero'
+    schedSub = 'Imposta gli orari di silenzio e i report giornalieri pianificati sulla disponibilità'
+    schedQuietToggle = 'Finestra di manutenzione (non inviare e-mail di avviso in questi orari)'
+    schedStart = 'Inizio (HH:MM)'
+    schedEnd = 'Fine (HH:MM)'
+    schedQuietHint = 'Esempio: 03:00 – 03:30 (sono supportati gli intervalli a cavallo della mezzanotte, es. 23:30 – 01:00)'
+    schedSumToggle = 'Invia riepilogo giornaliero della disponibilità via e-mail'
+    schedSumTime = 'Ora di invio (HH:MM)'
+    schedSumHint = 'Il servizio Windows invia ogni giorno a quest''ora una tabella riepilogativa di tutte le destinazioni.'
+    msgInvalidTime = 'L''ora deve essere nel formato 24 ore HH:MM (00:00 – 23:59).'
+    msgSchedUpdated = 'Impostazioni di pianificazione salvate in config.ini.'
+    statsTitle = 'Statistiche di disponibilità'
+    statsSub = 'Riepilogo della disponibilità e della latenza media registrato dal servizio in background'
+    statsColUptime = 'Disponibilità %'
+    statsColOutages = 'Interruzioni'
+    statsColAvgMs = 'Ø ms'
+    statsColChecks = 'Controlli'
+    statsEmpty = 'Nessuna statistica ancora registrata. I dati vengono raccolti automaticamente mentre il servizio Windows è in esecuzione.'
+    statsSummary = 'Totale {0} destinazione/i · Disponibilità media: {1} · Interruzioni totali: {2}'
+    btnSendSummary = 'Invia riepilogo ora'
+    btnExportCsv = 'Esporta CSV/TXT'
+    btnResetStats = 'Reimposta'
+    msgResetStatsConfirm = 'Tutte le statistiche di disponibilità registrate verranno eliminate. Vuoi continuare?'
+    msgStatsCleared = 'Statistiche di disponibilità eliminate.'
+    msgSummarySent = 'E-mail con il riepilogo della disponibilità inviata correttamente.'
+    msgConfigSaveFail = 'Impossibile salvare config.ini:
+
+{0}'
+    msgPassDecryptWarn = 'Impossibile decrittare la password SMTP crittografata in config.ini su questo computer (potrebbe essere stata crittografata su un altro computer).
+
+Inserisci nuovamente la password SMTP per consentire il funzionamento delle notifiche e-mail. La voce esistente verrà sovrascritta solo quando inserirai una nuova password.'
+    aboutTitle = 'Informazioni su NetPulse Monitor'
+    aboutBy = 'Sviluppato da Abdullah ERTÜRK'
+    aboutHelp = '## Panoramica
+Monitora server, dispositivi di rete, porte TCP, siti web e server DNS completamente senza agenti e invia notifiche HTML via e-mail in caso di interruzioni, ripristini e certificati SSL in scadenza.
+
+## Metodi di controllo e alias supportati
+Combina qualsiasi metodo di controllo per riga o usa **+ Aggiungi destinazione** per controlli con **Auto (Smart)** o **Selezione multipla**:
+  auto://192.168.1.10 - Raggiungibilità intelligente (Ping o 3389/22/443/80/445)
+  192.168.1.10 - Server principale (Ping ICMP)
+  192.168.1.10:3389 - Server DNS RDP (Porta TCP)
+  https://example.edu - Portale web (HTTP/S + SSL)
+  dns://192.168.1.2 - DNS interno
+Separa gli alias con **-**, **|** o **#** (usa **spazio - spazio** per i domini con trattino). **auto://** memorizza nella cache il primo metodo funzionante per evitare scansioni ripetute delle porte.
+
+## Regole di notifica (Servizio Windows)
+• Le destinazioni vengono controllate in parallelo all''**intervallo** configurato (minimo 5 s).
+• Al raggiungimento del **numero di errori** configurato viene inviata un''e-mail di avviso di **INTERRUZIONE**.
+• Le notifiche ripetute per la stessa destinazione attendono la **pausa di ripetizione** configurata.
+• Non appena una destinazione in precedenza non raggiungibile risponde di nuovo, viene inviata automaticamente un''e-mail di **RIPRISTINO**.
+• Se l''**avviso HTTPS-SSL** è attivo, i certificati in scadenza attivano una notifica una volta al giorno.
+
+## Sicurezza
+• Le password SMTP sono crittografate con **Windows DPAPI** (ambito LocalMachine).
+• Sui volumi NTFS le autorizzazioni di **config.ini** sono limitate agli account autorizzati.
+• Per SMTP viene utilizzato **TLS 1.2** sia su **587 (STARTTLS)** sia su **465 (SSL/TLS)**.'
+}
+$Lang['nl'] = @{
+    langName = 'Nederlands'
+    appSubtitle = 'Netwerkmonitoring en automatische e-mailmeldingen'
+    btnAbout = 'Over'
+    btnClose = 'Sluiten'
+    btnOK = 'OK'
+    btnCancel = 'Annuleren'
+    btnYes = 'Ja'
+    btnNo = 'Nee'
+    errIntegrity = 'NetPulse Monitor.cmd lijkt te zijn gewijzigd of beschadigd (SHA-256-controle mislukt).
+
+Voor uw veiligheid is de uitvoering gestopt. Download een nieuwe kopie of bouw deze opnieuw met src\build.ps1.'
+    uacFail = 'Administratorrechten zijn vereist om NetPulse Monitor uit te voeren.'
+    uiFail = 'De gebruikersinterfacebibliotheek kon niet worden geïnitialiseerd.'
+    cardTargets = 'Doelen & ontvangers'
+    cardSmtp = 'SMTP- & bewakingsinstellingen'
+    lblTargets = 'Doelen'
+    btnImport = 'Importeren'
+    tipImport = 'Doelen in bulk importeren uit .txt, .csv of config.ini'
+    btnAddTarget = '+ Toevoegen'
+    tipEditTarget = 'Controlemethode en parameters van de geselecteerde doelen bewerken'
+    tipDelTarget = 'Geselecteerde doelen uit de lijst verwijderen'
+    hintTargets = 'Dubbelklik of rechtsklik om de methode / parameters te bewerken'
+    lblRecipients = 'E-mailadressen van ontvangers (één per regel)'
+    lblSender = 'E-mailadres van afzender'
+    lblSmtpServer = 'SMTP-server'
+    lblSmtpPort = 'Poort'
+    hintSmtpPort = '587 (STARTTLS) of 465 (SSL/TLS) worden ondersteund'
+    lblSmtpUser = 'SMTP-gebruikersnaam'
+    lblSmtpPass = 'Wachtwoord of app-wachtwoord'
+    tipShowPass = 'Wachtwoord tonen / verbergen'
+    lblInterval = 'Interval (s)'
+    lblFailThresh = 'Aantal mislukte controles'
+    lblCooldown = 'Herhaling (min.)'
+    lblSslWarn = 'HTTPS-SSL-waarschuwing (resterende dagen)'
+    btnSave = 'Bewaking starten'
+    btnEdit = 'Stoppen / Bewerken'
+    btnTestMail = 'Test-e-mail'
+    btnShowLog = 'Logboek tonen'
+    btnLiveStatus = 'Livestatus'
+    btnTools = 'Extra'
+    btnInstallSvc = 'Service installeren'
+    btnUninstallSvc = 'Service verwijderen'
+    svcStatusPrefix = 'Servicestatus: {0}'
+    svcNotInstalled = 'Niet geïnstalleerd'
+    svcRunning = 'ACTIEF'
+    svcStopped = 'GESTOPT'
+    svcStopping = 'Service wordt gestopt...'
+    svcInstalling = 'Service wordt gecompileerd en geïnstalleerd...'
+    svcRemoving = 'Service wordt verwijderd...'
+    svcDesc = 'Zakelijke bewakingsservice die doelapparaten en webservices gelijktijdig bewaakt en bij storingen direct e-mailmeldingen verstuurt.'
+    statusIdle = 'Inactief — Start livebewaking of installeer de service.'
+    statusSvcActive = 'De achtergrondservice bewaakt actief {0} doel(en).'
+    statusSvcOk = 'Achtergrondservice ({0}/{1} bereikbaar)'
+    statusSvcDown = 'Achtergrondservice ({0}/{1} bereikbaar) · Niet bereikbaar: {2}'
+    statusMonitoring = 'Livebewaking ({0}/{1} bereikbaar)'
+    statusMonitoringDown = 'Livebewaking ({0}/{1} bereikbaar) · Niet bereikbaar: {2}'
+    statusChecked = 'Laatste controle ({0}/{1} bereikbaar) — Bewaking gestopt'
+    statusCheckedDown = 'Laatste controle ({0}/{1} bereikbaar) · Niet bereikbaar: {2} — Bewaking gestopt'
+    statusNoTargets = 'Geen doelen geconfigureerd.'
+    statusAllPaused = 'Alle doelen zijn tijdelijk gepauzeerd.'
+    statusChecking = '{0} doel(en) worden gecontroleerd...'
+    statusSendingTest = 'Test-e-mail wordt verzonden...'
+    statusLastCheck = 'Laatste controle: {0}'
+    tipTheme = 'Schakelen tussen donker en licht thema'
+    capSuccess = 'Gelukt'
+    capError = 'Fout'
+    capWarning = 'Waarschuwing'
+    capConfirm = 'Bevestigen'
+    capInfo = 'Informatie'
+    msgConfigSaved = 'Livebewaking gestart.'
+    msgConfigEditing = 'Bewerkingsmodus geactiveerd.'
+    msgInvalidTarget = 'Voer ten minste één geldig doel-IP-adres of domeinadres in.'
+    msgInvalidInterval = 'Het controle-interval moet een getal van minimaal 5 seconden zijn.'
+    msgInvalidFailThresh = 'De drempel voor mislukte controles moet een getal tussen 1 en 100 zijn.'
+    msgInvalidCooldown = 'De herhalingspauze voor waarschuwingen moet tussen 1 en 1440 minuten liggen.'
+    msgInvalidSslDays = 'De drempel voor SSL-waarschuwingen moet tussen 1 en 90 dagen liggen.'
+    msgInvalidPort = 'Het poortnummer moet tussen 1 en 65535 liggen.'
+    msgInvalidSmtp = 'Voer de SMTP-server, poort, afzender, gebruikersnaam en ten minste één e-mailadres van een ontvanger in.'
+    msgInvalidRecipient = 'Een of meer e-mailadressen van ontvangers zijn ongeldig: {0}'
+    msgInvalidSender = 'Het e-mailadres van de afzender is ongeldig.'
+    msgTestMailSuccess = 'Test-e-mail succesvol verzonden.'
+    msgTestMailFail = 'De test-e-mail kon niet worden verzonden:
+
+{0}'
+    msgSvcInstalled = 'De service is succesvol gecompileerd, geïnstalleerd en gestart.'
+    msgSvcInstallConfirm = 'Niet-opgeslagen wijzigingen gedetecteerd. Configuratie opslaan voordat de service wordt geïnstalleerd?'
+    msgSvcRemoved = 'De service is succesvol gestopt en verwijderd.'
+    msgSvcNotInstalled = 'De service is momenteel niet geïnstalleerd.'
+    msgSvcRemoveConfirm = 'De Windows-service NetPulse Monitor wordt gestopt en verwijderd. Wilt u doorgaan?'
+    msgSvcNeedConfig = 'Sla een geldige configuratie op voordat u de service installeert.'
+    msgSvcError = 'Servicebewerking mislukt:
+
+{0}'
+    logTitle = 'Servicelogboek'
+    logNotFound = 'Het logbestand is nog niet aangemaakt (service_log.txt).'
+    logEmpty = 'Het logbestand is momenteel leeg.'
+    logInfo = '{0} regel(s) uit service_log.txt worden weergegeven'
+    btnRefresh = 'Vernieuwen'
+    btnCopyAll = 'Alles kopiëren'
+    btnClearLog = 'Logboek wissen'
+    btnSaveAs = 'Opslaan als...'
+    msgCopied = 'Logboekinhoud gekopieerd naar het klembord.'
+    msgClearLogConfirm = 'Alle vermeldingen in service_log.txt worden verwijderd. Wilt u doorgaan?'
+    msgLogCleared = 'Logbestand succesvol gewist.'
+    msgLogSaved = 'Logboek opgeslagen in:
+{0}'
+    liveTitle = 'Livestatus van de doelen'
+    liveSubtitle = 'Controleer in realtime de bereikbaarheid van de geconfigureerde doelen'
+    colAlias = 'Alias'
+    colMethod = 'Methode'
+    colHost = 'Doel'
+    colStatus = 'Status'
+    colLatency = 'Latentie'
+    colChecked = 'Laatste controle'
+    liveUp = 'BEREIKBAAR'
+    liveDown = 'NIET BEREIKBAAR'
+    livePaused = 'GEPAUZEERD'
+    livePending = 'Wordt gecontroleerd...'
+    liveNoAlias = '—'
+    sslDaysShort = '{0} d.'
+    btnPingNow = 'Nu controleren'
+    liveSummary = '{0} bereikbaar · {1} niet bereikbaar · Totaal: {2}  (Bijgewerkt: {3})'
+    msgLiveAllOk = 'Alle doelen zijn bereikbaar ({0}/{1}).'
+    msgLiveSomeDown = '{0}/{1} doel(en) bereikbaar · {2} niet bereikbaar.'
+    msgLiveMore = '… en {0} extra doel(en).'
+    addTargetTitle = 'Bewakingsdoel toevoegen'
+    addTargetSub = 'Kies intelligente automatische activiteitscontrole of controles met meerdere protocollen'
+    addTargetMethod = 'Bewakingsmodus'
+    addModeAuto = 'Automatisch (intelligent)'
+    addModeCustom = 'Aangepast / Meervoudige selectie'
+    addAutoDesc = 'Eerst wordt een ICMP-ping geprobeerd. Als deze wordt geblokkeerd, worden parallel 12 gangbare poorten (3389, 445, 22, 443, 80, 8080, 1433, 3306, 5432, 554, 587, 9100) gecontroleerd en wordt de werkende methode opgeslagen (bij geen reactie wordt automatisch teruggevallen op een andere methode).
+
+Tip: Gebruik ''Aangepast / Meervoudige selectie'' om belangrijke web- of databaseservices onafhankelijk te bewaken.'
+    btnPortProbe = 'Poorten scannen'
+    btnPortProbeBusy = 'Scan wordt uitgevoerd…'
+    btnPortProbeFound = '✓ {0} open'
+    tipPortProbe = 'Controleert direct 12 gangbare poorten op de ingevoerde host en markeert open poorten'
+    optAllOpenPorts = '★ Alle open poorten ({0})'
+    msgPortProbeNeedHost = 'Voer hieronder een IP-adres of hostnaam in voordat u poorten scant.'
+    msgPortProbeNone = 'Geen van de gangbare poorten (3389, 445, 22, 1433, 3306, 5432, 554, 80, 443, 587, 8080, 9100) lijkt open te zijn op deze host.'
+    msgPortProbeDnsFail = 'De doelhostnaam kon niet worden omgezet. Controleer het IP-adres of de hostnaam.'
+    addOptDns = 'DNS-server (UDP 53)'
+    tipOptDns = 'Controleert bij een IP of deze host DNS via UDP 53 biedt; bij een domein wordt de DNS-resolutie gecontroleerd'
+    addTargetHost = 'IP-adres, hostnaam of URL (bijv. 192.168.1.10)'
+    addTargetAlias = 'Alias (optioneel)'
+    addTargetPreview = 'Voorbeeld (wordt tijdens het typen hierboven automatisch aangemaakt):'
+    addExamplePrefix = 'Syntaxisvoorbeeld (voer hierboven een IP-adres of hostnaam in):'
+    addExampleAlias = 'DNS-server'
+    addTargetBtn = 'Toevoegen aan lijst'
+    msgSelectMethod = 'Selecteer ten minste één controlemethode.'
+    btnApply = 'Toepassen'
+    editTargetTitle = 'Doel bewerken'
+    editTargetSub = 'Wijzig de controlemethode, poort of alias van het geselecteerde doel'
+    bulkEditTitle = 'Geselecteerde doelen bewerken ({0} doelen)'
+    bulkEditSub = 'Nieuwe bewakingsmethode(n) toepassen op alle geselecteerde doelen (aliassen blijven behouden)'
+    bulkActionLabel = 'Actie'
+    bulkActionReplace = 'Methode vervangen'
+    bulkActionAdd = 'Methode toevoegen'
+    bulkActionHint = '''Methode vervangen'' schakelt de geselecteerde rijen over naar de nieuwe methode. ''Methode toevoegen'' behoudt bestaande controles en voegt nieuwe controlerijen toe (bijv. DNS toevoegen naast Ping).'
+    ctxEditTarget = 'Bewerken...'
+    ctxPauseTarget = 'Pauzeren / Hervatten'
+    ctxSetAuto = 'Overschakelen naar ''Automatisch (intelligent)'''
+    ctxSetPing = 'Overschakelen naar ICMP-ping'
+    ctxSetDns = 'Overschakelen naar DNS-query'
+    ctxSetHttps = 'Overschakelen naar HTTPS'
+    ctxSetRdp = 'Overschakelen naar TCP:3389 (RDP)'
+    ctxSelectAll = 'Alles selecteren'
+    ctxDelete = 'Selectie verwijderen'
+    importTitle = 'Doelen importeren uit bestand'
+    importFilter = 'Doelbestanden (*.txt;*.csv;*.ini)|*.txt;*.csv;*.ini|Tekst (*.txt)|*.txt|CSV (*.csv)|*.csv|Configuratie (*.ini)|*.ini|Alle bestanden (*.*)|*.*'
+    msgImportEmpty = 'Geen geldige doelen gevonden in het geselecteerde bestand.'
+    msgImportMode = '{0} doel(en) gevonden in bestand ({1} al in uw lijst).
+
+Hoe wilt u deze importeren?'
+    btnImportAppend = 'Toevoegen'
+    btnImportReplace = 'Vervangen'
+    msgImportDone = '{0} doel(en) geïmporteerd en opgeslagen in config.ini.'
+    msgImportDoneNotes = '{0} nieuw(e) doel(en) ({1}) geïmporteerd en opgeslagen in config.ini.'
+    msgImportDupPart = '{0} duplicaat/duplicaten overgeslagen'
+    msgImportInvPart = '{0} ongeldige regel(s) overgeslagen'
+    msgImportFail = 'Bestand kon niet worden geïmporteerd:
+
+{0}'
+    mnuToolScan = 'Netwerkdetectie / Subnetscan...'
+    mnuToolStats = 'Beschikbaarheidsstatistieken...'
+    mnuToolSched = 'Onderhoudsvenster en dagelijks overzicht...'
+    mnuToolImport = 'Doelen importeren...'
+    mnuToolExport = 'Doelen exporteren (.txt / .csv)...'
+    exportTitle = 'Doellijst exporteren'
+    exportFilter = 'Tekstbestand (*.txt)|*.txt|CSV-tabel (*.csv)|*.csv'
+    msgExportDone = '{0} item(s) succesvol geëxporteerd naar:
+{1}'
+    scanTitle = 'Netwerkdetectie / Subnetscan'
+    scanSub = 'Actieve hosts en open beheerpoorten in een subnet opsporen'
+    scanAdapter = 'Netwerkadapter / Subnet (snelle selectie)'
+    scanTargetVlan = 'Geconfigureerd doel-VLAN ({0}.x)'
+    scanPrefix = 'Subnetprefix (eerste 3 octetten)'
+    scanStart = 'Start'
+    scanEnd = 'Einde'
+    scanPorts = 'Ook belangrijke poorten controleren (3389, 445, 22, 443, 80)'
+    scanDns = 'Hostnamen omzetten (DNS)'
+    btnScanStart = 'Scan starten'
+    btnScanStop = 'Stoppen'
+    scanColIp = 'IP-adres'
+    scanColHost = 'Hostnaam'
+    scanColPorts = 'Open poorten'
+    scanColRec = 'Aanbevolen'
+    scanFoundCount = '{0} host(s) gevonden'
+    scanAddAuto = 'Automatisch (intelligent)'
+    scanAddRec = 'Aanbevolen methode'
+    scanAddBtn = 'Geselecteerde toevoegen aan lijst'
+    msgInvalidSubnet = 'Voer een geldig subnetprefix van 3 octetten in (bijv. 192.168.1).'
+    msgInvalidRange = 'Het start- en eindnummer van de host moet tussen 1 en 254 liggen.'
+    msgScanSelectOne = 'Selecteer ten minste één gevonden host om toe te voegen.'
+    msgScanAdded = '{0} nieuwe host(s) toegevoegd aan de lijst ({1} al aanwezig).'
+    schedTitle = 'Onderhoudsvenster en dagelijks overzicht'
+    schedSub = 'Stel stille uren en geplande dagelijkse beschikbaarheidsrapporten in'
+    schedQuietToggle = 'Onderhoudsvenster (geen waarschuwings-e-mails sturen tijdens deze tijden)'
+    schedStart = 'Start (HH:MM)'
+    schedEnd = 'Einde (HH:MM)'
+    schedQuietHint = 'Voorbeeld: 03:00 – 03:30 (tijdvakken over middernacht, bijv. 23:30 – 01:00, worden ondersteund)'
+    schedSumToggle = 'Dagelijks beschikbaarheidsoverzicht per e-mail verzenden'
+    schedSumTime = 'Verzendtijd (HH:MM)'
+    schedSumHint = 'De Windows-service verzendt dagelijks op dit tijdstip een overzichtstabel met alle doelen.'
+    msgInvalidTime = 'De tijd moet worden opgegeven in 24-uursformaat HH:MM (00:00 – 23:59).'
+    msgSchedUpdated = 'Planningsinstellingen opgeslagen in config.ini.'
+    statsTitle = 'Beschikbaarheidsstatistieken'
+    statsSub = 'Overzicht van beschikbaarheid en gemiddelde latentie, vastgelegd door de achtergrondservice'
+    statsColUptime = 'Beschikbaarheid %'
+    statsColOutages = 'Storingen'
+    statsColAvgMs = 'Ø ms'
+    statsColChecks = 'Controles'
+    statsEmpty = 'Er zijn nog geen statistieken vastgelegd. De gegevens worden automatisch verzameld terwijl de Windows-service actief is.'
+    statsSummary = 'Totaal {0} doel(en) · Gemiddelde beschikbaarheid: {1} · Totaal aantal storingen: {2}'
+    btnSendSummary = 'Overzicht nu verzenden'
+    btnExportCsv = 'CSV/TXT exporteren'
+    btnResetStats = 'Resetten'
+    msgResetStatsConfirm = 'Alle vastgelegde beschikbaarheidsstatistieken worden gewist. Wilt u doorgaan?'
+    msgStatsCleared = 'Beschikbaarheidsstatistieken gewist.'
+    msgSummarySent = 'E-mail met het beschikbaarheidsoverzicht succesvol verzonden.'
+    msgConfigSaveFail = 'config.ini kon niet worden opgeslagen:
+
+{0}'
+    msgPassDecryptWarn = 'Het versleutelde SMTP-wachtwoord in config.ini kon op deze computer niet worden ontsleuteld (mogelijk is het op een andere computer versleuteld).
+
+Voer uw SMTP-wachtwoord opnieuw in zodat e-mailmeldingen werken. De bestaande vermelding wordt pas overschreven wanneer u een nieuw wachtwoord invoert.'
+    aboutTitle = 'Over NetPulse Monitor'
+    aboutBy = 'Ontwikkeld door Abdullah ERTÜRK'
+    aboutHelp = '## Overzicht
+Bewaakt servers, netwerkapparaten, TCP-poorten, websites en DNS-servers volledig zonder agent en verstuurt HTML-e-mailmeldingen bij storingen, herstel en bijna verlopen SSL-certificaten.
+
+## Ondersteunde controlemethoden en aliassen
+Combineer willekeurige controlemethoden per regel of gebruik **+ Doel toevoegen** voor controles met **Auto (Smart)** of **Meervoudige selectie**:
+  auto://192.168.1.10 - Intelligente bereikbaarheid (Ping of 3389/22/443/80/445)
+  192.168.1.10 - Hoofdserver (ICMP-ping)
+  192.168.1.10:3389 - DNS-server RDP (TCP-poort)
+  https://example.edu - Webportaal (HTTP/S + SSL)
+  dns://192.168.1.2 - Interne DNS
+Scheid aliassen met **-**, **|** of **#** (gebruik **spatie - spatie** voor domeinen met een koppelteken). **auto://** slaat de eerste werkende methode in de cache op om herhaalde poortscans te voorkomen.
+
+## Meldingsregels (Windows-service)
+• Doelen worden parallel gecontroleerd op het geconfigureerde **interval** (minimaal 5 s).
+• Het bereiken van het geconfigureerde **aantal fouten** activeert een **STORING**-meldings-e-mail.
+• Herhaalde meldingen voor hetzelfde doel wachten de geconfigureerde **herhalingspauze** af.
+• Zodra een eerder onbereikbaar doel weer reageert, wordt automatisch een **HERSTEL**-e-mail verzonden.
+• Als **HTTPS-SSL-waarschuwing** is ingeschakeld, activeren bijna verlopen certificaten één keer per dag een melding.
+
+## Beveiliging
+• SMTP-wachtwoorden worden versleuteld met **Windows DPAPI** (LocalMachine-bereik).
+• Op NTFS-volumes zijn de machtigingen voor **config.ini** beperkt tot geautoriseerde accounts.
+• Voor SMTP wordt zowel bij **587 (STARTTLS)** als bij **465 (SSL/TLS)** **TLS 1.2** gebruikt.'
+}
+$Lang['ru'] = @{
+    langName = 'Русский'
+    appSubtitle = 'Мониторинг сетевых узлов и автоматические e-mail уведомления'
+    btnAbout = 'О программе'
+    btnClose = 'Закрыть'
+    btnOK = 'ОК'
+    btnCancel = 'Отмена'
+    btnYes = 'Да'
+    btnNo = 'Нет'
+    errIntegrity = 'Файл NetPulse Monitor.cmd, похоже, был изменён или повреждён (сбой проверки SHA-256).
+
+В целях безопасности выполнение остановлено. Пожалуйста, загрузите новую копию или пересоберите её с помощью src\build.ps1.'
+    uacFail = 'Для запуска NetPulse Monitor требуются права администратора.'
+    uiFail = 'Не удалось инициализировать библиотеку пользовательского интерфейса.'
+    cardTargets = 'Цели и получатели'
+    cardSmtp = 'Настройки SMTP и мониторинга'
+    lblTargets = 'Цели'
+    btnImport = 'Импорт'
+    tipImport = 'Массовый импорт целей из .txt, .csv или config.ini'
+    btnAddTarget = '+ Добавить'
+    tipEditTarget = 'Изменить метод проверки и параметры выбранных целей'
+    tipDelTarget = 'Удалить выбранные цели из списка'
+    hintTargets = 'Дважды щёлкните или нажмите правой кнопкой мыши, чтобы изменить метод / параметры'
+    lblRecipients = 'Адреса электронной почты получателей (по одному в строке)'
+    lblSender = 'Адрес электронной почты отправителя'
+    lblSmtpServer = 'SMTP-сервер'
+    lblSmtpPort = 'Порт'
+    hintSmtpPort = 'Поддерживаются 587 (STARTTLS) или 465 (SSL/TLS)'
+    lblSmtpUser = 'Имя пользователя SMTP'
+    lblSmtpPass = 'Пароль или пароль приложения'
+    tipShowPass = 'Показать / скрыть пароль'
+    lblInterval = 'Интервал (с)'
+    lblFailThresh = 'Число неудачных проверок'
+    lblCooldown = 'Повтор (мин.)'
+    lblSslWarn = 'Предупреждение HTTPS-SSL (осталось дней)'
+    btnSave = 'Запустить мониторинг'
+    btnEdit = 'Остановить / Изменить'
+    btnTestMail = 'Тестовое письмо'
+    btnShowLog = 'Показать журнал'
+    btnLiveStatus = 'Текущий статус'
+    btnTools = 'Инструменты'
+    btnInstallSvc = 'Установить службу'
+    btnUninstallSvc = 'Удалить службу'
+    svcStatusPrefix = 'Статус службы: {0}'
+    svcNotInstalled = 'Не установлена'
+    svcRunning = 'РАБОТАЕТ'
+    svcStopped = 'ОСТАНОВЛЕНА'
+    svcStopping = 'Остановка службы...'
+    svcInstalling = 'Компиляция и установка службы...'
+    svcRemoving = 'Удаление службы...'
+    svcDesc = 'Корпоративная служба мониторинга, одновременно отслеживающая целевые устройства и веб-сервисы и отправляющая мгновенные уведомления по электронной почте при сбоях.'
+    statusIdle = 'Неактивно — запустите онлайн-мониторинг или установите службу.'
+    statusSvcActive = 'Фоновая служба активно отслеживает {0} цель(-ей).'
+    statusSvcOk = 'Фоновая служба ({0}/{1} доступно)'
+    statusSvcDown = 'Фоновая служба ({0}/{1} доступно) · Недоступно: {2}'
+    statusMonitoring = 'Онлайн-мониторинг ({0}/{1} доступно)'
+    statusMonitoringDown = 'Онлайн-мониторинг ({0}/{1} доступно) · Недоступно: {2}'
+    statusChecked = 'Последняя проверка ({0}/{1} доступно) — мониторинг остановлен'
+    statusCheckedDown = 'Последняя проверка ({0}/{1} доступно) · Недоступно: {2} — мониторинг остановлен'
+    statusNoTargets = 'Цели не настроены.'
+    statusAllPaused = 'Все цели временно приостановлены.'
+    statusChecking = 'Проверка {0} цели(-ей)...'
+    statusSendingTest = 'Отправка тестового письма...'
+    statusLastCheck = 'Последняя проверка: {0}'
+    tipTheme = 'Переключить тёмную и светлую темы'
+    capSuccess = 'Успешно'
+    capError = 'Ошибка'
+    capWarning = 'Предупреждение'
+    capConfirm = 'Подтверждение'
+    capInfo = 'Информация'
+    msgConfigSaved = 'Онлайн-мониторинг запущен.'
+    msgConfigEditing = 'Включён режим редактирования.'
+    msgInvalidTarget = 'Введите хотя бы один действительный целевой IP-адрес или доменное имя.'
+    msgInvalidInterval = 'Интервал проверки должен быть числом не менее 5 секунд.'
+    msgInvalidFailThresh = 'Порог неудачных проверок должен быть числом от 1 до 100.'
+    msgInvalidCooldown = 'Пауза повтора предупреждений должна быть от 1 до 1440 минут.'
+    msgInvalidSslDays = 'Порог предупреждения SSL должен быть от 1 до 90 дней.'
+    msgInvalidPort = 'Номер порта должен быть от 1 до 65535.'
+    msgInvalidSmtp = 'Укажите SMTP-сервер, порт, отправителя, имя пользователя и хотя бы один адрес электронной почты получателя.'
+    msgInvalidRecipient = 'Один или несколько адресов электронной почты получателей недействительны: {0}'
+    msgInvalidSender = 'Адрес электронной почты отправителя недействителен.'
+    msgTestMailSuccess = 'Тестовое письмо успешно отправлено.'
+    msgTestMailFail = 'Не удалось отправить тестовое письмо:
+
+{0}'
+    msgSvcInstalled = 'Служба успешно скомпилирована, установлена и запущена.'
+    msgSvcInstallConfirm = 'Обнаружены несохранённые изменения. Сохранить конфигурацию перед установкой службы?'
+    msgSvcRemoved = 'Служба успешно остановлена и удалена.'
+    msgSvcNotInstalled = 'Служба в данный момент не установлена.'
+    msgSvcRemoveConfirm = 'Служба Windows NetPulse Monitor будет остановлена и удалена. Продолжить?'
+    msgSvcNeedConfig = 'Сохраните действительную конфигурацию перед установкой службы.'
+    msgSvcError = 'Сбой операции со службой:
+
+{0}'
+    logTitle = 'Журнал службы'
+    logNotFound = 'Файл журнала ещё не создан (service_log.txt).'
+    logEmpty = 'Файл журнала в настоящее время пуст.'
+    logInfo = 'Показано строк из service_log.txt: {0}'
+    btnRefresh = 'Обновить'
+    btnCopyAll = 'Копировать всё'
+    btnClearLog = 'Очистить журнал'
+    btnSaveAs = 'Сохранить как...'
+    msgCopied = 'Содержимое журнала скопировано в буфер обмена.'
+    msgClearLogConfirm = 'Все записи в service_log.txt будут удалены. Продолжить?'
+    msgLogCleared = 'Файл журнала успешно очищен.'
+    msgLogSaved = 'Журнал сохранён в:
+{0}'
+    liveTitle = 'Текущий статус целей'
+    liveSubtitle = 'Проверка доступности настроенных целей в реальном времени'
+    colAlias = 'Псевдоним'
+    colMethod = 'Метод'
+    colHost = 'Цель'
+    colStatus = 'Статус'
+    colLatency = 'Задержка'
+    colChecked = 'Посл. проверка'
+    liveUp = 'ДОСТУПНО'
+    liveDown = 'НЕДОСТУПНО'
+    livePaused = 'ПАУЗА'
+    livePending = 'Проверка...'
+    liveNoAlias = '—'
+    sslDaysShort = '{0} дн.'
+    btnPingNow = 'Проверить сейчас'
+    liveSummary = 'Доступно: {0} · Недоступно: {1} · Всего: {2}  (Обновлено: {3})'
+    msgLiveAllOk = 'Все цели доступны ({0}/{1}).'
+    msgLiveSomeDown = 'Доступно {0}/{1} цели(-ей) · Недоступно: {2}.'
+    msgLiveMore = '… и ещё {0} цель(-ей).'
+    addTargetTitle = 'Добавить цель мониторинга'
+    addTargetSub = 'Выберите интеллектуальную автоматическую проверку активности или проверки с несколькими протоколами'
+    addTargetMethod = 'Режим мониторинга'
+    addModeAuto = 'Автоматически (интеллектуально)'
+    addModeCustom = 'Пользовательский / Множественный выбор'
+    addAutoDesc = 'Сначала выполняется ICMP-пинг. Если он заблокирован, параллельно проверяются 12 распространённых портов (3389, 445, 22, 443, 80, 8080, 1433, 3306, 5432, 554, 587, 9100), и рабочий метод сохраняется (при отсутствии ответа автоматически используется другой метод).
+
+Совет: используйте «Пользовательский / Множественный выбор» для независимого мониторинга важных веб-сервисов или баз данных.'
+    btnPortProbe = 'Сканировать порты'
+    btnPortProbeBusy = 'Идёт сканирование…'
+    btnPortProbeFound = '✓ Открыто: {0}'
+    tipPortProbe = 'Мгновенно проверяет 12 распространённых портов на указанном хосте и подсвечивает открытые порты'
+    optAllOpenPorts = '★ Все открытые порты ({0})'
+    msgPortProbeNeedHost = 'Введите ниже IP-адрес или имя хоста перед сканированием портов.'
+    msgPortProbeNone = 'На этом хосте, похоже, не открыт ни один из распространённых портов (3389, 445, 22, 1433, 3306, 5432, 554, 80, 443, 587, 8080, 9100).'
+    msgPortProbeDnsFail = 'Не удалось разрешить имя целевого хоста. Проверьте IP-адрес или имя хоста.'
+    addOptDns = 'DNS-сервер (UDP 53)'
+    tipOptDns = 'Для IP проверяет, предоставляет ли хост DNS по UDP 53; для домена проверяет разрешение DNS'
+    addTargetHost = 'IP-адрес, имя хоста или URL (напр., 192.168.1.10)'
+    addTargetAlias = 'Псевдоним (необязательно)'
+    addTargetPreview = 'Предпросмотр (создаётся автоматически при вводе выше):'
+    addExamplePrefix = 'Пример синтаксиса (введите выше IP-адрес или имя хоста):'
+    addExampleAlias = 'DNS-сервер'
+    addTargetBtn = 'Добавить в список'
+    msgSelectMethod = 'Выберите хотя бы один метод проверки.'
+    btnApply = 'Применить'
+    editTargetTitle = 'Редактировать цель'
+    editTargetSub = 'Измените метод проверки, порт или псевдоним выбранной цели'
+    bulkEditTitle = 'Редактировать выбранные цели ({0})'
+    bulkEditSub = 'Применить новые методы мониторинга ко всем выбранным целям (псевдонимы сохраняются)'
+    bulkActionLabel = 'Действие'
+    bulkActionReplace = 'Заменить метод'
+    bulkActionAdd = 'Добавить метод'
+    bulkActionHint = '«Заменить метод» переключает выбранные строки на новый метод. «Добавить метод» сохраняет существующие проверки и добавляет новые строки проверки (напр., добавить DNS рядом с Ping).'
+    ctxEditTarget = 'Изменить...'
+    ctxPauseTarget = 'Пауза / Возобновить'
+    ctxSetAuto = 'Переключить на «Автоматически (интеллектуально)»'
+    ctxSetPing = 'Переключить на ICMP-пинг'
+    ctxSetDns = 'Переключить на DNS-запрос'
+    ctxSetHttps = 'Переключить на HTTPS'
+    ctxSetRdp = 'Переключить на TCP:3389 (RDP)'
+    ctxSelectAll = 'Выбрать всё'
+    ctxDelete = 'Удалить выбранное'
+    importTitle = 'Импорт целей из файла'
+    importFilter = 'Файлы целей (*.txt;*.csv;*.ini)|*.txt;*.csv;*.ini|Текст (*.txt)|*.txt|CSV (*.csv)|*.csv|Конфигурация (*.ini)|*.ini|Все файлы (*.*)|*.*'
+    msgImportEmpty = 'В выбранном файле не найдено действительных целей.'
+    msgImportMode = 'В файле найдено целей: {0} ({1} уже в вашем списке).
+
+Как вы хотите их импортировать?'
+    btnImportAppend = 'Добавить'
+    btnImportReplace = 'Заменить'
+    msgImportDone = 'Импортировано целей: {0} (сохранено в config.ini).'
+    msgImportDoneNotes = 'Импортировано новых целей: {0} ({1}) и сохранено в config.ini.'
+    msgImportDupPart = 'пропущено дубликатов: {0}'
+    msgImportInvPart = 'пропущено недействительных строк: {0}'
+    msgImportFail = 'Не удалось импортировать файл:
+
+{0}'
+    mnuToolScan = 'Обнаружение сети / Сканирование подсети...'
+    mnuToolStats = 'Статистика доступности...'
+    mnuToolSched = 'Окно обслуживания и ежедневная сводка...'
+    mnuToolImport = 'Импорт целей...'
+    mnuToolExport = 'Экспорт целей (.txt / .csv)...'
+    exportTitle = 'Экспорт списка целей'
+    exportFilter = 'Текстовый файл (*.txt)|*.txt|Таблица CSV (*.csv)|*.csv'
+    msgExportDone = 'Успешно экспортировано записей: {0} в:
+{1}'
+    scanTitle = 'Обнаружение сети / Сканирование подсети'
+    scanSub = 'Поиск активных хостов и открытых портов управления в подсети'
+    scanAdapter = 'Сетевой адаптер / Подсеть (быстрый выбор)'
+    scanTargetVlan = 'Настроенная целевая VLAN ({0}.x)'
+    scanPrefix = 'Префикс подсети (первые 3 октета)'
+    scanStart = 'Начало'
+    scanEnd = 'Конец'
+    scanPorts = 'Также проверять важные порты (3389, 445, 22, 443, 80)'
+    scanDns = 'Разрешать имена хостов (DNS)'
+    btnScanStart = 'Начать сканирование'
+    btnScanStop = 'Остановить'
+    scanColIp = 'IP-адрес'
+    scanColHost = 'Имя хоста'
+    scanColPorts = 'Открытые порты'
+    scanColRec = 'Рекомендуется'
+    scanFoundCount = 'Найдено хостов: {0}'
+    scanAddAuto = 'Автоматически (интеллектуально)'
+    scanAddRec = 'Рекомендуемый метод'
+    scanAddBtn = 'Добавить выбранные в список'
+    msgInvalidSubnet = 'Введите действительный префикс подсети из 3 октетов (напр., 192.168.1).'
+    msgInvalidRange = 'Начальный и конечный номера хостов должны быть от 1 до 254.'
+    msgScanSelectOne = 'Выберите хотя бы один найденный хост для добавления.'
+    msgScanAdded = 'В список добавлено новых хостов: {0} (уже было: {1}).'
+    schedTitle = 'Окно обслуживания и ежедневная сводка'
+    schedSub = 'Настройте тихие часы и запланированные ежедневные отчёты о доступности'
+    schedQuietToggle = 'Окно обслуживания (не отправлять предупреждения по электронной почте в это время)'
+    schedStart = 'Начало (HH:MM)'
+    schedEnd = 'Конец (HH:MM)'
+    schedQuietHint = 'Пример: 03:00 – 03:30 (поддерживаются интервалы через полночь, напр. 23:30 – 01:00)'
+    schedSumToggle = 'Отправлять ежедневную сводку доступности по электронной почте'
+    schedSumTime = 'Время отправки (HH:MM)'
+    schedSumHint = 'Служба Windows ежедневно в это время отправляет сводную таблицу со всеми целями.'
+    msgInvalidTime = 'Время должно быть указано в 24-часовом формате HH:MM (00:00 – 23:59).'
+    msgSchedUpdated = 'Настройки расписания сохранены в config.ini.'
+    statsTitle = 'Статистика доступности'
+    statsSub = 'Сводка доступности и средней задержки, записанная фоновой службой'
+    statsColUptime = 'Доступность %'
+    statsColOutages = 'Сбои'
+    statsColAvgMs = 'Ø мс'
+    statsColChecks = 'Проверки'
+    statsEmpty = 'Статистика ещё не записана. Данные собираются автоматически во время работы службы Windows.'
+    statsSummary = 'Всего целей: {0} · Средняя доступность: {1} · Всего сбоев: {2}'
+    btnSendSummary = 'Отправить сводку'
+    btnExportCsv = 'Экспорт CSV/TXT'
+    btnResetStats = 'Сбросить'
+    msgResetStatsConfirm = 'Вся записанная статистика доступности будет удалена. Продолжить?'
+    msgStatsCleared = 'Статистика доступности удалена.'
+    msgSummarySent = 'Письмо со сводкой доступности успешно отправлено.'
+    msgConfigSaveFail = 'Не удалось сохранить config.ini:
+
+{0}'
+    msgPassDecryptWarn = 'Не удалось расшифровать зашифрованный пароль SMTP в config.ini на этом компьютере (возможно, он был зашифрован на другом компьютере).
+
+Пожалуйста, введите пароль SMTP заново, чтобы уведомления по электронной почте работали. Существующая запись будет перезаписана только после ввода нового пароля.'
+    aboutTitle = 'О NetPulse Monitor'
+    aboutBy = 'Разработано Абдуллой ЭРТЮРКОМ (Abdullah ERTÜRK)'
+    aboutHelp = '## Обзор
+Отслеживает серверы, сетевые устройства, TCP-порты, веб-сайты и DNS-серверы полностью без агентов и отправляет HTML-уведомления по электронной почте при сбоях, восстановлении и истечении срока действия SSL-сертификатов.
+
+## Поддерживаемые методы проверки и псевдонимы
+Комбинируйте любые методы проверки в строке или используйте **+ Добавить цель** для проверок в режиме **Auto (Smart)** или **Множественный выбор**:
+  auto://192.168.1.10 - Интеллектуальная доступность (Ping или 3389/22/443/80/445)
+  192.168.1.10 - Основной сервер (ICMP-пинг)
+  192.168.1.10:3389 - DNS-сервер RDP (TCP-порт)
+  https://example.edu - Веб-портал (HTTP/S + SSL)
+  dns://192.168.1.2 - Внутренний DNS
+Разделяйте псевдонимы с помощью **-**, **|** или **#** (используйте **пробел - пробел** для доменов с дефисом). **auto://** кэширует первый рабочий метод, чтобы избежать повторного сканирования портов.
+
+## Правила уведомлений (Служба Windows)
+• Цели проверяются параллельно с настроенным **интервалом** (минимум 5 с).
+• Достижение настроенного **числа сбоев** вызывает отправку письма об **ОТКАЗЕ**.
+• Повторные уведомления для той же цели ожидают настроенную **паузу повтора**.
+• Как только ранее недоступная цель снова отвечает, автоматически отправляется письмо о **ВОССТАНОВЛЕНИИ**.
+• Если включено **предупреждение HTTPS-SSL**, истекающие сертификаты вызывают уведомление один раз в день.
+
+## Безопасность
+• Пароли SMTP шифруются с помощью **Windows DPAPI** (область LocalMachine).
+• На томах NTFS разрешения для **config.ini** ограничены авторизованными учётными записями.
+• Для SMTP используется **TLS 1.2** как на порту **587 (STARTTLS)**, так и на **465 (SSL/TLS)**.'
 }
 $Lang['tr'] = @{
     langName = 'Türkçe'
@@ -547,7 +2185,7 @@ Nasıl aktarmak istersiniz?'
     statsEmpty = 'Henüz istatistik kaydı yok. Windows servisi çalıştıkça veriler burada birikir.'
     statsSummary = 'Toplam {0} hedef · Ortalama Uptime: {1} · Toplam kesinti: {2}'
     btnSendSummary = 'Özeti şimdi gönder'
-    btnExportCsv = 'CSV dışa aktar'
+    btnExportCsv = 'CSV/TXT dışa aktar'
     btnResetStats = 'Sıfırla'
     msgResetStatsConfirm = 'Biriken tüm Uptime istatistikleri sıfırlanacak. Devam etmek istiyor musunuz?'
     msgStatsCleared = 'Uptime istatistikleri sıfırlandı.'
@@ -584,6 +2222,279 @@ Ayırıcı olarak **-**, **|** veya **#** kullanabilirsiniz (tire içeren alan a
 • NTFS disklerde **config.ini** erişim izinleri yalnızca yetkili hesaplarla sınırlandırılır.
 • SMTP için hem **587 (STARTTLS)** hem **465 (SSL/TLS)** üzerinde **TLS 1.2** kullanılır.'
 }
+$Lang['uk'] = @{
+    langName = 'Українська'
+    appSubtitle = 'Моніторинг мережевих вузлів і автоматичні e-mail сповіщення'
+    btnAbout = 'Про програму'
+    btnClose = 'Закрити'
+    btnOK = 'ОК'
+    btnCancel = 'Скасувати'
+    btnYes = 'Так'
+    btnNo = 'Ні'
+    errIntegrity = 'Файл NetPulse Monitor.cmd, схоже, було змінено або пошкоджено (помилка перевірки SHA-256).
+
+Задля вашої безпеки виконання зупинено. Будь ласка, завантажте нову копію або перезберіть її за допомогою src\build.ps1.'
+    uacFail = 'Для запуску NetPulse Monitor потрібні права адміністратора.'
+    uiFail = 'Не вдалося ініціалізувати бібліотеку інтерфейсу користувача.'
+    cardTargets = 'Цілі та одержувачі'
+    cardSmtp = 'Налаштування SMTP та моніторингу'
+    lblTargets = 'Цілі'
+    btnImport = 'Імпорт'
+    tipImport = 'Масовий імпорт цілей з .txt, .csv або config.ini'
+    btnAddTarget = '+ Додати'
+    tipEditTarget = 'Змінити метод перевірки та параметри вибраних цілей'
+    tipDelTarget = 'Видалити вибрані цілі зі списку'
+    hintTargets = 'Двічі клацніть або натисніть правою кнопкою миші, щоб змінити метод / параметри'
+    lblRecipients = 'Електронні адреси одержувачів (по одній у рядку)'
+    lblSender = 'Електронна адреса відправника'
+    lblSmtpServer = 'SMTP-сервер'
+    lblSmtpPort = 'Порт'
+    hintSmtpPort = 'Підтримуються 587 (STARTTLS) або 465 (SSL/TLS)'
+    lblSmtpUser = 'Ім''я користувача SMTP'
+    lblSmtpPass = 'Пароль або пароль додатка'
+    tipShowPass = 'Показати / приховати пароль'
+    lblInterval = 'Інтервал (с)'
+    lblFailThresh = 'Кількість невдалих перевірок'
+    lblCooldown = 'Повтор (хв.)'
+    lblSslWarn = 'Попередження HTTPS-SSL (залишилось днів)'
+    btnSave = 'Запустити моніторинг'
+    btnEdit = 'Зупинити / Змінити'
+    btnTestMail = 'Тестовий лист'
+    btnShowLog = 'Показати журнал'
+    btnLiveStatus = 'Поточний статус'
+    btnTools = 'Інструменти'
+    btnInstallSvc = 'Встановити службу'
+    btnUninstallSvc = 'Видалити службу'
+    svcStatusPrefix = 'Статус служби: {0}'
+    svcNotInstalled = 'Не встановлена'
+    svcRunning = 'ПРАЦЮЄ'
+    svcStopped = 'ЗУПИНЕНА'
+    svcStopping = 'Зупинка служби...'
+    svcInstalling = 'Компіляція та встановлення служби...'
+    svcRemoving = 'Видалення служби...'
+    svcDesc = 'Корпоративна служба моніторингу, що одночасно відстежує цільові пристрої та вебсервіси й надсилає миттєві сповіщення електронною поштою в разі збоїв.'
+    statusIdle = 'Неактивно — запустіть онлайн-моніторинг або встановіть службу.'
+    statusSvcActive = 'Фонова служба активно відстежує {0} ціль(-ей).'
+    statusSvcOk = 'Фонова служба ({0}/{1} доступно)'
+    statusSvcDown = 'Фонова служба ({0}/{1} доступно) · Недоступно: {2}'
+    statusMonitoring = 'Онлайн-моніторинг ({0}/{1} доступно)'
+    statusMonitoringDown = 'Онлайн-моніторинг ({0}/{1} доступно) · Недоступно: {2}'
+    statusChecked = 'Остання перевірка ({0}/{1} доступно) — моніторинг зупинено'
+    statusCheckedDown = 'Остання перевірка ({0}/{1} доступно) · Недоступно: {2} — моніторинг зупинено'
+    statusNoTargets = 'Цілі не налаштовано.'
+    statusAllPaused = 'Усі цілі тимчасово призупинено.'
+    statusChecking = 'Перевірка {0} цілі(-ей)...'
+    statusSendingTest = 'Надсилання тестового листа...'
+    statusLastCheck = 'Остання перевірка: {0}'
+    tipTheme = 'Перемкнути темну та світлу теми'
+    capSuccess = 'Успішно'
+    capError = 'Помилка'
+    capWarning = 'Попередження'
+    capConfirm = 'Підтвердження'
+    capInfo = 'Інформація'
+    msgConfigSaved = 'Онлайн-моніторинг запущено.'
+    msgConfigEditing = 'Увімкнено режим редагування.'
+    msgInvalidTarget = 'Введіть принаймні одну дійсну цільову IP-адресу або доменне ім''я.'
+    msgInvalidInterval = 'Інтервал перевірки має бути числом не менше 5 секунд.'
+    msgInvalidFailThresh = 'Поріг невдалих перевірок має бути числом від 1 до 100.'
+    msgInvalidCooldown = 'Пауза повтору попереджень має бути від 1 до 1440 хвилин.'
+    msgInvalidSslDays = 'Поріг попередження SSL має бути від 1 до 90 днів.'
+    msgInvalidPort = 'Номер порту має бути від 1 до 65535.'
+    msgInvalidSmtp = 'Вкажіть SMTP-сервер, порт, відправника, ім''я користувача та принаймні одну електронну адресу одержувача.'
+    msgInvalidRecipient = 'Одна або кілька електронних адрес одержувачів недійсні: {0}'
+    msgInvalidSender = 'Електронна адреса відправника недійсна.'
+    msgTestMailSuccess = 'Тестовий лист успішно надіслано.'
+    msgTestMailFail = 'Не вдалося надіслати тестовий лист:
+
+{0}'
+    msgSvcInstalled = 'Службу успішно скомпільовано, встановлено та запущено.'
+    msgSvcInstallConfirm = 'Виявлено незбережені зміни. Зберегти конфігурацію перед встановленням служби?'
+    msgSvcRemoved = 'Службу успішно зупинено та видалено.'
+    msgSvcNotInstalled = 'Служба наразі не встановлена.'
+    msgSvcRemoveConfirm = 'Службу Windows NetPulse Monitor буде зупинено та видалено. Продовжити?'
+    msgSvcNeedConfig = 'Збережіть дійсну конфігурацію перед встановленням служби.'
+    msgSvcError = 'Збій операції зі службою:
+
+{0}'
+    logTitle = 'Журнал служби'
+    logNotFound = 'Файл журналу ще не створено (service_log.txt).'
+    logEmpty = 'Файл журналу наразі порожній.'
+    logInfo = 'Показано рядків із service_log.txt: {0}'
+    btnRefresh = 'Оновити'
+    btnCopyAll = 'Копіювати все'
+    btnClearLog = 'Очистити журнал'
+    btnSaveAs = 'Зберегти як...'
+    msgCopied = 'Вміст журналу скопійовано до буфера обміну.'
+    msgClearLogConfirm = 'Усі записи в service_log.txt буде видалено. Продовжити?'
+    msgLogCleared = 'Файл журналу успішно очищено.'
+    msgLogSaved = 'Журнал збережено в:
+{0}'
+    liveTitle = 'Поточний статус цілей'
+    liveSubtitle = 'Перевірка доступності налаштованих цілей у реальному часі'
+    colAlias = 'Псевдонім'
+    colMethod = 'Метод'
+    colHost = 'Ціль'
+    colStatus = 'Статус'
+    colLatency = 'Затримка'
+    colChecked = 'Ост. перевірка'
+    liveUp = 'ДОСТУПНО'
+    liveDown = 'НЕДОСТУПНО'
+    livePaused = 'ПАУЗА'
+    livePending = 'Перевірка...'
+    liveNoAlias = '—'
+    sslDaysShort = '{0} дн.'
+    btnPingNow = 'Перевірити зараз'
+    liveSummary = 'Доступно: {0} · Недоступно: {1} · Усього: {2}  (Оновлено: {3})'
+    msgLiveAllOk = 'Усі цілі доступні ({0}/{1}).'
+    msgLiveSomeDown = 'Доступно {0}/{1} цілі(-ей) · Недоступно: {2}.'
+    msgLiveMore = '… та ще {0} ціль(-ей).'
+    addTargetTitle = 'Додати ціль моніторингу'
+    addTargetSub = 'Виберіть інтелектуальну автоматичну перевірку активності або перевірки з кількома протоколами'
+    addTargetMethod = 'Режим моніторингу'
+    addModeAuto = 'Автоматично (інтелектуально)'
+    addModeCustom = 'Користувацький / Множинний вибір'
+    addAutoDesc = 'Спочатку виконується ICMP-пінг. Якщо він заблокований, паралельно перевіряються 12 поширених портів (3389, 445, 22, 443, 80, 8080, 1433, 3306, 5432, 554, 587, 9100), і робочий метод зберігається (у разі відсутності відповіді автоматично використовується інший метод).
+
+Порада: використовуйте «Користувацький / Множинний вибір» для незалежного моніторингу важливих вебсервісів або баз даних.'
+    btnPortProbe = 'Сканувати порти'
+    btnPortProbeBusy = 'Триває сканування…'
+    btnPortProbeFound = '✓ Відкрито: {0}'
+    tipPortProbe = 'Миттєво перевіряє 12 поширених портів на вказаному хості та підсвічує відкриті порти'
+    optAllOpenPorts = '★ Усі відкриті порти ({0})'
+    msgPortProbeNeedHost = 'Введіть нижче IP-адресу або ім''я хоста перед скануванням портів.'
+    msgPortProbeNone = 'На цьому хості, схоже, не відкрито жодного з поширених портів (3389, 445, 22, 1433, 3306, 5432, 554, 80, 443, 587, 8080, 9100).'
+    msgPortProbeDnsFail = 'Не вдалося розв''язати ім''я цільового хоста. Перевірте IP-адресу або ім''я хоста.'
+    addOptDns = 'DNS-сервер (UDP 53)'
+    tipOptDns = 'Для IP перевіряє, чи надає хост DNS через UDP 53; для домену перевіряє розв''язання DNS'
+    addTargetHost = 'IP-адреса, ім''я хоста або URL (напр., 192.168.1.10)'
+    addTargetAlias = 'Псевдонім (необов''язково)'
+    addTargetPreview = 'Попередній перегляд (створюється автоматично під час введення вище):'
+    addExamplePrefix = 'Приклад синтаксису (введіть вище IP-адресу або ім''я хоста):'
+    addExampleAlias = 'DNS-сервер'
+    addTargetBtn = 'Додати до списку'
+    msgSelectMethod = 'Виберіть принаймні один метод перевірки.'
+    btnApply = 'Застосувати'
+    editTargetTitle = 'Редагувати ціль'
+    editTargetSub = 'Змініть метод перевірки, порт або псевдонім вибраної цілі'
+    bulkEditTitle = 'Редагувати вибрані цілі ({0})'
+    bulkEditSub = 'Застосувати нові методи моніторингу до всіх вибраних цілей (псевдоніми зберігаються)'
+    bulkActionLabel = 'Дія'
+    bulkActionReplace = 'Замінити метод'
+    bulkActionAdd = 'Додати метод'
+    bulkActionHint = '«Замінити метод» перемикає вибрані рядки на новий метод. «Додати метод» зберігає існуючі перевірки та додає нові рядки перевірки (напр., додати DNS поруч із Ping).'
+    ctxEditTarget = 'Змінити...'
+    ctxPauseTarget = 'Пауза / Відновити'
+    ctxSetAuto = 'Перемкнути на «Автоматично (інтелектуально)»'
+    ctxSetPing = 'Перемкнути на ICMP-пінг'
+    ctxSetDns = 'Перемкнути на DNS-запит'
+    ctxSetHttps = 'Перемкнути на HTTPS'
+    ctxSetRdp = 'Перемкнути на TCP:3389 (RDP)'
+    ctxSelectAll = 'Вибрати все'
+    ctxDelete = 'Видалити вибране'
+    importTitle = 'Імпорт цілей із файлу'
+    importFilter = 'Файли цілей (*.txt;*.csv;*.ini)|*.txt;*.csv;*.ini|Текст (*.txt)|*.txt|CSV (*.csv)|*.csv|Конфігурація (*.ini)|*.ini|Усі файли (*.*)|*.*'
+    msgImportEmpty = 'У вибраному файлі не знайдено дійсних цілей.'
+    msgImportMode = 'У файлі знайдено цілей: {0} ({1} уже у вашому списку).
+
+Як ви бажаєте їх імпортувати?'
+    btnImportAppend = 'Додати'
+    btnImportReplace = 'Замінити'
+    msgImportDone = 'Імпортовано цілей: {0} (збережено в config.ini).'
+    msgImportDoneNotes = 'Імпортовано нових цілей: {0} ({1}) та збережено в config.ini.'
+    msgImportDupPart = 'пропущено дублікатів: {0}'
+    msgImportInvPart = 'пропущено недійсних рядків: {0}'
+    msgImportFail = 'Не вдалося імпортувати файл:
+
+{0}'
+    mnuToolScan = 'Виявлення мережі / Сканування підмережі...'
+    mnuToolStats = 'Статистика доступності...'
+    mnuToolSched = 'Вікно обслуговування та щоденний звіт...'
+    mnuToolImport = 'Імпорт цілей...'
+    mnuToolExport = 'Експорт цілей (.txt / .csv)...'
+    exportTitle = 'Експорт списку цілей'
+    exportFilter = 'Текстовий файл (*.txt)|*.txt|Таблиця CSV (*.csv)|*.csv'
+    msgExportDone = 'Успішно експортовано записів: {0} до:
+{1}'
+    scanTitle = 'Виявлення мережі / Сканування підмережі'
+    scanSub = 'Пошук активних хостів і відкритих портів керування в підмережі'
+    scanAdapter = 'Мережевий адаптер / Підмережа (швидкий вибір)'
+    scanTargetVlan = 'Налаштована цільова VLAN ({0}.x)'
+    scanPrefix = 'Префікс підмережі (перші 3 октети)'
+    scanStart = 'Початок'
+    scanEnd = 'Кінець'
+    scanPorts = 'Також перевіряти важливі порти (3389, 445, 22, 443, 80)'
+    scanDns = 'Розв''язувати імена хостів (DNS)'
+    btnScanStart = 'Почати сканування'
+    btnScanStop = 'Зупинити'
+    scanColIp = 'IP-адреса'
+    scanColHost = 'Ім''я хоста'
+    scanColPorts = 'Відкриті порти'
+    scanColRec = 'Рекомендовано'
+    scanFoundCount = 'Знайдено хостів: {0}'
+    scanAddAuto = 'Автоматично (інтелектуально)'
+    scanAddRec = 'Рекомендований метод'
+    scanAddBtn = 'Додати вибрані до списку'
+    msgInvalidSubnet = 'Введіть дійсний префікс підмережі з 3 октетів (напр., 192.168.1).'
+    msgInvalidRange = 'Початковий і кінцевий номери хостів мають бути від 1 до 254.'
+    msgScanSelectOne = 'Виберіть принаймні один знайдений хост для додавання.'
+    msgScanAdded = 'До списку додано нових хостів: {0} (уже було: {1}).'
+    schedTitle = 'Вікно обслуговування та щоденний звіт'
+    schedSub = 'Налаштуйте тихі години та заплановані щоденні звіти про доступність'
+    schedQuietToggle = 'Вікно обслуговування (не надсилати попередження електронною поштою в цей час)'
+    schedStart = 'Початок (HH:MM)'
+    schedEnd = 'Кінець (HH:MM)'
+    schedQuietHint = 'Приклад: 03:00 – 03:30 (підтримуються інтервали через північ, напр. 23:30 – 01:00)'
+    schedSumToggle = 'Надсилати щоденний звіт про доступність електронною поштою'
+    schedSumTime = 'Час надсилання (HH:MM)'
+    schedSumHint = 'Служба Windows щодня о цій годині надсилає зведену таблицю з усіма цілями.'
+    msgInvalidTime = 'Час має бути вказано у 24-годинному форматі HH:MM (00:00 – 23:59).'
+    msgSchedUpdated = 'Налаштування розкладу збережено в config.ini.'
+    statsTitle = 'Статистика доступності'
+    statsSub = 'Зведення доступності та середньої затримки, записане фоновою службою'
+    statsColUptime = 'Доступність %'
+    statsColOutages = 'Збої'
+    statsColAvgMs = 'Ø мс'
+    statsColChecks = 'Перевірки'
+    statsEmpty = 'Статистику ще не записано. Дані збираються автоматично під час роботи служби Windows.'
+    statsSummary = 'Усього цілей: {0} · Середня доступність: {1} · Усього збоїв: {2}'
+    btnSendSummary = 'Надіслати звіт зараз'
+    btnExportCsv = 'Експорт CSV/TXT'
+    btnResetStats = 'Скинути'
+    msgResetStatsConfirm = 'Усю записану статистику доступності буде видалено. Продовжити?'
+    msgStatsCleared = 'Статистику доступності видалено.'
+    msgSummarySent = 'Лист зі звітом про доступність успішно надіслано.'
+    msgConfigSaveFail = 'Не вдалося зберегти config.ini:
+
+{0}'
+    msgPassDecryptWarn = 'Не вдалося розшифрувати зашифрований пароль SMTP у config.ini на цьому комп''ютері (можливо, його було зашифровано на іншому комп''ютері).
+
+Будь ласка, введіть пароль SMTP заново, щоб сповіщення електронною поштою працювали. Існуючий запис буде перезаписано лише після введення нового пароля.'
+    aboutTitle = 'Про NetPulse Monitor'
+    aboutBy = 'Розроблено Абдуллою ЕРТЮРКОМ (Abdullah ERTÜRK)'
+    aboutHelp = '## Огляд
+Відстежує сервери, мережеві пристрої, TCP-порти, вебсайти та DNS-сервери повністю без агентів і надсилає HTML-сповіщення електронною поштою в разі збоїв, відновлення та закінчення терміну дії SSL-сертифікатів.
+
+## Підтримувані методи перевірки та псевдоніми
+Комбінуйте будь-які методи перевірки в рядку або використовуйте **+ Додати ціль** для перевірок у режимі **Auto (Smart)** або **Множинний вибір**:
+  auto://192.168.1.10 - Інтелектуальна доступність (Ping або 3389/22/443/80/445)
+  192.168.1.10 - Основний сервер (ICMP-пінг)
+  192.168.1.10:3389 - DNS-сервер RDP (TCP-порт)
+  https://example.edu - Вебпортал (HTTP/S + SSL)
+  dns://192.168.1.2 - Внутрішній DNS
+Розділяйте псевдоніми за допомогою **-**, **|** або **#** (використовуйте **пробіл - пробіл** для доменів із дефісом). **auto://** кешує перший робочий метод, щоб уникнути повторного сканування портів.
+
+## Правила сповіщень (Служба Windows)
+• Цілі перевіряються паралельно з налаштованим **інтервалом** (мінімум 5 с).
+• Досягнення налаштованої **кількості збоїв** викликає надсилання листа про **ЗБІЙ**.
+• Повторні сповіщення для тієї ж цілі очікують налаштовану **паузу повтору**.
+• Щойно раніше недоступна ціль знову відповідає, автоматично надсилається лист про **ВІДНОВЛЕННЯ**.
+• Якщо ввімкнено **попередження HTTPS-SSL**, сертифікати, термін дії яких закінчується, викликають сповіщення раз на день.
+
+## Безпека
+• Паролі SMTP шифруються за допомогою **Windows DPAPI** (область LocalMachine).
+• На томах NTFS дозволи для **config.ini** обмежено авторизованими обліковими записами.
+• Для SMTP використовується **TLS 1.2** як на порту **587 (STARTTLS)**, так і на **465 (SSL/TLS)**.'
+}
 
 $RegPath    = 'HKCU:\Software\abdullah-erturk\NetPulseMonitor'
 $RegPathOld = 'HKCU:\Software\abdullah-erturk\PingMonitor'
@@ -608,9 +2519,11 @@ function Resolve-LangCode([string]$Raw) {
     $k = $Raw.Trim().ToLowerInvariant()
     if ($Lang.ContainsKey($k)) { return $k }
     switch ($k) {
-        'turkish' { if ($Lang.ContainsKey('tr')) { return 'tr' } }
-        'türkçe'  { if ($Lang.ContainsKey('tr')) { return 'tr' } }
-        'english' { if ($Lang.ContainsKey('en')) { return 'en' } }
+        'turkish'   { if ($Lang.ContainsKey('tr')) { return 'tr' } }
+        'türkçe'    { if ($Lang.ContainsKey('tr')) { return 'tr' } }
+        'english'   { if ($Lang.ContainsKey('en')) { return 'en' } }
+        'ukr'       { if ($Lang.ContainsKey('uk')) { return 'uk' } }
+        'ukrainian' { if ($Lang.ContainsKey('uk')) { return 'uk' } }
     }
     foreach ($code in $Lang.Keys) {
         if ([string]$Lang[$code].langName -ieq $Raw.Trim()) { return $code }
@@ -3210,6 +5123,298 @@ namespace PMUI
                 { "sumColOutages", "Outages" },
                 { "sumColAvgMs", "Avg Latency" },
                 { "sumPaused", "PAUSED" },
+                { "grpDown", "Unreachable Targets ({0})" },
+                { "grpUp", "Reachable Targets ({0})" },
+                { "grpPaused", "Paused Targets ({0})" },
+                { "grpUnknown", "Not Yet Checked ({0})" },
+            };
+            all["de"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Ziel" },
+                { "lblTargets", "Konfigurierte Ziele" },
+                { "lblStatus", "Status" },
+                { "lblTimestamp", "Zeitstempel" },
+                { "footerGenerated", "Dieser automatisierte Bericht wurde von {0} erstellt." },
+                { "footerCodedBy", "Entwickelt von {0}" },
+                { "testSubject", "{0}: Verbindungstest" },
+                { "testHeading", "Verbindungstest" },
+                { "testSubheading", "{0} Automatisierte Benachrichtigung" },
+                { "testStatus", "ERFOLG" },
+                { "testDetail", "Ihre SMTP-Einstellungen sind korrekt konfiguriert und bereit, {0}-Warnmeldungen zu senden." },
+                { "downSubject", "Warnung [{0}]: {1}" },
+                { "downHeading", "Ziel nicht erreichbar!" },
+                { "downStatus", "FEHLGESCHLAGEN (OFFLINE)" },
+                { "downDetail", "Das Ziel hat {0} aufeinanderfolgende {1}-Pr\u00fcfung(en) nicht bestanden. Letztes Ergebnis: {2}" },
+                { "recSubject", "WIEDERHERSTELLUNG: {0}" },
+                { "recHeading", "Ziel wiederhergestellt" },
+                { "recStatus", "WIEDERHERGESTELLT (ONLINE)" },
+                { "recDetail", "Das Ziel ist nach {0} aufeinanderfolgenden fehlgeschlagenen Pr\u00fcfung(en) wieder erreichbar. ({1})" },
+                { "sslSubject", "SSL-WARNUNG: {0}" },
+                { "sslHeading", "SSL-Zertifikatswarnung" },
+                { "sslStatus", "SSL L\u00c4UFT BALD AB" },
+                { "sslDetail", "Das SSL/TLS-Zertifikat l\u00e4uft in {0} Tag(en) ab. Bitte erneuern Sie es vor Ablauf." },
+                { "resTimedOut", "Zeit\u00fcberschreitung" },
+                { "resSuccess", "Erfolg" },
+                { "resHostUnreachable", "Zielhost nicht erreichbar" },
+                { "resNetUnreachable", "Zielnetzwerk nicht erreichbar" },
+                { "resRefused", "Verbindung abgelehnt (Port geschlossen)" },
+                { "resHostNotFound", "Host nicht gefunden" },
+                { "resNoReply", "Keine Antwort" },
+                { "resTtlExpired", "TTL abgelaufen" },
+                { "resPortOpen", "Offen" },
+                { "sumSubject", "{0}: T\u00e4gliche Verf\u00fcgbarkeitszusammenfassung ({1})" },
+                { "sumHeading", "T\u00e4glicher Verf\u00fcgbarkeitsbericht" },
+                { "sumTargets", "Ziele" },
+                { "sumAvgUptime", "Durchschnittliche Verf\u00fcgbarkeit" },
+                { "sumColMethod", "Methode" },
+                { "sumColUptime", "Verf\u00fcgbarkeit" },
+                { "sumColOutages", "Ausf\u00e4lle" },
+                { "sumColAvgMs", "\u00d8 Latenz" },
+                { "sumPaused", "PAUSIERT" },
+                { "grpDown", "Nicht erreichbare Ziele ({0})" },
+                { "grpUp", "Erreichbare Ziele ({0})" },
+                { "grpPaused", "Pausierte Ziele ({0})" },
+                { "grpUnknown", "Noch nicht gepr\u00fcft ({0})" },
+            };
+            all["es"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Destino" },
+                { "lblTargets", "Destinos configurados" },
+                { "lblStatus", "Estado" },
+                { "lblTimestamp", "Marca de tiempo" },
+                { "footerGenerated", "Este informe automatizado fue generado por {0}." },
+                { "footerCodedBy", "Desarrollado por {0}" },
+                { "testSubject", "{0}: Prueba de conexi\u00f3n" },
+                { "testHeading", "Prueba de conexi\u00f3n" },
+                { "testSubheading", "{0} Notificaci\u00f3n automatizada" },
+                { "testStatus", "\u00c9XITO" },
+                { "testDetail", "Su configuraci\u00f3n SMTP est\u00e1 configurada correctamente y lista para enviar alertas de {0}." },
+                { "downSubject", "Alerta [{0}]: {1}" },
+                { "downHeading", "\u00a1Destino no accesible!" },
+                { "downStatus", "FALLIDO (CA\u00cdDO)" },
+                { "downDetail", "El destino fall\u00f3 {0} comprobaci\u00f3n(es) consecutiva(s) de {1}. \u00daltimo resultado: {2}" },
+                { "recSubject", "RECUPERACI\u00d3N: {0}" },
+                { "recHeading", "Destino restaurado" },
+                { "recStatus", "RECUPERADO (ACTIVO)" },
+                { "recDetail", "El destino vuelve a estar accesible tras {0} comprobaci\u00f3n(es) fallida(s) consecutiva(s). ({1})" },
+                { "sslSubject", "ADVERTENCIA SSL: {0}" },
+                { "sslHeading", "Advertencia de certificado SSL" },
+                { "sslStatus", "SSL A PUNTO DE CADUCAR" },
+                { "sslDetail", "El certificado SSL/TLS caduca en {0} d\u00eda(s). Renu\u00e9velo antes de su vencimiento." },
+                { "resTimedOut", "Tiempo agotado" },
+                { "resSuccess", "\u00c9xito" },
+                { "resHostUnreachable", "Host de destino no accesible" },
+                { "resNetUnreachable", "Red de destino no accesible" },
+                { "resRefused", "Conexi\u00f3n rechazada (puerto cerrado)" },
+                { "resHostNotFound", "Host no encontrado" },
+                { "resNoReply", "Sin respuesta" },
+                { "resTtlExpired", "TTL expirado" },
+                { "resPortOpen", "Abierto" },
+                { "sumSubject", "{0}: Resumen diario de disponibilidad ({1})" },
+                { "sumHeading", "Informe de resumen diario de disponibilidad" },
+                { "sumTargets", "Destinos" },
+                { "sumAvgUptime", "Disponibilidad media" },
+                { "sumColMethod", "M\u00e9todo" },
+                { "sumColUptime", "Disponibilidad" },
+                { "sumColOutages", "Ca\u00eddas" },
+                { "sumColAvgMs", "Latencia media" },
+                { "sumPaused", "PAUSADO" },
+                { "grpDown", "Destinos inaccesibles ({0})" },
+                { "grpUp", "Destinos accesibles ({0})" },
+                { "grpPaused", "Destinos en pausa ({0})" },
+                { "grpUnknown", "A\u00fan sin comprobar ({0})" },
+            };
+            all["fr"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Cible" },
+                { "lblTargets", "Cibles configur\u00e9es" },
+                { "lblStatus", "\u00c9tat" },
+                { "lblTimestamp", "Horodatage" },
+                { "footerGenerated", "Ce rapport automatis\u00e9 a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9 par {0}." },
+                { "footerCodedBy", "D\u00e9velopp\u00e9 par {0}" },
+                { "testSubject", "{0} : Test de connexion" },
+                { "testHeading", "Test de connexion" },
+                { "testSubheading", "{0} Notification automatis\u00e9e" },
+                { "testStatus", "SUCC\u00c8S" },
+                { "testDetail", "Vos param\u00e8tres SMTP sont correctement configur\u00e9s et pr\u00eats \u00e0 envoyer des alertes {0}." },
+                { "downSubject", "Alerte [{0}] : {1}" },
+                { "downHeading", "Cible inaccessible !" },
+                { "downStatus", "\u00c9CHEC (HORS LIGNE)" },
+                { "downDetail", "La cible a \u00e9chou\u00e9 \u00e0 {0} v\u00e9rification(s) cons\u00e9cutive(s) de type {1}. Dernier r\u00e9sultat : {2}" },
+                { "recSubject", "R\u00c9TABLISSEMENT : {0}" },
+                { "recHeading", "Cible r\u00e9tablie" },
+                { "recStatus", "R\u00c9TABLIE (EN LIGNE)" },
+                { "recDetail", "La cible est de nouveau joignable apr\u00e8s {0} v\u00e9rification(s) \u00e9chou\u00e9e(s) cons\u00e9cutive(s). ({1})" },
+                { "sslSubject", "AVERTISSEMENT SSL : {0}" },
+                { "sslHeading", "Avertissement de certificat SSL" },
+                { "sslStatus", "SSL EXPIRE BIENT\u00d4T" },
+                { "sslDetail", "Le certificat SSL/TLS expire dans {0} jour(s). Veuillez le renouveler avant son expiration." },
+                { "resTimedOut", "D\u00e9lai d\u00e9pass\u00e9" },
+                { "resSuccess", "Succ\u00e8s" },
+                { "resHostUnreachable", "H\u00f4te de destination inaccessible" },
+                { "resNetUnreachable", "R\u00e9seau de destination inaccessible" },
+                { "resRefused", "Connexion refus\u00e9e (port ferm\u00e9)" },
+                { "resHostNotFound", "H\u00f4te introuvable" },
+                { "resNoReply", "Aucune r\u00e9ponse" },
+                { "resTtlExpired", "TTL expir\u00e9" },
+                { "resPortOpen", "Ouvert" },
+                { "sumSubject", "{0} : R\u00e9sum\u00e9 quotidien de disponibilit\u00e9 ({1})" },
+                { "sumHeading", "Rapport r\u00e9capitulatif quotidien de disponibilit\u00e9" },
+                { "sumTargets", "Cibles" },
+                { "sumAvgUptime", "Disponibilit\u00e9 moyenne" },
+                { "sumColMethod", "M\u00e9thode" },
+                { "sumColUptime", "Disponibilit\u00e9" },
+                { "sumColOutages", "Pannes" },
+                { "sumColAvgMs", "Latence moy." },
+                { "sumPaused", "EN PAUSE" },
+                { "grpDown", "Cibles inaccessibles ({0})" },
+                { "grpUp", "Cibles accessibles ({0})" },
+                { "grpPaused", "Cibles en pause ({0})" },
+                { "grpUnknown", "Non encore v\u00e9rifi\u00e9es ({0})" },
+            };
+            all["it"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Destinazione" },
+                { "lblTargets", "Destinazioni configurate" },
+                { "lblStatus", "Stato" },
+                { "lblTimestamp", "Timestamp" },
+                { "footerGenerated", "Questo report automatizzato \u00e8 stato generato da {0}." },
+                { "footerCodedBy", "Sviluppato da {0}" },
+                { "testSubject", "{0}: Test di connessione" },
+                { "testHeading", "Test di connessione" },
+                { "testSubheading", "{0} Notifica automatizzata" },
+                { "testStatus", "RIUSCITO" },
+                { "testDetail", "Le tue impostazioni SMTP sono configurate correttamente e pronte per inviare avvisi di {0}." },
+                { "downSubject", "Avviso [{0}]: {1}" },
+                { "downHeading", "Destinazione non raggiungibile!" },
+                { "downStatus", "NON RIUSCITO (DOWN)" },
+                { "downDetail", "La destinazione non ha superato {0} controllo/i consecutivo/i ({1}). Ultimo risultato: {2}" },
+                { "recSubject", "RIPRISTINO: {0}" },
+                { "recHeading", "Destinazione ripristinata" },
+                { "recStatus", "RIPRISTINATA (UP)" },
+                { "recDetail", "La destinazione \u00e8 nuovamente raggiungibile dopo {0} controllo/i consecutivo/i non riuscito/i. ({1})" },
+                { "sslSubject", "AVVISO SSL: {0}" },
+                { "sslHeading", "Avviso certificato SSL" },
+                { "sslStatus", "SSL IN SCADENZA" },
+                { "sslDetail", "Il certificato SSL/TLS scade tra {0} giorno/i. Rinnovalo prima della scadenza." },
+                { "resTimedOut", "Timeout scaduto" },
+                { "resSuccess", "Riuscito" },
+                { "resHostUnreachable", "Host di destinazione non raggiungibile" },
+                { "resNetUnreachable", "Rete di destinazione non raggiungibile" },
+                { "resRefused", "Connessione rifiutata (porta chiusa)" },
+                { "resHostNotFound", "Host non trovato" },
+                { "resNoReply", "Nessuna risposta" },
+                { "resTtlExpired", "TTL scaduto" },
+                { "resPortOpen", "Aperta" },
+                { "sumSubject", "{0}: Riepilogo giornaliero di disponibilit\u00e0 ({1})" },
+                { "sumHeading", "Report di riepilogo giornaliero di disponibilit\u00e0" },
+                { "sumTargets", "Destinazioni" },
+                { "sumAvgUptime", "Disponibilit\u00e0 media" },
+                { "sumColMethod", "Metodo" },
+                { "sumColUptime", "Disponibilit\u00e0" },
+                { "sumColOutages", "Interruzioni" },
+                { "sumColAvgMs", "Latenza media" },
+                { "sumPaused", "IN PAUSA" },
+                { "grpDown", "Destinazioni non raggiungibili ({0})" },
+                { "grpUp", "Destinazioni raggiungibili ({0})" },
+                { "grpPaused", "Destinazioni in pausa ({0})" },
+                { "grpUnknown", "Non ancora verificate ({0})" },
+            };
+            all["nl"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Doel" },
+                { "lblTargets", "Geconfigureerde doelen" },
+                { "lblStatus", "Status" },
+                { "lblTimestamp", "Tijdstempel" },
+                { "footerGenerated", "Dit geautomatiseerde rapport is gegenereerd door {0}." },
+                { "footerCodedBy", "Ontwikkeld door {0}" },
+                { "testSubject", "{0}: Verbindingstest" },
+                { "testHeading", "Verbindingstest" },
+                { "testSubheading", "{0} Geautomatiseerde melding" },
+                { "testStatus", "GESLAAGD" },
+                { "testDetail", "Uw SMTP-instellingen zijn correct geconfigureerd en klaar om {0}-waarschuwingen te verzenden." },
+                { "downSubject", "Waarschuwing [{0}]: {1}" },
+                { "downHeading", "Doel onbereikbaar!" },
+                { "downStatus", "MISLUKT (OFFLINE)" },
+                { "downDetail", "Doel heeft {0} opeenvolgende {1}-controle(s) niet doorstaan. Laatste resultaat: {2}" },
+                { "recSubject", "HERSTEL: {0}" },
+                { "recHeading", "Doel hersteld" },
+                { "recStatus", "HERSTELD (ONLINE)" },
+                { "recDetail", "Doel is weer bereikbaar na {0} opeenvolgende mislukte controle(s). ({1})" },
+                { "sslSubject", "SSL-WAARSCHUWING: {0}" },
+                { "sslHeading", "SSL-certificaatwaarschuwing" },
+                { "sslStatus", "SSL VERLOOPT BINNENKORT" },
+                { "sslDetail", "Het SSL/TLS-certificaat verloopt over {0} dag(en). Verleng het v\u00f3\u00f3r de vervaldatum." },
+                { "resTimedOut", "Time-out" },
+                { "resSuccess", "Geslaagd" },
+                { "resHostUnreachable", "Doelhost onbereikbaar" },
+                { "resNetUnreachable", "Doelnetwerk onbereikbaar" },
+                { "resRefused", "Verbinding geweigerd (poort gesloten)" },
+                { "resHostNotFound", "Host niet gevonden" },
+                { "resNoReply", "Geen antwoord" },
+                { "resTtlExpired", "TTL verlopen" },
+                { "resPortOpen", "Open" },
+                { "sumSubject", "{0}: Dagelijks beschikbaarheidsoverzicht ({1})" },
+                { "sumHeading", "Dagelijks beschikbaarheidsoverzicht" },
+                { "sumTargets", "Doelen" },
+                { "sumAvgUptime", "Gemiddelde beschikbaarheid" },
+                { "sumColMethod", "Methode" },
+                { "sumColUptime", "Beschikbaarheid" },
+                { "sumColOutages", "Storingen" },
+                { "sumColAvgMs", "Gem. latentie" },
+                { "sumPaused", "GEPAUZEERD" },
+                { "grpDown", "Onbereikbare doelen ({0})" },
+                { "grpUp", "Bereikbare doelen ({0})" },
+                { "grpPaused", "Gepauzeerde doelen ({0})" },
+                { "grpUnknown", "Nog niet gecontroleerd ({0})" },
+            };
+            all["ru"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "\u041f\u0441\u0435\u0432\u0434\u043e\u043d\u0438\u043c" },
+                { "lblTarget", "\u0426\u0435\u043b\u044c" },
+                { "lblTargets", "\u041d\u0430\u0441\u0442\u0440\u043e\u0435\u043d\u043d\u044b\u0435 \u0446\u0435\u043b\u0438" },
+                { "lblStatus", "\u0421\u0442\u0430\u0442\u0443\u0441" },
+                { "lblTimestamp", "\u0412\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f \u043c\u0435\u0442\u043a\u0430" },
+                { "footerGenerated", "\u042d\u0442\u043e\u0442 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043e\u0442\u0447\u0451\u0442 \u0441\u043e\u0437\u0434\u0430\u043d \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u043e\u0439 {0}." },
+                { "footerCodedBy", "\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0430\u043d\u043e {0}" },
+                { "testSubject", "{0}: \u0422\u0435\u0441\u0442 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f" },
+                { "testHeading", "\u0422\u0435\u0441\u0442 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f" },
+                { "testSubheading", "{0} \u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435" },
+                { "testStatus", "\u0423\u0421\u041f\u0415\u0428\u041d\u041e" },
+                { "testDetail", "\u0412\u0430\u0448\u0438 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b SMTP \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043d\u044b \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e \u0438 \u0433\u043e\u0442\u043e\u0432\u044b \u043a \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0435 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439 {0}." },
+                { "downSubject", "\u0422\u0440\u0435\u0432\u043e\u0433\u0430 [{0}]: {1}" },
+                { "downHeading", "\u0426\u0435\u043b\u044c \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430!" },
+                { "downStatus", "\u0421\u0411\u041e\u0419 (\u041e\u0424\u041b\u0410\u0419\u041d)" },
+                { "downDetail", "\u0426\u0435\u043b\u044c \u043d\u0435 \u043f\u0440\u043e\u0448\u043b\u0430 {0} \u043f\u043e\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u043f\u0440\u043e\u0432\u0435\u0440\u043e\u043a ({1}). \u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442: {2}" },
+                { "recSubject", "\u0412\u041e\u0421\u0421\u0422\u0410\u041d\u041e\u0412\u041b\u0415\u041d\u0418\u0415: {0}" },
+                { "recHeading", "\u0426\u0435\u043b\u044c \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430" },
+                { "recStatus", "\u0412\u041e\u0421\u0421\u0422\u0410\u041d\u041e\u0412\u041b\u0415\u041d\u041e (\u041e\u041d\u041b\u0410\u0419\u041d)" },
+                { "recDetail", "\u0426\u0435\u043b\u044c \u0441\u043d\u043e\u0432\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u043f\u043e\u0441\u043b\u0435 {0} \u043f\u043e\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u043d\u0435\u0443\u0434\u0430\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0432\u0435\u0440\u043e\u043a. ({1})" },
+                { "sslSubject", "\u041f\u0420\u0415\u0414\u0423\u041f\u0420\u0415\u0416\u0414\u0415\u041d\u0418\u0415 SSL: {0}" },
+                { "sslHeading", "\u041f\u0440\u0435\u0434\u0443\u043f\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0435 \u043e SSL-\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u0435" },
+                { "sslStatus", "\u0421\u0420\u041e\u041a \u0414\u0415\u0419\u0421\u0422\u0412\u0418\u042f SSL \u0418\u0421\u0422\u0415\u041a\u0410\u0415\u0422" },
+                { "sslDetail", "\u0421\u0440\u043e\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u0430 SSL/TLS \u0438\u0441\u0442\u0435\u043a\u0430\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 {0} \u0434\u043d. \u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u0435 \u0435\u0433\u043e \u0434\u043e \u0438\u0441\u0442\u0435\u0447\u0435\u043d\u0438\u044f \u0441\u0440\u043e\u043a\u0430." },
+                { "resTimedOut", "\u0412\u0440\u0435\u043c\u044f \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u044f \u0438\u0441\u0442\u0435\u043a\u043b\u043e" },
+                { "resSuccess", "\u0423\u0441\u043f\u0435\u0448\u043d\u043e" },
+                { "resHostUnreachable", "\u0426\u0435\u043b\u0435\u0432\u043e\u0439 \u0445\u043e\u0441\u0442 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d" },
+                { "resNetUnreachable", "\u0426\u0435\u043b\u0435\u0432\u0430\u044f \u0441\u0435\u0442\u044c \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430" },
+                { "resRefused", "\u0421\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u043e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u043e (\u043f\u043e\u0440\u0442 \u0437\u0430\u043a\u0440\u044b\u0442)" },
+                { "resHostNotFound", "\u0425\u043e\u0441\u0442 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d" },
+                { "resNoReply", "\u041d\u0435\u0442 \u043e\u0442\u0432\u0435\u0442\u0430" },
+                { "resTtlExpired", "TTL \u0438\u0441\u0442\u0451\u043a" },
+                { "resPortOpen", "\u041e\u0442\u043a\u0440\u044b\u0442" },
+                { "sumSubject", "{0}: \u0415\u0436\u0435\u0434\u043d\u0435\u0432\u043d\u0430\u044f \u0441\u0432\u043e\u0434\u043a\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438 ({1})" },
+                { "sumHeading", "\u0415\u0436\u0435\u0434\u043d\u0435\u0432\u043d\u044b\u0439 \u0441\u0432\u043e\u0434\u043d\u044b\u0439 \u043e\u0442\u0447\u0451\u0442 \u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438" },
+                { "sumTargets", "\u0426\u0435\u043b\u0438" },
+                { "sumAvgUptime", "\u0421\u0440\u0435\u0434\u043d\u044f\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u044c" },
+                { "sumColMethod", "\u041c\u0435\u0442\u043e\u0434" },
+                { "sumColUptime", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u044c" },
+                { "sumColOutages", "\u0421\u0431\u043e\u0438" },
+                { "sumColAvgMs", "\u0421\u0440. \u0437\u0430\u0434\u0435\u0440\u0436\u043a\u0430" },
+                { "sumPaused", "\u041f\u0410\u0423\u0417\u0410" },
+                { "grpDown", "\u041d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0435 \u0443\u0437\u043b\u044b ({0})" },
+                { "grpUp", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0435 \u0443\u0437\u043b\u044b ({0})" },
+                { "grpPaused", "\u041f\u0440\u0438\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u044b\u0435 \u0443\u0437\u043b\u044b ({0})" },
+                { "grpUnknown", "\u0415\u0449\u0451 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u044b ({0})" },
             };
             all["tr"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
                 { "lblAlias", "Takma Ad" },
@@ -3254,6 +5459,58 @@ namespace PMUI
                 { "sumColOutages", "Kesinti" },
                 { "sumColAvgMs", "Ort. Gecikme" },
                 { "sumPaused", "DURAKLATILDI" },
+                { "grpDown", "Eri\u015filemeyen Hedefler ({0})" },
+                { "grpUp", "Eri\u015filebilir Hedefler ({0})" },
+                { "grpPaused", "Duraklat\u0131lan Hedefler ({0})" },
+                { "grpUnknown", "Hen\u00fcz Kontrol Edilmeyen Hedefler ({0})" },
+            };
+            all["uk"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "\u041f\u0441\u0435\u0432\u0434\u043e\u043d\u0456\u043c" },
+                { "lblTarget", "\u0426\u0456\u043b\u044c" },
+                { "lblTargets", "\u041d\u0430\u043b\u0430\u0448\u0442\u043e\u0432\u0430\u043d\u0456 \u0446\u0456\u043b\u0456" },
+                { "lblStatus", "\u0421\u0442\u0430\u0442\u0443\u0441" },
+                { "lblTimestamp", "\u0427\u0430\u0441\u043e\u0432\u0430 \u043c\u0456\u0442\u043a\u0430" },
+                { "footerGenerated", "\u0426\u0435\u0439 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0438\u0439 \u0437\u0432\u0456\u0442 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u043e \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043e\u044e {0}." },
+                { "footerCodedBy", "\u0420\u043e\u0437\u0440\u043e\u0431\u043b\u0435\u043d\u043e {0}" },
+                { "testSubject", "{0}: \u0422\u0435\u0441\u0442 \u043f\u0456\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u043d\u044f" },
+                { "testHeading", "\u0422\u0435\u0441\u0442 \u043f\u0456\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u043d\u044f" },
+                { "testSubheading", "{0} \u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0435 \u0441\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u043d\u044f" },
+                { "testStatus", "\u0423\u0421\u041f\u0406\u0428\u041d\u041e" },
+                { "testDetail", "\u0412\u0430\u0448\u0456 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0438 SMTP \u043d\u0430\u043b\u0430\u0448\u0442\u043e\u0432\u0430\u043d\u043e \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e \u0442\u0430 \u0433\u043e\u0442\u043e\u0432\u043e \u0434\u043e \u043d\u0430\u0434\u0441\u0438\u043b\u0430\u043d\u043d\u044f \u0441\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u044c {0}." },
+                { "downSubject", "\u0422\u0440\u0438\u0432\u043e\u0433\u0430 [{0}]: {1}" },
+                { "downHeading", "\u0426\u0456\u043b\u044c \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430!" },
+                { "downStatus", "\u0417\u0411\u0406\u0419 (\u041e\u0424\u041b\u0410\u0419\u041d)" },
+                { "downDetail", "\u0426\u0456\u043b\u044c \u043d\u0435 \u043f\u0440\u043e\u0439\u0448\u043b\u0430 {0} \u043f\u043e\u0441\u043b\u0456\u0434\u043e\u0432\u043d\u0438\u0445 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u043e\u043a ({1}). \u041e\u0441\u0442\u0430\u043d\u043d\u0456\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442: {2}" },
+                { "recSubject", "\u0412\u0406\u0414\u041d\u041e\u0412\u041b\u0415\u041d\u041d\u042f: {0}" },
+                { "recHeading", "\u0426\u0456\u043b\u044c \u0432\u0456\u0434\u043d\u043e\u0432\u043b\u0435\u043d\u043e" },
+                { "recStatus", "\u0412\u0406\u0414\u041d\u041e\u0412\u041b\u0415\u041d\u041e (\u041e\u041d\u041b\u0410\u0419\u041d)" },
+                { "recDetail", "\u0426\u0456\u043b\u044c \u0437\u043d\u043e\u0432\u0443 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u043f\u0456\u0441\u043b\u044f {0} \u043f\u043e\u0441\u043b\u0456\u0434\u043e\u0432\u043d\u0438\u0445 \u043d\u0435\u0432\u0434\u0430\u043b\u0438\u0445 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u043e\u043a. ({1})" },
+                { "sslSubject", "\u041f\u041e\u041f\u0415\u0420\u0415\u0414\u0416\u0415\u041d\u041d\u042f SSL: {0}" },
+                { "sslHeading", "\u041f\u043e\u043f\u0435\u0440\u0435\u0434\u0436\u0435\u043d\u043d\u044f \u043f\u0440\u043e SSL-\u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442" },
+                { "sslStatus", "\u0422\u0415\u0420\u041c\u0406\u041d \u0414\u0406\u0407 SSL \u0417\u0410\u041a\u0406\u041d\u0427\u0423\u0404\u0422\u042c\u0421\u042f" },
+                { "sslDetail", "\u0422\u0435\u0440\u043c\u0456\u043d \u0434\u0456\u0457 \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u0430 SSL/TLS \u0437\u0430\u043a\u0456\u043d\u0447\u0443\u0454\u0442\u044c\u0441\u044f \u0447\u0435\u0440\u0435\u0437 {0} \u0434\u043d. \u0411\u0443\u0434\u044c \u043b\u0430\u0441\u043a\u0430, \u043e\u043d\u043e\u0432\u0456\u0442\u044c \u0439\u043e\u0433\u043e \u0434\u043e \u0437\u0430\u043a\u0456\u043d\u0447\u0435\u043d\u043d\u044f \u0442\u0435\u0440\u043c\u0456\u043d\u0443." },
+                { "resTimedOut", "\u0427\u0430\u0441 \u043e\u0447\u0456\u043a\u0443\u0432\u0430\u043d\u043d\u044f \u0432\u0438\u0447\u0435\u0440\u043f\u0430\u043d\u043e" },
+                { "resSuccess", "\u0423\u0441\u043f\u0456\u0448\u043d\u043e" },
+                { "resHostUnreachable", "\u0426\u0456\u043b\u044c\u043e\u0432\u0438\u0439 \u0445\u043e\u0441\u0442 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0438\u0439" },
+                { "resNetUnreachable", "\u0426\u0456\u043b\u044c\u043e\u0432\u0430 \u043c\u0435\u0440\u0435\u0436\u0430 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430" },
+                { "resRefused", "\u0417'\u0454\u0434\u043d\u0430\u043d\u043d\u044f \u0432\u0456\u0434\u0445\u0438\u043b\u0435\u043d\u043e (\u043f\u043e\u0440\u0442 \u0437\u0430\u043a\u0440\u0438\u0442\u043e)" },
+                { "resHostNotFound", "\u0425\u043e\u0441\u0442 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e" },
+                { "resNoReply", "\u041d\u0435\u043c\u0430\u0454 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0456" },
+                { "resTtlExpired", "TTL \u0437\u0430\u043a\u0456\u043d\u0447\u0438\u0432\u0441\u044f" },
+                { "resPortOpen", "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u043e" },
+                { "sumSubject", "{0}: \u0429\u043e\u0434\u0435\u043d\u043d\u0435 \u0437\u0432\u0435\u0434\u0435\u043d\u043d\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0456 ({1})" },
+                { "sumHeading", "\u0429\u043e\u0434\u0435\u043d\u043d\u0438\u0439 \u0437\u0432\u0435\u0434\u0435\u043d\u0438\u0439 \u0437\u0432\u0456\u0442 \u043f\u0440\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456\u0441\u0442\u044c" },
+                { "sumTargets", "\u0426\u0456\u043b\u0456" },
+                { "sumAvgUptime", "\u0421\u0435\u0440\u0435\u0434\u043d\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456\u0441\u0442\u044c" },
+                { "sumColMethod", "\u041c\u0435\u0442\u043e\u0434" },
+                { "sumColUptime", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u0456\u0441\u0442\u044c" },
+                { "sumColOutages", "\u0417\u0431\u043e\u0457" },
+                { "sumColAvgMs", "\u0421\u0435\u0440. \u0437\u0430\u0442\u0440\u0438\u043c\u043a\u0430" },
+                { "sumPaused", "\u041f\u0410\u0423\u0417\u0410" },
+                { "grpDown", "\u041d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456 \u0432\u0443\u0437\u043b\u0438 ({0})" },
+                { "grpUp", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u0456 \u0432\u0443\u0437\u043b\u0438 ({0})" },
+                { "grpPaused", "\u041f\u0440\u0438\u0437\u0443\u043f\u0438\u043d\u0435\u043d\u0456 \u0432\u0443\u0437\u043b\u0438 ({0})" },
+                { "grpUnknown", "\u0429\u0435 \u043d\u0435 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0456 ({0})" },
             };
 
             string code = NormalizeLangCode(langCode);
@@ -3299,6 +5556,7 @@ namespace PMUI
             string s = raw.Trim().ToLowerInvariant();
             if (s == "turkish" || s == "t\u00fcrk\u00e7e") return "tr";
             if (s == "english") return "en";
+            if (s == "ukr" || s == "ukrainian") return "uk";
             return s;
         }
 
@@ -3311,6 +5569,37 @@ namespace PMUI
                 try { return string.Format(val, args); } catch { return val; }
             }
             return val;
+        }
+
+        private static void AppendTestGroupHtml(StringBuilder sb, string title, string[] items, string bg, string border, string fg, string icon, bool muted)
+        {
+            if (items == null || items.Length == 0) return;
+            sb.AppendFormat(
+                "<div style='margin:10px 0;border:1px solid {0};border-left:4px solid {1};border-radius:8px;overflow:hidden;'>" +
+                "<div style='background:{2};color:{3};padding:7px 12px;font-size:13px;font-weight:700;'>{4} {5}</div>" +
+                "<div style='background:#ffffff;padding:8px 12px;font-size:13px;line-height:1.7;color:{6};'>",
+                "#e2e8f0", border, bg, fg, icon, WebUtility.HtmlEncode(title), muted ? "#64748b" : "#1e293b");
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (i > 0) sb.Append("<br>");
+                sb.Append(WebUtility.HtmlEncode(items[i]));
+            }
+            sb.Append("</div></div>");
+        }
+
+        public static string BuildGroupedTargetsHtml(string langCode, string baseDir, string[] downItems, string[] upItems, string[] pausedItems, string[] unknownItems)
+        {
+            Dictionary<string, string> rm = LoadReportStrings(langCode, baseDir);
+            StringBuilder sb = new StringBuilder();
+            if (downItems != null && downItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpDown", downItems.Length), downItems, "#fef2f2", "#dc2626", "#991b1b", "&#9679;", false);
+            if (upItems != null && upItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpUp", upItems.Length), upItems, "#f0fdf4", "#16a34a", "#166534", "&#9679;", false);
+            if (pausedItems != null && pausedItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpPaused", pausedItems.Length), pausedItems, "#f1f5f9", "#64748b", "#475569", "&#10074;&#10074;", true);
+            if (unknownItems != null && unknownItems.Length > 0)
+                AppendTestGroupHtml(sb, RT(rm, "grpUnknown", unknownItems.Length), unknownItems, "#f8fafc", "#94a3b8", "#475569", "&#9675;", false);
+            return sb.Length > 0 ? sb.ToString() : "&mdash;";
         }
 
         public static string BuildTestMailHtml(string langCode, string baseDir, string targetSummaryHtml, out string subject)
@@ -3330,7 +5619,7 @@ namespace PMUI
                 "<hr style='border:0;border-top:1px solid #e2e8f0;margin:18px 0;'>" +
                 "<p style='font-size:15px;'><b>{2}:</b> <span style='color:#16a34a;font-weight:600;'>{3}</span></p>" +
                 "<p style='font-size:14px;'><b>{4}:</b> {5}</p>" +
-                "<p style='font-size:14px;'><b>{6}:</b><br>{7}</p>" +
+                "<div style='font-size:14px;margin:14px 0;'><b>{6}:</b>{7}</div>" +
                 "<div style='background:#eef2ff;color:#312e81;padding:14px 16px;border-left:4px solid #6366f1;border-radius:6px;margin:20px 0;'>{8}</div>" +
                 "<p style='font-size:12px;color:#64748b;margin-top:32px;'>{9}<br>{10}<br>" +
                 "<a href='https://github.com/abdullah-erturk' style='color:#4f46e5;text-decoration:none;'>github.com/abdullah-erturk</a> &middot; " +
@@ -4431,6 +6720,7 @@ public class NetPulseMonitorSvc : ServiceBase
         string s = raw.Trim().ToLowerInvariant();
         if (s == "turkish" || s == "t\u00fcrk\u00e7e") return "tr";
         if (s == "english") return "en";
+        if (s == "ukr" || s == "ukrainian") return "uk";
         return s;
     }
 
@@ -4480,6 +6770,298 @@ public class NetPulseMonitorSvc : ServiceBase
                 { "sumColOutages", "Outages" },
                 { "sumColAvgMs", "Avg Latency" },
                 { "sumPaused", "PAUSED" },
+                { "grpDown", "Unreachable Targets ({0})" },
+                { "grpUp", "Reachable Targets ({0})" },
+                { "grpPaused", "Paused Targets ({0})" },
+                { "grpUnknown", "Not Yet Checked ({0})" },
+            };
+            all["de"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Ziel" },
+                { "lblTargets", "Konfigurierte Ziele" },
+                { "lblStatus", "Status" },
+                { "lblTimestamp", "Zeitstempel" },
+                { "footerGenerated", "Dieser automatisierte Bericht wurde von {0} erstellt." },
+                { "footerCodedBy", "Entwickelt von {0}" },
+                { "testSubject", "{0}: Verbindungstest" },
+                { "testHeading", "Verbindungstest" },
+                { "testSubheading", "{0} Automatisierte Benachrichtigung" },
+                { "testStatus", "ERFOLG" },
+                { "testDetail", "Ihre SMTP-Einstellungen sind korrekt konfiguriert und bereit, {0}-Warnmeldungen zu senden." },
+                { "downSubject", "Warnung [{0}]: {1}" },
+                { "downHeading", "Ziel nicht erreichbar!" },
+                { "downStatus", "FEHLGESCHLAGEN (OFFLINE)" },
+                { "downDetail", "Das Ziel hat {0} aufeinanderfolgende {1}-Pr\u00fcfung(en) nicht bestanden. Letztes Ergebnis: {2}" },
+                { "recSubject", "WIEDERHERSTELLUNG: {0}" },
+                { "recHeading", "Ziel wiederhergestellt" },
+                { "recStatus", "WIEDERHERGESTELLT (ONLINE)" },
+                { "recDetail", "Das Ziel ist nach {0} aufeinanderfolgenden fehlgeschlagenen Pr\u00fcfung(en) wieder erreichbar. ({1})" },
+                { "sslSubject", "SSL-WARNUNG: {0}" },
+                { "sslHeading", "SSL-Zertifikatswarnung" },
+                { "sslStatus", "SSL L\u00c4UFT BALD AB" },
+                { "sslDetail", "Das SSL/TLS-Zertifikat l\u00e4uft in {0} Tag(en) ab. Bitte erneuern Sie es vor Ablauf." },
+                { "resTimedOut", "Zeit\u00fcberschreitung" },
+                { "resSuccess", "Erfolg" },
+                { "resHostUnreachable", "Zielhost nicht erreichbar" },
+                { "resNetUnreachable", "Zielnetzwerk nicht erreichbar" },
+                { "resRefused", "Verbindung abgelehnt (Port geschlossen)" },
+                { "resHostNotFound", "Host nicht gefunden" },
+                { "resNoReply", "Keine Antwort" },
+                { "resTtlExpired", "TTL abgelaufen" },
+                { "resPortOpen", "Offen" },
+                { "sumSubject", "{0}: T\u00e4gliche Verf\u00fcgbarkeitszusammenfassung ({1})" },
+                { "sumHeading", "T\u00e4glicher Verf\u00fcgbarkeitsbericht" },
+                { "sumTargets", "Ziele" },
+                { "sumAvgUptime", "Durchschnittliche Verf\u00fcgbarkeit" },
+                { "sumColMethod", "Methode" },
+                { "sumColUptime", "Verf\u00fcgbarkeit" },
+                { "sumColOutages", "Ausf\u00e4lle" },
+                { "sumColAvgMs", "\u00d8 Latenz" },
+                { "sumPaused", "PAUSIERT" },
+                { "grpDown", "Nicht erreichbare Ziele ({0})" },
+                { "grpUp", "Erreichbare Ziele ({0})" },
+                { "grpPaused", "Pausierte Ziele ({0})" },
+                { "grpUnknown", "Noch nicht gepr\u00fcft ({0})" },
+            };
+            all["es"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Destino" },
+                { "lblTargets", "Destinos configurados" },
+                { "lblStatus", "Estado" },
+                { "lblTimestamp", "Marca de tiempo" },
+                { "footerGenerated", "Este informe automatizado fue generado por {0}." },
+                { "footerCodedBy", "Desarrollado por {0}" },
+                { "testSubject", "{0}: Prueba de conexi\u00f3n" },
+                { "testHeading", "Prueba de conexi\u00f3n" },
+                { "testSubheading", "{0} Notificaci\u00f3n automatizada" },
+                { "testStatus", "\u00c9XITO" },
+                { "testDetail", "Su configuraci\u00f3n SMTP est\u00e1 configurada correctamente y lista para enviar alertas de {0}." },
+                { "downSubject", "Alerta [{0}]: {1}" },
+                { "downHeading", "\u00a1Destino no accesible!" },
+                { "downStatus", "FALLIDO (CA\u00cdDO)" },
+                { "downDetail", "El destino fall\u00f3 {0} comprobaci\u00f3n(es) consecutiva(s) de {1}. \u00daltimo resultado: {2}" },
+                { "recSubject", "RECUPERACI\u00d3N: {0}" },
+                { "recHeading", "Destino restaurado" },
+                { "recStatus", "RECUPERADO (ACTIVO)" },
+                { "recDetail", "El destino vuelve a estar accesible tras {0} comprobaci\u00f3n(es) fallida(s) consecutiva(s). ({1})" },
+                { "sslSubject", "ADVERTENCIA SSL: {0}" },
+                { "sslHeading", "Advertencia de certificado SSL" },
+                { "sslStatus", "SSL A PUNTO DE CADUCAR" },
+                { "sslDetail", "El certificado SSL/TLS caduca en {0} d\u00eda(s). Renu\u00e9velo antes de su vencimiento." },
+                { "resTimedOut", "Tiempo agotado" },
+                { "resSuccess", "\u00c9xito" },
+                { "resHostUnreachable", "Host de destino no accesible" },
+                { "resNetUnreachable", "Red de destino no accesible" },
+                { "resRefused", "Conexi\u00f3n rechazada (puerto cerrado)" },
+                { "resHostNotFound", "Host no encontrado" },
+                { "resNoReply", "Sin respuesta" },
+                { "resTtlExpired", "TTL expirado" },
+                { "resPortOpen", "Abierto" },
+                { "sumSubject", "{0}: Resumen diario de disponibilidad ({1})" },
+                { "sumHeading", "Informe de resumen diario de disponibilidad" },
+                { "sumTargets", "Destinos" },
+                { "sumAvgUptime", "Disponibilidad media" },
+                { "sumColMethod", "M\u00e9todo" },
+                { "sumColUptime", "Disponibilidad" },
+                { "sumColOutages", "Ca\u00eddas" },
+                { "sumColAvgMs", "Latencia media" },
+                { "sumPaused", "PAUSADO" },
+                { "grpDown", "Destinos inaccesibles ({0})" },
+                { "grpUp", "Destinos accesibles ({0})" },
+                { "grpPaused", "Destinos en pausa ({0})" },
+                { "grpUnknown", "A\u00fan sin comprobar ({0})" },
+            };
+            all["fr"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Cible" },
+                { "lblTargets", "Cibles configur\u00e9es" },
+                { "lblStatus", "\u00c9tat" },
+                { "lblTimestamp", "Horodatage" },
+                { "footerGenerated", "Ce rapport automatis\u00e9 a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9 par {0}." },
+                { "footerCodedBy", "D\u00e9velopp\u00e9 par {0}" },
+                { "testSubject", "{0} : Test de connexion" },
+                { "testHeading", "Test de connexion" },
+                { "testSubheading", "{0} Notification automatis\u00e9e" },
+                { "testStatus", "SUCC\u00c8S" },
+                { "testDetail", "Vos param\u00e8tres SMTP sont correctement configur\u00e9s et pr\u00eats \u00e0 envoyer des alertes {0}." },
+                { "downSubject", "Alerte [{0}] : {1}" },
+                { "downHeading", "Cible inaccessible !" },
+                { "downStatus", "\u00c9CHEC (HORS LIGNE)" },
+                { "downDetail", "La cible a \u00e9chou\u00e9 \u00e0 {0} v\u00e9rification(s) cons\u00e9cutive(s) de type {1}. Dernier r\u00e9sultat : {2}" },
+                { "recSubject", "R\u00c9TABLISSEMENT : {0}" },
+                { "recHeading", "Cible r\u00e9tablie" },
+                { "recStatus", "R\u00c9TABLIE (EN LIGNE)" },
+                { "recDetail", "La cible est de nouveau joignable apr\u00e8s {0} v\u00e9rification(s) \u00e9chou\u00e9e(s) cons\u00e9cutive(s). ({1})" },
+                { "sslSubject", "AVERTISSEMENT SSL : {0}" },
+                { "sslHeading", "Avertissement de certificat SSL" },
+                { "sslStatus", "SSL EXPIRE BIENT\u00d4T" },
+                { "sslDetail", "Le certificat SSL/TLS expire dans {0} jour(s). Veuillez le renouveler avant son expiration." },
+                { "resTimedOut", "D\u00e9lai d\u00e9pass\u00e9" },
+                { "resSuccess", "Succ\u00e8s" },
+                { "resHostUnreachable", "H\u00f4te de destination inaccessible" },
+                { "resNetUnreachable", "R\u00e9seau de destination inaccessible" },
+                { "resRefused", "Connexion refus\u00e9e (port ferm\u00e9)" },
+                { "resHostNotFound", "H\u00f4te introuvable" },
+                { "resNoReply", "Aucune r\u00e9ponse" },
+                { "resTtlExpired", "TTL expir\u00e9" },
+                { "resPortOpen", "Ouvert" },
+                { "sumSubject", "{0} : R\u00e9sum\u00e9 quotidien de disponibilit\u00e9 ({1})" },
+                { "sumHeading", "Rapport r\u00e9capitulatif quotidien de disponibilit\u00e9" },
+                { "sumTargets", "Cibles" },
+                { "sumAvgUptime", "Disponibilit\u00e9 moyenne" },
+                { "sumColMethod", "M\u00e9thode" },
+                { "sumColUptime", "Disponibilit\u00e9" },
+                { "sumColOutages", "Pannes" },
+                { "sumColAvgMs", "Latence moy." },
+                { "sumPaused", "EN PAUSE" },
+                { "grpDown", "Cibles inaccessibles ({0})" },
+                { "grpUp", "Cibles accessibles ({0})" },
+                { "grpPaused", "Cibles en pause ({0})" },
+                { "grpUnknown", "Non encore v\u00e9rifi\u00e9es ({0})" },
+            };
+            all["it"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Destinazione" },
+                { "lblTargets", "Destinazioni configurate" },
+                { "lblStatus", "Stato" },
+                { "lblTimestamp", "Timestamp" },
+                { "footerGenerated", "Questo report automatizzato \u00e8 stato generato da {0}." },
+                { "footerCodedBy", "Sviluppato da {0}" },
+                { "testSubject", "{0}: Test di connessione" },
+                { "testHeading", "Test di connessione" },
+                { "testSubheading", "{0} Notifica automatizzata" },
+                { "testStatus", "RIUSCITO" },
+                { "testDetail", "Le tue impostazioni SMTP sono configurate correttamente e pronte per inviare avvisi di {0}." },
+                { "downSubject", "Avviso [{0}]: {1}" },
+                { "downHeading", "Destinazione non raggiungibile!" },
+                { "downStatus", "NON RIUSCITO (DOWN)" },
+                { "downDetail", "La destinazione non ha superato {0} controllo/i consecutivo/i ({1}). Ultimo risultato: {2}" },
+                { "recSubject", "RIPRISTINO: {0}" },
+                { "recHeading", "Destinazione ripristinata" },
+                { "recStatus", "RIPRISTINATA (UP)" },
+                { "recDetail", "La destinazione \u00e8 nuovamente raggiungibile dopo {0} controllo/i consecutivo/i non riuscito/i. ({1})" },
+                { "sslSubject", "AVVISO SSL: {0}" },
+                { "sslHeading", "Avviso certificato SSL" },
+                { "sslStatus", "SSL IN SCADENZA" },
+                { "sslDetail", "Il certificato SSL/TLS scade tra {0} giorno/i. Rinnovalo prima della scadenza." },
+                { "resTimedOut", "Timeout scaduto" },
+                { "resSuccess", "Riuscito" },
+                { "resHostUnreachable", "Host di destinazione non raggiungibile" },
+                { "resNetUnreachable", "Rete di destinazione non raggiungibile" },
+                { "resRefused", "Connessione rifiutata (porta chiusa)" },
+                { "resHostNotFound", "Host non trovato" },
+                { "resNoReply", "Nessuna risposta" },
+                { "resTtlExpired", "TTL scaduto" },
+                { "resPortOpen", "Aperta" },
+                { "sumSubject", "{0}: Riepilogo giornaliero di disponibilit\u00e0 ({1})" },
+                { "sumHeading", "Report di riepilogo giornaliero di disponibilit\u00e0" },
+                { "sumTargets", "Destinazioni" },
+                { "sumAvgUptime", "Disponibilit\u00e0 media" },
+                { "sumColMethod", "Metodo" },
+                { "sumColUptime", "Disponibilit\u00e0" },
+                { "sumColOutages", "Interruzioni" },
+                { "sumColAvgMs", "Latenza media" },
+                { "sumPaused", "IN PAUSA" },
+                { "grpDown", "Destinazioni non raggiungibili ({0})" },
+                { "grpUp", "Destinazioni raggiungibili ({0})" },
+                { "grpPaused", "Destinazioni in pausa ({0})" },
+                { "grpUnknown", "Non ancora verificate ({0})" },
+            };
+            all["nl"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "Alias" },
+                { "lblTarget", "Doel" },
+                { "lblTargets", "Geconfigureerde doelen" },
+                { "lblStatus", "Status" },
+                { "lblTimestamp", "Tijdstempel" },
+                { "footerGenerated", "Dit geautomatiseerde rapport is gegenereerd door {0}." },
+                { "footerCodedBy", "Ontwikkeld door {0}" },
+                { "testSubject", "{0}: Verbindingstest" },
+                { "testHeading", "Verbindingstest" },
+                { "testSubheading", "{0} Geautomatiseerde melding" },
+                { "testStatus", "GESLAAGD" },
+                { "testDetail", "Uw SMTP-instellingen zijn correct geconfigureerd en klaar om {0}-waarschuwingen te verzenden." },
+                { "downSubject", "Waarschuwing [{0}]: {1}" },
+                { "downHeading", "Doel onbereikbaar!" },
+                { "downStatus", "MISLUKT (OFFLINE)" },
+                { "downDetail", "Doel heeft {0} opeenvolgende {1}-controle(s) niet doorstaan. Laatste resultaat: {2}" },
+                { "recSubject", "HERSTEL: {0}" },
+                { "recHeading", "Doel hersteld" },
+                { "recStatus", "HERSTELD (ONLINE)" },
+                { "recDetail", "Doel is weer bereikbaar na {0} opeenvolgende mislukte controle(s). ({1})" },
+                { "sslSubject", "SSL-WAARSCHUWING: {0}" },
+                { "sslHeading", "SSL-certificaatwaarschuwing" },
+                { "sslStatus", "SSL VERLOOPT BINNENKORT" },
+                { "sslDetail", "Het SSL/TLS-certificaat verloopt over {0} dag(en). Verleng het v\u00f3\u00f3r de vervaldatum." },
+                { "resTimedOut", "Time-out" },
+                { "resSuccess", "Geslaagd" },
+                { "resHostUnreachable", "Doelhost onbereikbaar" },
+                { "resNetUnreachable", "Doelnetwerk onbereikbaar" },
+                { "resRefused", "Verbinding geweigerd (poort gesloten)" },
+                { "resHostNotFound", "Host niet gevonden" },
+                { "resNoReply", "Geen antwoord" },
+                { "resTtlExpired", "TTL verlopen" },
+                { "resPortOpen", "Open" },
+                { "sumSubject", "{0}: Dagelijks beschikbaarheidsoverzicht ({1})" },
+                { "sumHeading", "Dagelijks beschikbaarheidsoverzicht" },
+                { "sumTargets", "Doelen" },
+                { "sumAvgUptime", "Gemiddelde beschikbaarheid" },
+                { "sumColMethod", "Methode" },
+                { "sumColUptime", "Beschikbaarheid" },
+                { "sumColOutages", "Storingen" },
+                { "sumColAvgMs", "Gem. latentie" },
+                { "sumPaused", "GEPAUZEERD" },
+                { "grpDown", "Onbereikbare doelen ({0})" },
+                { "grpUp", "Bereikbare doelen ({0})" },
+                { "grpPaused", "Gepauzeerde doelen ({0})" },
+                { "grpUnknown", "Nog niet gecontroleerd ({0})" },
+            };
+            all["ru"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "\u041f\u0441\u0435\u0432\u0434\u043e\u043d\u0438\u043c" },
+                { "lblTarget", "\u0426\u0435\u043b\u044c" },
+                { "lblTargets", "\u041d\u0430\u0441\u0442\u0440\u043e\u0435\u043d\u043d\u044b\u0435 \u0446\u0435\u043b\u0438" },
+                { "lblStatus", "\u0421\u0442\u0430\u0442\u0443\u0441" },
+                { "lblTimestamp", "\u0412\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f \u043c\u0435\u0442\u043a\u0430" },
+                { "footerGenerated", "\u042d\u0442\u043e\u0442 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043e\u0442\u0447\u0451\u0442 \u0441\u043e\u0437\u0434\u0430\u043d \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u043e\u0439 {0}." },
+                { "footerCodedBy", "\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0430\u043d\u043e {0}" },
+                { "testSubject", "{0}: \u0422\u0435\u0441\u0442 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f" },
+                { "testHeading", "\u0422\u0435\u0441\u0442 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f" },
+                { "testSubheading", "{0} \u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435" },
+                { "testStatus", "\u0423\u0421\u041f\u0415\u0428\u041d\u041e" },
+                { "testDetail", "\u0412\u0430\u0448\u0438 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b SMTP \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043d\u044b \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e \u0438 \u0433\u043e\u0442\u043e\u0432\u044b \u043a \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0435 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439 {0}." },
+                { "downSubject", "\u0422\u0440\u0435\u0432\u043e\u0433\u0430 [{0}]: {1}" },
+                { "downHeading", "\u0426\u0435\u043b\u044c \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430!" },
+                { "downStatus", "\u0421\u0411\u041e\u0419 (\u041e\u0424\u041b\u0410\u0419\u041d)" },
+                { "downDetail", "\u0426\u0435\u043b\u044c \u043d\u0435 \u043f\u0440\u043e\u0448\u043b\u0430 {0} \u043f\u043e\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u043f\u0440\u043e\u0432\u0435\u0440\u043e\u043a ({1}). \u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442: {2}" },
+                { "recSubject", "\u0412\u041e\u0421\u0421\u0422\u0410\u041d\u041e\u0412\u041b\u0415\u041d\u0418\u0415: {0}" },
+                { "recHeading", "\u0426\u0435\u043b\u044c \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430" },
+                { "recStatus", "\u0412\u041e\u0421\u0421\u0422\u0410\u041d\u041e\u0412\u041b\u0415\u041d\u041e (\u041e\u041d\u041b\u0410\u0419\u041d)" },
+                { "recDetail", "\u0426\u0435\u043b\u044c \u0441\u043d\u043e\u0432\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u043f\u043e\u0441\u043b\u0435 {0} \u043f\u043e\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u043d\u0435\u0443\u0434\u0430\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0432\u0435\u0440\u043e\u043a. ({1})" },
+                { "sslSubject", "\u041f\u0420\u0415\u0414\u0423\u041f\u0420\u0415\u0416\u0414\u0415\u041d\u0418\u0415 SSL: {0}" },
+                { "sslHeading", "\u041f\u0440\u0435\u0434\u0443\u043f\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0435 \u043e SSL-\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u0435" },
+                { "sslStatus", "\u0421\u0420\u041e\u041a \u0414\u0415\u0419\u0421\u0422\u0412\u0418\u042f SSL \u0418\u0421\u0422\u0415\u041a\u0410\u0415\u0422" },
+                { "sslDetail", "\u0421\u0440\u043e\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u0430 SSL/TLS \u0438\u0441\u0442\u0435\u043a\u0430\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 {0} \u0434\u043d. \u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u0435 \u0435\u0433\u043e \u0434\u043e \u0438\u0441\u0442\u0435\u0447\u0435\u043d\u0438\u044f \u0441\u0440\u043e\u043a\u0430." },
+                { "resTimedOut", "\u0412\u0440\u0435\u043c\u044f \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u044f \u0438\u0441\u0442\u0435\u043a\u043b\u043e" },
+                { "resSuccess", "\u0423\u0441\u043f\u0435\u0448\u043d\u043e" },
+                { "resHostUnreachable", "\u0426\u0435\u043b\u0435\u0432\u043e\u0439 \u0445\u043e\u0441\u0442 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d" },
+                { "resNetUnreachable", "\u0426\u0435\u043b\u0435\u0432\u0430\u044f \u0441\u0435\u0442\u044c \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430" },
+                { "resRefused", "\u0421\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u043e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u043e (\u043f\u043e\u0440\u0442 \u0437\u0430\u043a\u0440\u044b\u0442)" },
+                { "resHostNotFound", "\u0425\u043e\u0441\u0442 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d" },
+                { "resNoReply", "\u041d\u0435\u0442 \u043e\u0442\u0432\u0435\u0442\u0430" },
+                { "resTtlExpired", "TTL \u0438\u0441\u0442\u0451\u043a" },
+                { "resPortOpen", "\u041e\u0442\u043a\u0440\u044b\u0442" },
+                { "sumSubject", "{0}: \u0415\u0436\u0435\u0434\u043d\u0435\u0432\u043d\u0430\u044f \u0441\u0432\u043e\u0434\u043a\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438 ({1})" },
+                { "sumHeading", "\u0415\u0436\u0435\u0434\u043d\u0435\u0432\u043d\u044b\u0439 \u0441\u0432\u043e\u0434\u043d\u044b\u0439 \u043e\u0442\u0447\u0451\u0442 \u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438" },
+                { "sumTargets", "\u0426\u0435\u043b\u0438" },
+                { "sumAvgUptime", "\u0421\u0440\u0435\u0434\u043d\u044f\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u044c" },
+                { "sumColMethod", "\u041c\u0435\u0442\u043e\u0434" },
+                { "sumColUptime", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u044c" },
+                { "sumColOutages", "\u0421\u0431\u043e\u0438" },
+                { "sumColAvgMs", "\u0421\u0440. \u0437\u0430\u0434\u0435\u0440\u0436\u043a\u0430" },
+                { "sumPaused", "\u041f\u0410\u0423\u0417\u0410" },
+                { "grpDown", "\u041d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0435 \u0443\u0437\u043b\u044b ({0})" },
+                { "grpUp", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0435 \u0443\u0437\u043b\u044b ({0})" },
+                { "grpPaused", "\u041f\u0440\u0438\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u044b\u0435 \u0443\u0437\u043b\u044b ({0})" },
+                { "grpUnknown", "\u0415\u0449\u0451 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u044b ({0})" },
             };
             all["tr"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
                 { "lblAlias", "Takma Ad" },
@@ -4524,6 +7106,58 @@ public class NetPulseMonitorSvc : ServiceBase
                 { "sumColOutages", "Kesinti" },
                 { "sumColAvgMs", "Ort. Gecikme" },
                 { "sumPaused", "DURAKLATILDI" },
+                { "grpDown", "Eri\u015filemeyen Hedefler ({0})" },
+                { "grpUp", "Eri\u015filebilir Hedefler ({0})" },
+                { "grpPaused", "Duraklat\u0131lan Hedefler ({0})" },
+                { "grpUnknown", "Hen\u00fcz Kontrol Edilmeyen Hedefler ({0})" },
+            };
+            all["uk"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                { "lblAlias", "\u041f\u0441\u0435\u0432\u0434\u043e\u043d\u0456\u043c" },
+                { "lblTarget", "\u0426\u0456\u043b\u044c" },
+                { "lblTargets", "\u041d\u0430\u043b\u0430\u0448\u0442\u043e\u0432\u0430\u043d\u0456 \u0446\u0456\u043b\u0456" },
+                { "lblStatus", "\u0421\u0442\u0430\u0442\u0443\u0441" },
+                { "lblTimestamp", "\u0427\u0430\u0441\u043e\u0432\u0430 \u043c\u0456\u0442\u043a\u0430" },
+                { "footerGenerated", "\u0426\u0435\u0439 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0438\u0439 \u0437\u0432\u0456\u0442 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u043e \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043e\u044e {0}." },
+                { "footerCodedBy", "\u0420\u043e\u0437\u0440\u043e\u0431\u043b\u0435\u043d\u043e {0}" },
+                { "testSubject", "{0}: \u0422\u0435\u0441\u0442 \u043f\u0456\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u043d\u044f" },
+                { "testHeading", "\u0422\u0435\u0441\u0442 \u043f\u0456\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u043d\u044f" },
+                { "testSubheading", "{0} \u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0435 \u0441\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u043d\u044f" },
+                { "testStatus", "\u0423\u0421\u041f\u0406\u0428\u041d\u041e" },
+                { "testDetail", "\u0412\u0430\u0448\u0456 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0438 SMTP \u043d\u0430\u043b\u0430\u0448\u0442\u043e\u0432\u0430\u043d\u043e \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e \u0442\u0430 \u0433\u043e\u0442\u043e\u0432\u043e \u0434\u043e \u043d\u0430\u0434\u0441\u0438\u043b\u0430\u043d\u043d\u044f \u0441\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u044c {0}." },
+                { "downSubject", "\u0422\u0440\u0438\u0432\u043e\u0433\u0430 [{0}]: {1}" },
+                { "downHeading", "\u0426\u0456\u043b\u044c \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430!" },
+                { "downStatus", "\u0417\u0411\u0406\u0419 (\u041e\u0424\u041b\u0410\u0419\u041d)" },
+                { "downDetail", "\u0426\u0456\u043b\u044c \u043d\u0435 \u043f\u0440\u043e\u0439\u0448\u043b\u0430 {0} \u043f\u043e\u0441\u043b\u0456\u0434\u043e\u0432\u043d\u0438\u0445 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u043e\u043a ({1}). \u041e\u0441\u0442\u0430\u043d\u043d\u0456\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442: {2}" },
+                { "recSubject", "\u0412\u0406\u0414\u041d\u041e\u0412\u041b\u0415\u041d\u041d\u042f: {0}" },
+                { "recHeading", "\u0426\u0456\u043b\u044c \u0432\u0456\u0434\u043d\u043e\u0432\u043b\u0435\u043d\u043e" },
+                { "recStatus", "\u0412\u0406\u0414\u041d\u041e\u0412\u041b\u0415\u041d\u041e (\u041e\u041d\u041b\u0410\u0419\u041d)" },
+                { "recDetail", "\u0426\u0456\u043b\u044c \u0437\u043d\u043e\u0432\u0443 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430 \u043f\u0456\u0441\u043b\u044f {0} \u043f\u043e\u0441\u043b\u0456\u0434\u043e\u0432\u043d\u0438\u0445 \u043d\u0435\u0432\u0434\u0430\u043b\u0438\u0445 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u043e\u043a. ({1})" },
+                { "sslSubject", "\u041f\u041e\u041f\u0415\u0420\u0415\u0414\u0416\u0415\u041d\u041d\u042f SSL: {0}" },
+                { "sslHeading", "\u041f\u043e\u043f\u0435\u0440\u0435\u0434\u0436\u0435\u043d\u043d\u044f \u043f\u0440\u043e SSL-\u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442" },
+                { "sslStatus", "\u0422\u0415\u0420\u041c\u0406\u041d \u0414\u0406\u0407 SSL \u0417\u0410\u041a\u0406\u041d\u0427\u0423\u0404\u0422\u042c\u0421\u042f" },
+                { "sslDetail", "\u0422\u0435\u0440\u043c\u0456\u043d \u0434\u0456\u0457 \u0441\u0435\u0440\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u0430 SSL/TLS \u0437\u0430\u043a\u0456\u043d\u0447\u0443\u0454\u0442\u044c\u0441\u044f \u0447\u0435\u0440\u0435\u0437 {0} \u0434\u043d. \u0411\u0443\u0434\u044c \u043b\u0430\u0441\u043a\u0430, \u043e\u043d\u043e\u0432\u0456\u0442\u044c \u0439\u043e\u0433\u043e \u0434\u043e \u0437\u0430\u043a\u0456\u043d\u0447\u0435\u043d\u043d\u044f \u0442\u0435\u0440\u043c\u0456\u043d\u0443." },
+                { "resTimedOut", "\u0427\u0430\u0441 \u043e\u0447\u0456\u043a\u0443\u0432\u0430\u043d\u043d\u044f \u0432\u0438\u0447\u0435\u0440\u043f\u0430\u043d\u043e" },
+                { "resSuccess", "\u0423\u0441\u043f\u0456\u0448\u043d\u043e" },
+                { "resHostUnreachable", "\u0426\u0456\u043b\u044c\u043e\u0432\u0438\u0439 \u0445\u043e\u0441\u0442 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0438\u0439" },
+                { "resNetUnreachable", "\u0426\u0456\u043b\u044c\u043e\u0432\u0430 \u043c\u0435\u0440\u0435\u0436\u0430 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430" },
+                { "resRefused", "\u0417'\u0454\u0434\u043d\u0430\u043d\u043d\u044f \u0432\u0456\u0434\u0445\u0438\u043b\u0435\u043d\u043e (\u043f\u043e\u0440\u0442 \u0437\u0430\u043a\u0440\u0438\u0442\u043e)" },
+                { "resHostNotFound", "\u0425\u043e\u0441\u0442 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e" },
+                { "resNoReply", "\u041d\u0435\u043c\u0430\u0454 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0456" },
+                { "resTtlExpired", "TTL \u0437\u0430\u043a\u0456\u043d\u0447\u0438\u0432\u0441\u044f" },
+                { "resPortOpen", "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u043e" },
+                { "sumSubject", "{0}: \u0429\u043e\u0434\u0435\u043d\u043d\u0435 \u0437\u0432\u0435\u0434\u0435\u043d\u043d\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0456 ({1})" },
+                { "sumHeading", "\u0429\u043e\u0434\u0435\u043d\u043d\u0438\u0439 \u0437\u0432\u0435\u0434\u0435\u043d\u0438\u0439 \u0437\u0432\u0456\u0442 \u043f\u0440\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456\u0441\u0442\u044c" },
+                { "sumTargets", "\u0426\u0456\u043b\u0456" },
+                { "sumAvgUptime", "\u0421\u0435\u0440\u0435\u0434\u043d\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456\u0441\u0442\u044c" },
+                { "sumColMethod", "\u041c\u0435\u0442\u043e\u0434" },
+                { "sumColUptime", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u0456\u0441\u0442\u044c" },
+                { "sumColOutages", "\u0417\u0431\u043e\u0457" },
+                { "sumColAvgMs", "\u0421\u0435\u0440. \u0437\u0430\u0442\u0440\u0438\u043c\u043a\u0430" },
+                { "sumPaused", "\u041f\u0410\u0423\u0417\u0410" },
+                { "grpDown", "\u041d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456 \u0432\u0443\u0437\u043b\u0438 ({0})" },
+                { "grpUp", "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u0456 \u0432\u0443\u0437\u043b\u0438 ({0})" },
+                { "grpPaused", "\u041f\u0440\u0438\u0437\u0443\u043f\u0438\u043d\u0435\u043d\u0456 \u0432\u0443\u0437\u043b\u0438 ({0})" },
+                { "grpUnknown", "\u0429\u0435 \u043d\u0435 \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0435\u043d\u0456 ({0})" },
             };
 
         string code = NormalizeLangCode(langCode);
@@ -4798,25 +7432,66 @@ public class NetPulseMonitorSvc : ServiceBase
             StringBuilder rows = new StringBuilder();
             double sumUp = 0; int counted = 0;
 
+            List<TargetItem> grpDown = new List<TargetItem>();
+            List<TargetItem> grpUp = new List<TargetItem>();
+            List<TargetItem> grpPaused = new List<TargetItem>();
+            List<TargetItem> grpUnknown = new List<TargetItem>();
+
             foreach (TargetItem t in targets)
             {
                 StatEntry st = null;
                 stats.TryGetValue(t.Host, out st);
-                double upPct = (st != null && st.TotalChecks > 0) ? (st.OkChecks * 100.0 / st.TotalChecks) : (t.Paused ? 100.0 : 0.0);
-                if (!t.Paused && st != null && st.TotalChecks > 0) { sumUp += upPct; counted++; }
-                long outages = st != null ? st.Outages : 0;
-                string avgMs = (st != null && st.MsCount > 0) ? ((st.SumMs / st.MsCount) + " ms") : "—";
-                string pctColor = t.Paused ? "#64748b" : (upPct >= 99.0 ? "#16a34a" : (upPct >= 95.0 ? "#d97706" : "#dc2626"));
-                string pctTxt = t.Paused ? RT(rm, "sumPaused") : (st != null && st.TotalChecks > 0 ? string.Format("{0:F2}%", upPct) : "—");
-                rows.AppendFormat(
-                    "<tr style='border-bottom:1px solid #e2e8f0;'>" +
-                    "<td style='padding:8px 10px;'><b>{0}</b></td>" +
-                    "<td style='padding:8px 10px;color:#64748b;'>{1}</td>" +
-                    "<td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td>" +
-                    "<td style='padding:8px 10px;'>{4}</td>" +
-                    "<td style='padding:8px 10px;'>{5}</td></tr>",
-                    WebUtility.HtmlEncode(t.Display), WebUtility.HtmlEncode(t.Kind), pctColor, WebUtility.HtmlEncode(pctTxt), outages, WebUtility.HtmlEncode(avgMs));
+                if (t.Paused)
+                {
+                    grpPaused.Add(t);
+                }
+                else if (st != null && string.Equals(st.LastStatus, "DOWN", StringComparison.OrdinalIgnoreCase))
+                {
+                    grpDown.Add(t);
+                }
+                else if (st != null && (string.Equals(st.LastStatus, "UP", StringComparison.OrdinalIgnoreCase) || st.TotalChecks > 0))
+                {
+                    grpUp.Add(t);
+                }
+                else
+                {
+                    grpUnknown.Add(t);
+                }
             }
+
+            Action<string, List<TargetItem>, string, string, string> appendGroup = delegate(string headerText, List<TargetItem> list, string bg, string fg, string icon)
+            {
+                if (list.Count == 0) return;
+                rows.AppendFormat(
+                    "<tr style='background:{0};border-top:2px solid #e2e8f0;border-bottom:1px solid #e2e8f0;'>" +
+                    "<td colspan='5' style='padding:7px 10px;font-weight:700;font-size:12px;color:{1};'>{2} {3}</td></tr>",
+                    bg, fg, icon, WebUtility.HtmlEncode(headerText));
+                foreach (TargetItem t in list)
+                {
+                    StatEntry st = null;
+                    stats.TryGetValue(t.Host, out st);
+                    double upPct = (st != null && st.TotalChecks > 0) ? (st.OkChecks * 100.0 / st.TotalChecks) : (t.Paused ? 100.0 : 0.0);
+                    if (!t.Paused && st != null && st.TotalChecks > 0) { sumUp += upPct; counted++; }
+                    long outages = st != null ? st.Outages : 0;
+                    string avgMs = (st != null && st.MsCount > 0) ? ((st.SumMs / st.MsCount) + " ms") : "—";
+                    string pctColor = t.Paused ? "#64748b" : (st == null || st.TotalChecks == 0 ? "#64748b" : (upPct >= 99.0 ? "#16a34a" : (upPct >= 95.0 ? "#d97706" : "#dc2626")));
+                    string pctTxt = t.Paused ? RT(rm, "sumPaused") : (st != null && st.TotalChecks > 0 ? string.Format("{0:F2}%", upPct) : "—");
+                    string nameColor = t.Paused ? "#64748b" : "#1e293b";
+                    rows.AppendFormat(
+                        "<tr style='border-bottom:1px solid #e2e8f0;'>" +
+                        "<td style='padding:8px 10px;color:{6};'><b>{0}</b></td>" +
+                        "<td style='padding:8px 10px;color:#64748b;'>{1}</td>" +
+                        "<td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td>" +
+                        "<td style='padding:8px 10px;'>{4}</td>" +
+                        "<td style='padding:8px 10px;'>{5}</td></tr>",
+                        WebUtility.HtmlEncode(t.Display), WebUtility.HtmlEncode(t.Kind), pctColor, WebUtility.HtmlEncode(pctTxt), outages, WebUtility.HtmlEncode(avgMs), nameColor);
+                }
+            };
+
+            appendGroup(RT(rm, "grpDown", grpDown.Count), grpDown, "#fef2f2", "#991b1b", "&#9679;");
+            appendGroup(RT(rm, "grpUp", grpUp.Count), grpUp, "#f0fdf4", "#166534", "&#9679;");
+            appendGroup(RT(rm, "grpPaused", grpPaused.Count), grpPaused, "#f1f5f9", "#475569", "&#10074;&#10074;");
+            appendGroup(RT(rm, "grpUnknown", grpUnknown.Count), grpUnknown, "#f8fafc", "#475569", "&#9675;");
 
             double avgUptime = counted > 0 ? (sumUp / counted) : 100.0;
             string app = "NetPulse Monitor";
@@ -5420,11 +8095,27 @@ function Update-TargetButtons {
     $btnDelTarget.Enabled  = ($hasSel -and -not $App.Busy)
 }
 
+function Sort-TargetsPausedLast($Items) {
+    $active = New-Object System.Collections.ArrayList
+    $paused = New-Object System.Collections.ArrayList
+    foreach ($x in @($Items)) {
+        if ($null -eq $x) { continue }
+        if ($x.Paused) { [void]$paused.Add($x) } else { [void]$active.Add($x) }
+    }
+    $out = New-Object System.Collections.ArrayList
+    foreach ($x in $active) { [void]$out.Add($x) }
+    foreach ($x in $paused) { [void]$out.Add($x) }
+    return ,([object[]]$out.ToArray())
+}
+
 function Set-TargetEntries($Entries) {
+    $ordered = Sort-TargetsPausedLast $Entries
+    $savedTop = -1
+    try { if ($tvTargets.List.TopItem) { $savedTop = $tvTargets.List.TopItem.Index } } catch {}
     $tvTargets.List.BeginUpdate()
     try {
         $tvTargets.List.Items.Clear()
-        foreach ($e in @($Entries)) {
+        foreach ($e in $ordered) {
             if (-not $e) { continue }
             $it = New-Object System.Windows.Forms.ListViewItem($e.Kind)
             $it.Tag = $e
@@ -5437,6 +8128,12 @@ function Set-TargetEntries($Entries) {
         $tvTargets.List.StretchLastColumn()
     } finally {
         $tvTargets.List.EndUpdate()
+    }
+    if ($savedTop -gt 0 -and $tvTargets.List.Items.Count -gt 0) {
+        try {
+            $idx = [Math]::Min($savedTop, $tvTargets.List.Items.Count - 1)
+            $tvTargets.List.TopItem = $tvTargets.List.Items[$idx]
+        } catch {}
     }
     Update-TargetButtons
 }
@@ -5612,39 +8309,63 @@ function Update-ServiceLabel {
 }
 
 function Update-LiveList($Results) {
+    $ordered = Sort-TargetsPausedLast $Results
+    $inPlace = ($lvTargets.Items.Count -eq $ordered.Count)
+    $savedTop = -1
+    if (-not $inPlace) {
+        try { if ($lvTargets.TopItem) { $savedTop = $lvTargets.TopItem.Index } } catch {}
+    }
     $lvTargets.BeginUpdate()
     try {
-        $lvTargets.Items.Clear()
+        if (-not $inPlace) { $lvTargets.Items.Clear() }
         $up = 0; $down = 0
-        foreach ($r in @($Results)) {
+        for ($i = 0; $i -lt $ordered.Count; $i++) {
+            $r = $ordered[$i]
             $aliasTxt = if ($r.Alias) { $r.Alias } else { T 'liveNoAlias' }
-            $it = New-Object System.Windows.Forms.ListViewItem($aliasTxt)
-            [void]$it.SubItems.Add($r.Kind)
-            [void]$it.SubItems.Add($r.Host)
+            $kindTxt  = [string]$r.Kind
+            $hostTxt  = [string]$r.Host
             if ($r.Paused) {
-                $it.Tag = 'PAUSED'
-                [void]$it.SubItems.Add((T 'livePaused'))
-                [void]$it.SubItems.Add('—')
+                $tagVal = 'PAUSED'
+                $stTxt  = T 'livePaused'
+                $msTxt  = '—'
             } elseif ($r.Success) {
                 $up++
-                $it.Tag = 'UP'
-                $stTxt = T 'liveUp'
+                $tagVal = 'UP'
+                $stTxt  = T 'liveUp'
                 if ($r.SslDaysLeft -ne -999) {
                     $stTxt += (' · SSL {0}' -f (T 'sslDaysShort' $r.SslDaysLeft))
                 } elseif ($r.Kind -eq 'AUTO' -or $r.Kind -eq 'HTTP' -or $r.Kind -eq 'HTTPS') {
                     $stTxt += (' ({0})' -f $r.StatusText)
                 }
-                [void]$it.SubItems.Add($stTxt)
-                [void]$it.SubItems.Add(('{0} ms' -f $r.RoundtripMs))
+                $msTxt = '{0} ms' -f $r.RoundtripMs
             } else {
                 $down++
-                $it.Tag = 'DOWN'
+                $tagVal = 'DOWN'
                 $errDetail = if ($r.StatusText) { " ($($r.StatusText))" } else { '' }
-                [void]$it.SubItems.Add(((T 'liveDown') + $errDetail))
-                [void]$it.SubItems.Add('—')
+                $stTxt = (T 'liveDown') + $errDetail
+                $msTxt = '—'
             }
-            [void]$it.SubItems.Add($r.CheckedAt.ToString('HH:mm:ss'))
-            [void]$lvTargets.Items.Add($it)
+            $chkTxt = $r.CheckedAt.ToString('HH:mm:ss')
+
+            if ($inPlace) {
+                $it = $lvTargets.Items[$i]
+                $it.Tag = $tagVal
+                if ($it.Text -ne $aliasTxt) { $it.Text = $aliasTxt }
+                if ($it.SubItems[1].Text -ne $kindTxt) { $it.SubItems[1].Text = $kindTxt }
+                if ($it.SubItems[2].Text -ne $hostTxt) { $it.SubItems[2].Text = $hostTxt }
+                if ($it.SubItems[3].Text -ne $stTxt)   { $it.SubItems[3].Text = $stTxt }
+                if ($it.SubItems[4].Text -ne $msTxt)   { $it.SubItems[4].Text = $msTxt }
+                if ($it.SubItems[5].Text -ne $chkTxt)  { $it.SubItems[5].Text = $chkTxt }
+            } else {
+                $it = New-Object System.Windows.Forms.ListViewItem($aliasTxt)
+                $it.Tag = $tagVal
+                [void]$it.SubItems.Add($kindTxt)
+                [void]$it.SubItems.Add($hostTxt)
+                [void]$it.SubItems.Add($stTxt)
+                [void]$it.SubItems.Add($msTxt)
+                [void]$it.SubItems.Add($chkTxt)
+                [void]$lvTargets.Items.Add($it)
+            }
         }
         $ts = if ($App.LastCheckTime) { $App.LastCheckTime.ToString('HH:mm:ss') } else { (Get-Date).ToString('HH:mm:ss') }
         $lblLiveSum.Text = T 'liveSummary' $up $down ($up + $down) $ts
@@ -5661,6 +8382,13 @@ function Update-LiveList($Results) {
         }
     } finally {
         $lvTargets.EndUpdate()
+        $lvTargets.Invalidate()
+    }
+    if (-not $inPlace -and $savedTop -gt 0 -and $lvTargets.Items.Count -gt 0) {
+        try {
+            $idx = [Math]::Min($savedTop, $lvTargets.Items.Count - 1)
+            $lvTargets.TopItem = $lvTargets.Items[$idx]
+        } catch {}
     }
 }
 
@@ -5671,11 +8399,17 @@ function Set-LiveCheckingState([bool]$Checking, $Targets = $null) {
         $liveBar.SplitMode = $false; $liveBar.Error = $false; $liveBar.OkMode = $false; $liveBar.Marquee = $true
         $lblLiveSum.Text = T 'statusChecking' (@($Targets).Count)
         if ($Targets -and @($Targets).Count -gt 0) {
+            $ordered = Sort-TargetsPausedLast $Targets
+            $rebuild = ($lvTargets.Items.Count -ne $ordered.Count)
+            $savedTop = -1
+            if ($rebuild) {
+                try { if ($lvTargets.TopItem) { $savedTop = $lvTargets.TopItem.Index } } catch {}
+            }
             $lvTargets.BeginUpdate()
             try {
-                if ($lvTargets.Items.Count -ne @($Targets).Count) {
+                if ($rebuild) {
                     $lvTargets.Items.Clear()
-                    foreach ($t in @($Targets)) {
+                    foreach ($t in $ordered) {
                         $aliasTxt = if ($t.Alias) { $t.Alias } else { T 'liveNoAlias' }
                         $it = New-Object System.Windows.Forms.ListViewItem($aliasTxt)
                         [void]$it.SubItems.Add($t.Kind)
@@ -5694,14 +8428,32 @@ function Set-LiveCheckingState([bool]$Checking, $Targets = $null) {
                         [void]$lvTargets.Items.Add($it)
                     }
                 } else {
-                    foreach ($it in $lvTargets.Items) {
-                        if ([string]$it.Tag -eq 'PAUSED') { continue }
-                        $it.Tag = 'WAIT'
-                        $it.SubItems[3].Text = T 'livePending'
+                    for ($i = 0; $i -lt $ordered.Count; $i++) {
+                        $t = $ordered[$i]
+                        $it = $lvTargets.Items[$i]
+                        $aliasTxt = if ($t.Alias) { $t.Alias } else { T 'liveNoAlias' }
+                        if ($it.Text -ne $aliasTxt) { $it.Text = $aliasTxt }
+                        if ($it.SubItems[1].Text -ne $t.Kind) { $it.SubItems[1].Text = $t.Kind }
+                        if ($it.SubItems[2].Text -ne $t.Host) { $it.SubItems[2].Text = $t.Host }
+                        if ($t.Paused) {
+                            $it.Tag = 'PAUSED'
+                            $it.SubItems[3].Text = T 'livePaused'
+                            $it.SubItems[4].Text = '—'
+                        } else {
+                            $it.Tag = 'WAIT'
+                            $it.SubItems[3].Text = T 'livePending'
+                        }
                     }
                 }
             } finally {
                 $lvTargets.EndUpdate()
+                $lvTargets.Invalidate()
+            }
+            if ($rebuild -and $savedTop -gt 0 -and $lvTargets.Items.Count -gt 0) {
+                try {
+                    $idx = [Math]::Min($savedTop, $lvTargets.Items.Count - 1)
+                    $lvTargets.TopItem = $lvTargets.Items[$idx]
+                } catch {}
             }
         }
     } else {
@@ -6106,20 +8858,27 @@ function Refresh-ServiceStatus {
 
     Update-ServiceLabel
     if (-not $App.Busy) {
-        if ($App.SvcState -eq 'Running' -and (-not $App.EditMode) -and (-not $LiveForm.Visible)) {
+        if ($App.SvcState -eq 'Running' -and (-not $LiveForm.Visible)) {
             $targets = Get-TargetEntries
             $statRows = @(Read-UptimeStats)
             $statMap = @{}
             foreach ($sr in $statRows) { $statMap[$sr.Host.ToLowerInvariant()] = $sr }
             $upCnt = 0; $downList = New-Object System.Collections.Generic.List[string]; $activeCnt = 0; $matched = 0
             foreach ($tg in $targets) {
-                if ($tg.Paused) { $App.TargetStatus[$tg.Host.ToLowerInvariant()] = 'PAUSED'; continue }
+                $k = $tg.Host.ToLowerInvariant()
+                if ($tg.Paused) { $App.TargetStatus[$k] = 'PAUSED'; continue }
                 $activeCnt++
-                $sr = $statMap[$tg.Host.ToLowerInvariant()]
+                $sr = $statMap[$k]
+                $stNow = $null
                 if ($sr -and ($sr.LastStatus -eq 'UP' -or $sr.LastStatus -eq 'DOWN')) {
+                    $stNow = $sr.LastStatus
+                    $App.TargetStatus[$k] = $stNow
+                } elseif ($App.TargetStatus[$k] -eq 'UP' -or $App.TargetStatus[$k] -eq 'DOWN') {
+                    $stNow = $App.TargetStatus[$k]
+                }
+                if ($stNow) {
                     $matched++
-                    $App.TargetStatus[$tg.Host.ToLowerInvariant()] = $sr.LastStatus
-                    if ($sr.LastStatus -eq 'UP') { $upCnt++ }
+                    if ($stNow -eq 'UP') { $upCnt++ }
                     else { $downList.Add($tg.Display) }
                 }
             }
@@ -6137,8 +8896,10 @@ function Refresh-ServiceStatus {
                     $lblDetail.Text = T 'statusSvcOk' $upCnt $activeCnt
                 }
                 try {
-                    $stTime = (Get-Item -LiteralPath $StatsFile -ErrorAction Stop).LastWriteTime
-                    $lblLastCheck.Text = T 'statusLastCheck' ($stTime.ToString('HH:mm:ss'))
+                    if (Test-Path -LiteralPath $StatsFile) {
+                        $stTime = (Get-Item -LiteralPath $StatsFile -ErrorAction Stop).LastWriteTime
+                        $lblLastCheck.Text = T 'statusLastCheck' ($stTime.ToString('HH:mm:ss'))
+                    }
                 } catch {}
             } elseif ($App.LastResults.Count -gt 0) {
                 Update-PingSummary $App.LastResults
@@ -6152,6 +8913,26 @@ function Refresh-ServiceStatus {
         }
     }
     return ($App.SvcState -eq 'Running')
+}
+
+function Invoke-QuickProbeTargets($TargetsToProbe) {
+    $list = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
+    foreach ($t in @($TargetsToProbe)) {
+        if ($t -is [PMUI.TargetEntry] -and (-not $t.Paused)) { $list.Add($t) }
+    }
+    if ($list.Count -eq 0) { return }
+    $cbQ = [Action[PMUI.PingCheckResult[]]]{
+        param($res)
+        foreach ($r in @($res)) {
+            $k = $r.Host.ToLowerInvariant()
+            $App.TargetStatus[$k] = if ($r.Paused) { 'PAUSED' } elseif ($r.Success) { 'UP' } else { 'DOWN' }
+        }
+        Update-TargetStatusDots
+        if ($App.SvcState -eq 'Running' -and (-not $LiveForm.Visible)) {
+            [void](Refresh-ServiceStatus)
+        }
+    }
+    [PMUI.NetHelper]::PingBatchAsync($Form, $list.ToArray(), 1500, $cbQ)
 }
 
 function Start-LivePingCycle([bool]$Manual = $false, [bool]$ShowPopup = $false) {
@@ -6353,15 +9134,33 @@ function Import-TargetsFromFile([string]$Path) {
     $lineIdx = 0
     foreach ($ln in $lines) {
         $lineIdx++
-        $t = $ln.Trim()
+        $t = $ln.Trim().Trim([char]0xFEFF)
         if (-not $t -or $t.StartsWith('#') -or $t.StartsWith(';') -or ($t.StartsWith('[') -and $t.EndsWith(']'))) { continue }
 
-        # Detect delimited columns (CSV, semicolon, or tab-separated)
+        # Detect delimited columns (quote-aware for CSV, semicolon, or tab-separated)
         $cols = $null
         if ($isCsv -or $t.Contains("`t") -or ($t.Contains(';') -and ($t -notmatch ' - ')) -or ($t.Contains(',') -and ($t -notmatch ' - '))) {
-            $delim = if ($t.Contains("`t")) { "`t" } elseif ($t.Contains(';')) { ';' } else { ',' }
-            $rawCols = @($t.Split([char]$delim) | ForEach-Object { $_.Trim().Trim('"').Trim() })
-            if ($rawCols.Count -ge 2) { $cols = $rawCols }
+            $delim = if ($t.Contains("`t")) { "`t" } elseif ($t.Contains(';') -and (-not $isCsv -or (-not $t.Contains(',')))) { ';' } else { ',' }
+            $rawCols = New-Object System.Collections.ArrayList
+            $curCol = New-Object System.Text.StringBuilder
+            $inQ = $false
+            for ($ci = 0; $ci -lt $t.Length; $ci++) {
+                $ch = $t[$ci]
+                if ($ch -eq '"') {
+                    if ($inQ -and ($ci + 1) -lt $t.Length -and $t[$ci + 1] -eq '"') {
+                        [void]$curCol.Append('"'); $ci++
+                    } else {
+                        $inQ = -not $inQ
+                    }
+                } elseif ($ch -eq [char]$delim -and (-not $inQ)) {
+                    [void]$rawCols.Add($curCol.ToString().Trim())
+                    $curCol.Length = 0
+                } else {
+                    [void]$curCol.Append($ch)
+                }
+            }
+            [void]$rawCols.Add($curCol.ToString().Trim())
+            if ($rawCols.Count -ge 2) { $cols = [string[]]$rawCols.ToArray([string]) }
         }
 
         $parsed = $null
@@ -6372,7 +9171,7 @@ function Import-TargetsFromFile([string]$Path) {
             }
             $h = $cols[0]
             if ($h) {
-                $spec = $h; $al = ''
+                $spec = $h; $al = ''; $rowPaused = $false
                 if ($cols.Count -eq 2) {
                     $c1 = $cols[1]; $pn = 0
                     if ([int]::TryParse($c1, [ref]$pn) -and $pn -ge 1 -and $pn -le 65535 -and ($h -notmatch ':\d+$')) {
@@ -6388,11 +9187,26 @@ function Import-TargetsFromFile([string]$Path) {
                         $spec = "${h}:${pn2}"; $al = $c1
                     } elseif ($c1.ToLowerInvariant() -in @('auto', 'ping', 'tcp', 'http', 'https', 'dns')) {
                         $m = $c1.ToLowerInvariant()
-                        $spec = if ($m -eq 'ping') { $h } else { "${m}://${h}" }
+                        $hasScheme = ($h -match '^(?i)(?:pause:)?(?:auto|ping|tcp|http|https|dns)://')
+                        if ($hasScheme) {
+                            $spec = $h
+                        } elseif ($m -eq 'ping') {
+                            $spec = $h
+                        } elseif ($m -eq 'tcp' -and $h -match ':\d+$') {
+                            $spec = $h
+                        } else {
+                            $spec = "${m}://${h}"
+                        }
                         $al = $c2
+                        if ($cols.Count -ge 4 -and $cols[3].ToLowerInvariant() -in @('1', 'true', 'yes', 'paused', 'evet')) {
+                            $rowPaused = $true
+                        }
                     } else {
                         $al = $c1
                     }
+                }
+                if ($rowPaused -and (-not $spec.StartsWith('pause:', [StringComparison]::OrdinalIgnoreCase))) {
+                    $spec = "pause:$spec"
                 }
                 $entryStr = if ($al) { "$spec - $($al.Replace(';', ','))" } else { $spec }
                 $e = [PMUI.TargetEntry]::Parse($entryStr)
@@ -6694,17 +9508,19 @@ function Show-NetworkScan {
         $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
         foreach ($e in (Get-TargetEntries)) { [void]$seen.Add($e.Host); $cur.Add($e) }
         $added = 0; $dups = 0
+        $newlyAdded = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         foreach ($i in $idxs) {
             $r = $ctx.results[$i]
             $spec = if ($useAuto) { "auto://$($r.Ip)" } else { $r.RecommendedSpec }
             $raw  = if ($r.Hostname) { "$spec - $($r.Hostname)" } else { $spec }
             $pe   = [PMUI.TargetEntry]::Parse($raw)
             if ($pe) {
-                if ($seen.Add($pe.Host)) { $cur.Add($pe); $added++ } else { $dups++ }
+                if ($seen.Add($pe.Host)) { $cur.Add($pe); $newlyAdded.Add($pe); $added++ } else { $dups++ }
             }
         }
         Set-TargetEntries @($cur)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets @($newlyAdded)
         Show-Msg (T 'capSuccess') (T 'msgScanAdded' $added $dups) 4 $ctx.d
     }.GetNewClosure())
 
@@ -6822,14 +9638,30 @@ function Show-UptimeStats {
     $lblSum    = New-Text $d 22 428 776 20 ([PMUI.Theme]::Small) ([PMUI.Theme]::Dim)
     $btnRef    = New-Ctl 'FlatButton' $d 20 456 106 36; $btnRef.Text = T 'btnRefresh'
     $btnSend   = New-Ctl 'FlatButton' $d 134 456 184 36; $btnSend.Text = T 'btnSendSummary'; $btnSend.Primary = $true
-    $btnExpCsv = New-Ctl 'FlatButton' $d 326 456 146 36; $btnExpCsv.Text = T 'btnExportCsv'
-    $btnReset  = New-Ctl 'FlatButton' $d 480 456 130 36; $btnReset.Text = T 'btnResetStats'; $btnReset.Danger = $true
+    $btnExpCsv = New-Ctl 'FlatButton' $d 326 456 176 36; $btnExpCsv.Text = T 'btnExportCsv'
+    $btnReset  = New-Ctl 'FlatButton' $d 510 456 120 36; $btnReset.Text = T 'btnResetStats'; $btnReset.Danger = $true
     $btnClose  = New-Ctl 'FlatButton' $d 680 456 120 36; $btnClose.Text = T 'btnClose'
 
     $ctx = @{ d = $d; lv = $lv; lblSum = $lblSum; btnRef = $btnRef; btnSend = $btnSend; rows = @() }
 
     $load = {
-        $ctx.rows = @(Read-UptimeStats)
+        $rawRows = @(Read-UptimeStats)
+        $gDown = New-Object System.Collections.ArrayList
+        $gAct  = New-Object System.Collections.ArrayList
+        $gPau  = New-Object System.Collections.ArrayList
+        foreach ($r in $rawRows) {
+            if ($r.LastStatus -eq 'PAUSED') { [void]$gPau.Add($r) }
+            elseif ($r.LastStatus -eq 'DOWN') { [void]$gDown.Add($r) }
+            else { [void]$gAct.Add($r) }
+        }
+        $ordered = New-Object System.Collections.ArrayList
+        foreach ($r in $gDown) { [void]$ordered.Add($r) }
+        foreach ($r in $gAct)  { [void]$ordered.Add($r) }
+        foreach ($r in $gPau)  { [void]$ordered.Add($r) }
+        $ctx.rows = [object[]]$ordered.ToArray()
+
+        $savedTop = -1
+        try { if ($ctx.lv.TopItem) { $savedTop = $ctx.lv.TopItem.Index } } catch {}
         $ctx.lv.BeginUpdate()
         try {
             $ctx.lv.Items.Clear()
@@ -6843,10 +9675,10 @@ function Show-UptimeStats {
                     [void]$it.SubItems.Add((T 'livePaused'))
                 } elseif ($r.Uptime -ge 0) {
                     $sumU += $r.Uptime; $cntU++
-                    $it.Tag = if ($r.Uptime -ge 99.0) { 'UP' } elseif ($r.Uptime -ge 95.0) { 'WAIT' } else { 'DOWN' }
+                    $it.Tag = if ($r.LastStatus -eq 'DOWN') { 'DOWN' } elseif ($r.Uptime -ge 99.0) { 'UP' } elseif ($r.Uptime -ge 95.0) { 'WAIT' } else { 'DOWN' }
                     [void]$it.SubItems.Add(('{0:F2}%' -f $r.Uptime))
                 } else {
-                    $it.Tag = 'WAIT'
+                    $it.Tag = if ($r.LastStatus -eq 'DOWN') { 'DOWN' } else { 'WAIT' }
                     [void]$it.SubItems.Add('—')
                 }
                 $totOut += $r.Outages
@@ -6864,6 +9696,9 @@ function Show-UptimeStats {
             }
         } finally {
             $ctx.lv.EndUpdate()
+        }
+        if ($savedTop -gt 0 -and $ctx.lv.Items.Count -gt 0) {
+            try { $ctx.lv.TopItem = $ctx.lv.Items[[Math]::Min($savedTop, $ctx.lv.Items.Count - 1)] } catch {}
         }
     }.GetNewClosure()
 
@@ -6905,19 +9740,35 @@ function Show-UptimeStats {
     $btnExpCsv.Add_Click({
         if ($ctx.rows.Count -eq 0) { Show-Msg (T 'capInfo') (T 'statsEmpty') 0 $ctx.d; return }
         $sfd = New-Object System.Windows.Forms.SaveFileDialog
-        $sfd.Filter = 'CSV (*.csv)|*.csv'
-        $sfd.FileName = ('NetPulse_Uptime_{0:yyyyMMdd}.csv' -f (Get-Date))
+        $sfd.Filter = 'CSV (*.csv)|*.csv|TXT (*.txt)|*.txt'
+        $sfd.FileName = ('NetPulse_Uptime_{0:yyyyMMdd}' -f (Get-Date))
         if ($sfd.ShowDialog($ctx.d) -eq 'OK') {
             try {
+                $ext = [IO.Path]::GetExtension($sfd.FileName).ToLowerInvariant()
                 $sb = New-Object System.Text.StringBuilder
-                [void]$sb.AppendLine('Alias,Method,Target,UptimePct,Outages,AvgMs,TotalChecks,Status')
-                foreach ($r in $ctx.rows) {
-                    $al = '"' + ($r.Alias -replace '"', '""') + '"'
-                    $up = if ($r.Uptime -ge 0) { '{0:F2}' -f $r.Uptime } else { '' }
-                    $ms = if ($r.AvgMs -ge 0) { $r.AvgMs.ToString() } else { '' }
-                    [void]$sb.AppendLine("$al,$($r.Kind),`"$($r.Host)`",$up,$($r.Outages),$ms,$($r.Total),$($r.LastStatus)")
+                if ($ext -eq '.txt') {
+                    [void]$sb.AppendLine("$AppName $AppVerText - $(T 'statsTitle') ($(Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))")
+                    [void]$sb.AppendLine($ctx.lblSum.Text)
+                    [void]$sb.AppendLine(('-' * 108))
+                    [void]$sb.AppendLine(('{0,-8} {1,-6} {2,-32} {3,-26} {4,10} {5,7} {6,8} {7,7}' -f 'STATUS', 'METHOD', 'TARGET', 'ALIAS', 'UPTIME', 'OUTAGE', 'AVG MS', 'CHECKS'))
+                    [void]$sb.AppendLine(('-' * 108))
+                    foreach ($r in $ctx.rows) {
+                        $al = if ($r.Alias) { $r.Alias } else { '—' }
+                        $up = if ($r.LastStatus -eq 'PAUSED') { T 'livePaused' } elseif ($r.Uptime -ge 0) { '{0:F2}%' -f $r.Uptime } else { '—' }
+                        $ms = if ($r.AvgMs -ge 0) { "$($r.AvgMs) ms" } else { '—' }
+                        [void]$sb.AppendLine(('{0,-8} {1,-6} {2,-32} {3,-26} {4,10} {5,7} {6,8} {7,7}' -f $r.LastStatus, $r.Kind, $r.Host, $al, $up, $r.Outages, $ms, $r.Total))
+                    }
+                    [IO.File]::WriteAllText($sfd.FileName, $sb.ToString(), (New-Object System.Text.UTF8Encoding $false))
+                } else {
+                    [void]$sb.AppendLine('Alias,Method,Target,UptimePct,Outages,AvgMs,TotalChecks,Status')
+                    foreach ($r in $ctx.rows) {
+                        $al = '"' + ($r.Alias -replace '"', '""') + '"'
+                        $up = if ($r.Uptime -ge 0) { '{0:F2}' -f $r.Uptime } else { '' }
+                        $ms = if ($r.AvgMs -ge 0) { $r.AvgMs.ToString() } else { '' }
+                        [void]$sb.AppendLine("$al,$($r.Kind),`"$($r.Host)`",$up,$($r.Outages),$ms,$($r.Total),$($r.LastStatus)")
+                    }
+                    [IO.File]::WriteAllText($sfd.FileName, $sb.ToString(), (New-Object System.Text.UTF8Encoding $true))
                 }
-                [IO.File]::WriteAllText($sfd.FileName, $sb.ToString(), (New-Object System.Text.UTF8Encoding $true))
                 Show-Msg (T 'capSuccess') (T 'msgExportDone' $ctx.rows.Count $sfd.FileName) 4 $ctx.d
             } catch {
                 Show-Msg (T 'capError') $_.Exception.Message 2 $ctx.d
@@ -6937,16 +9788,43 @@ function Show-UptimeStats {
         $sb = New-Object System.Text.StringBuilder
         $sumU = 0.0; $cntU = 0
         $srcRows = if ($ctx.rows.Count -gt 0) { $ctx.rows } else {
-            @(Get-TargetEntries | ForEach-Object { [pscustomobject]@{ Host=$_.Host; Kind=$_.Kind; Alias=$_.Alias; Uptime=-1.0; Outages=0; AvgMs=-1; LastStatus=$(if($_.Paused){'PAUSED'}else{'UP'}) } })
+            @(Get-TargetEntries | ForEach-Object { [pscustomobject]@{ Host=$_.Host; Kind=$_.Kind; Alias=$_.Alias; Uptime=-1.0; Outages=0; AvgMs=-1; Total=0; LastStatus=$(if($_.Paused){'PAUSED'}else{'UNKNOWN'}) } })
         }
+        $rm = [PMUI.NetHelper]::LoadReportStrings($App.Lang, $ScriptDir)
+        $gDown = New-Object System.Collections.ArrayList
+        $gUp   = New-Object System.Collections.ArrayList
+        $gPau  = New-Object System.Collections.ArrayList
+        $gUnk  = New-Object System.Collections.ArrayList
         foreach ($r in $srcRows) {
-            $disp = if ($r.Alias) { "$($r.Alias) ($($r.Host))" } else { $r.Host }
-            if ($r.Uptime -ge 0 -and $r.LastStatus -ne 'PAUSED') { $sumU += $r.Uptime; $cntU++ }
-            $pctTxt = if ($r.LastStatus -eq 'PAUSED') { T 'livePaused' } elseif ($r.Uptime -ge 0) { '{0:F2}%' -f $r.Uptime } else { '—' }
-            $pCol = if ($r.LastStatus -eq 'PAUSED') { '#64748b' } elseif ($r.Uptime -lt 0 -or $r.Uptime -ge 99.0) { '#16a34a' } elseif ($r.Uptime -ge 95.0) { '#d97706' } else { '#dc2626' }
-            $msTxt = if ($r.AvgMs -ge 0) { "$($r.AvgMs) ms" } else { '—' }
-            [void]$sb.AppendFormat("<tr style='border-bottom:1px solid #e2e8f0;'><td style='padding:8px 10px;'><b>{0}</b></td><td style='padding:8px 10px;color:#64748b;'>{1}</td><td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td><td style='padding:8px 10px;'>{4}</td><td style='padding:8px 10px;'>{5}</td></tr>",
-                [System.Net.WebUtility]::HtmlEncode($disp), [System.Net.WebUtility]::HtmlEncode($r.Kind), $pCol, [System.Net.WebUtility]::HtmlEncode($pctTxt), $r.Outages, [System.Net.WebUtility]::HtmlEncode($msTxt))
+            if ($r.LastStatus -eq 'PAUSED') { [void]$gPau.Add($r) }
+            elseif ($r.LastStatus -eq 'DOWN') { [void]$gDown.Add($r) }
+            elseif ($r.LastStatus -eq 'UP' -or $r.Uptime -ge 0) { [void]$gUp.Add($r) }
+            else { [void]$gUnk.Add($r) }
+        }
+        $pausedLbl = if ($rm.ContainsKey('sumPaused')) { $rm['sumPaused'] } else { T 'livePaused' }
+        $groups = @(
+            @{ List=$gDown; Key='grpDown';    Bg='#fef2f2'; Fg='#991b1b'; Icon='&#9679;' },
+            @{ List=$gUp;   Key='grpUp';      Bg='#f0fdf4'; Fg='#166534'; Icon='&#9679;' },
+            @{ List=$gPau;  Key='grpPaused';  Bg='#f1f5f9'; Fg='#475569'; Icon='&#10074;&#10074;' },
+            @{ List=$gUnk;  Key='grpUnknown'; Bg='#f8fafc'; Fg='#475569'; Icon='&#9675;' }
+        )
+        foreach ($g in $groups) {
+            if ($g.List.Count -eq 0) { continue }
+            $hdrFmt = if ($rm.ContainsKey($g.Key)) { $rm[$g.Key] } else { '{0}' }
+            $hdrTxt = [string]::Format($hdrFmt, $g.List.Count)
+            [void]$sb.AppendFormat("<tr style='background:{0};border-top:2px solid #e2e8f0;border-bottom:1px solid #e2e8f0;'><td colspan='5' style='padding:7px 10px;font-weight:700;font-size:12px;color:{1};'>{2} {3}</td></tr>",
+                $g.Bg, $g.Fg, $g.Icon, [System.Net.WebUtility]::HtmlEncode($hdrTxt))
+            foreach ($r in $g.List) {
+                $disp = if ($r.Alias) { "$($r.Alias) ($($r.Host))" } else { $r.Host }
+                $isP = ($r.LastStatus -eq 'PAUSED')
+                if ($r.Uptime -ge 0 -and -not $isP) { $sumU += $r.Uptime; $cntU++ }
+                $pctTxt = if ($isP) { $pausedLbl } elseif ($r.Uptime -ge 0) { '{0:F2}%' -f $r.Uptime } else { '—' }
+                $pCol = if ($isP -or $r.Uptime -lt 0) { '#64748b' } elseif ($r.Uptime -ge 99.0) { '#16a34a' } elseif ($r.Uptime -ge 95.0) { '#d97706' } else { '#dc2626' }
+                $nCol = if ($isP) { '#64748b' } else { '#1e293b' }
+                $msTxt = if ($r.AvgMs -ge 0) { "$($r.AvgMs) ms" } else { '—' }
+                [void]$sb.AppendFormat("<tr style='border-bottom:1px solid #e2e8f0;'><td style='padding:8px 10px;color:{6};'><b>{0}</b></td><td style='padding:8px 10px;color:#64748b;'>{1}</td><td style='padding:8px 10px;font-weight:600;color:{2};'>{3}</td><td style='padding:8px 10px;'>{4}</td><td style='padding:8px 10px;'>{5}</td></tr>",
+                    [System.Net.WebUtility]::HtmlEncode($disp), [System.Net.WebUtility]::HtmlEncode($r.Kind), $pCol, [System.Net.WebUtility]::HtmlEncode($pctTxt), $r.Outages, [System.Net.WebUtility]::HtmlEncode($msTxt), $nCol)
+            }
         }
         $avg = if ($cntU -gt 0) { $sumU / $cntU } else { 100.0 }
         $ctx.btnSend.Enabled = $false
@@ -7679,16 +10557,19 @@ function Invoke-ImportTargets {
                 }
             }
             $added = 0; $skipped = 0
+            $newlyImp = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
             foreach ($e in $imported) {
                 if ($seen.Add($e.Host)) {
                     $final.Add($e)
+                    $newlyImp.Add($e)
                     $added++
                 } else {
                     $skipped++
                 }
             }
             Set-TargetEntries @($final)
-            Save-ConfigSilent
+            [void](Save-ConfigSilent)
+            Invoke-QuickProbeTargets @($newlyImp)
             $notes = New-Object System.Collections.Generic.List[string]
             if ($skipped -gt 0) { $notes.Add((T 'msgImportDupPart' $skipped)) }
             if ($invalid -gt 0) { $notes.Add((T 'msgImportInvPart' $invalid)) }
@@ -7752,7 +10633,8 @@ function Invoke-EditSelectedTargets {
             }
         }
         Set-TargetEntries @($final)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets $newEntries
     } else {
         $selEntries = @($selIdx | ForEach-Object { $all[$_] })
         $opt = Show-BulkEditTargets $selEntries
@@ -7762,20 +10644,22 @@ function Invoke-EditSelectedTargets {
         foreach ($si in $selIdx) { [void]$selSet.Add($si) }
         $final = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         $seen  = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+        $probed = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         for ($i = 0; $i -lt $all.Count; $i++) {
             if ($selSet.Contains($i)) {
                 if ($opt.Append) {
                     if ($seen.Add($all[$i].Host)) { $final.Add($all[$i]) }
                 }
                 foreach ($ne in (Convert-EntryToSpecs $all[$i] $opt)) {
-                    if ($seen.Add($ne.Host)) { $final.Add($ne) }
+                    if ($seen.Add($ne.Host)) { $final.Add($ne); $probed.Add($ne) }
                 }
             } else {
                 if ($seen.Add($all[$i].Host)) { $final.Add($all[$i]) }
             }
         }
         Set-TargetEntries @($final)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets @($probed)
     }
 }
 
@@ -7789,17 +10673,19 @@ function Invoke-QuickSwitchMethod($Opt) {
     $all   = Get-TargetEntries
     $final = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
     $seen  = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    $probed = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
     for ($i = 0; $i -lt $all.Count; $i++) {
         if ($selSet.Contains($i)) {
             foreach ($ne in (Convert-EntryToSpecs $all[$i] $Opt)) {
-                if ($seen.Add($ne.Host)) { $final.Add($ne) }
+                if ($seen.Add($ne.Host)) { $final.Add($ne); $probed.Add($ne) }
             }
         } else {
             if ($seen.Add($all[$i].Host)) { $final.Add($all[$i]) }
         }
     }
     Set-TargetEntries @($final)
-    Save-ConfigSilent
+    [void](Save-ConfigSilent)
+    Invoke-QuickProbeTargets @($probed)
 }
 
 function Sync-TargetsToConfig {
@@ -7826,6 +10712,8 @@ function Invoke-DeleteSelectedTargets {
             $bar.SplitMode = $false; $bar.Value = 0; $bar.Error = $false; $bar.OkMode = $false
             $lblDetail.Text = T 'statusNoTargets'
         }
+    } elseif ($App.SvcState -eq 'Running') {
+        [void](Refresh-ServiceStatus)
     }
     $App.Dirty = $false
 }
@@ -7850,10 +10738,20 @@ function Invoke-TogglePauseTargets {
     $all = Get-TargetEntries
     $anyActive = $false
     foreach ($si in $selIdx) { if (-not $all[$si].Paused) { $anyActive = $true; break } }
-    foreach ($si in $selIdx) { $all[$si].Paused = $anyActive }
+    $toggledHosts = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    $resumed = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
+    foreach ($si in $selIdx) {
+        $all[$si].Paused = $anyActive
+        [void]$toggledHosts.Add($all[$si].Host)
+        if (-not $anyActive) { $resumed.Add($all[$si]) }
+    }
     Set-TargetEntries $all
-    foreach ($si in $selIdx) { if ($si -lt $tvTargets.List.Items.Count) { $tvTargets.List.Items[$si].Selected = $true } }
-    Save-ConfigSilent
+    foreach ($it in $tvTargets.List.Items) {
+        if ($it.Tag -is [PMUI.TargetEntry] -and $toggledHosts.Contains($it.Tag.Host)) { $it.Selected = $true }
+    }
+    [void](Save-ConfigSilent)
+    if ($resumed.Count -gt 0) { Invoke-QuickProbeTargets @($resumed) }
+    elseif ($App.SvcState -eq 'Running') { [void](Refresh-ServiceStatus) }
 }
 
 $TargetCtxMenu.Add_Opening({
@@ -7893,12 +10791,14 @@ $btnAddTarget.Add_Click({
         }
         $cur = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+        $newlyAdded = New-Object System.Collections.Generic.List[PMUI.TargetEntry]
         foreach ($e in (Get-TargetEntries)) { [void]$seen.Add($e.Host); $cur.Add($e) }
         foreach ($ne in ([PMUI.TargetEntry]::ParseLines($line))) {
-            if ($seen.Add($ne.Host)) { $cur.Add($ne) }
+            if ($seen.Add($ne.Host)) { $cur.Add($ne); $newlyAdded.Add($ne) }
         }
         Set-TargetEntries @($cur)
-        Save-ConfigSilent
+        [void](Save-ConfigSilent)
+        Invoke-QuickProbeTargets @($newlyAdded)
     }
 })
 
@@ -7947,8 +10847,29 @@ $btnTestMail.Add_Click({
     }
 
     $targets = Get-TargetEntries
+    $statMap = @{}
+    try {
+        $parsedStats = Read-UptimeStats
+        foreach ($sr in $parsedStats) { $statMap[$sr.Host.ToLowerInvariant()] = $sr.LastStatus }
+    } catch {}
+    $tDown = New-Object System.Collections.ArrayList
+    $tUp   = New-Object System.Collections.ArrayList
+    $tPau  = New-Object System.Collections.ArrayList
+    $tUnk  = New-Object System.Collections.ArrayList
+    foreach ($t in $targets) {
+        if ($t.Paused) {
+            [void]$tPau.Add($t.Display)
+        } else {
+            $k = $t.Host.ToLowerInvariant()
+            $st = [string]$App.TargetStatus[$k]
+            if (-not $st -and $statMap.ContainsKey($k)) { $st = [string]$statMap[$k] }
+            if ($st -eq 'DOWN') { [void]$tDown.Add($t.Display) }
+            elseif ($st -eq 'UP') { [void]$tUp.Add($t.Display) }
+            else { [void]$tUnk.Add($t.Display) }
+        }
+    }
     $summaryHtml = if ($targets.Count -gt 0) {
-        ($targets | ForEach-Object { [System.Net.WebUtility]::HtmlEncode($_.Display) }) -join '<br>'
+        [PMUI.NetHelper]::BuildGroupedTargetsHtml($App.Lang, $ScriptDir, [string[]]$tDown.ToArray([string]), [string[]]$tUp.ToArray([string]), [string[]]$tPau.ToArray([string]), [string[]]$tUnk.ToArray([string]))
     } else {
         '—'
     }
